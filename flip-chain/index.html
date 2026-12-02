@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0e1020">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="플립 체인">
+<meta name="description" content="플립 체인 — 탭 한 번으로 색이 뒤집히는 무한 퍼즐. 모든 보드는 100% 풀 수 있습니다.">
+<title>플립 체인 · FLIP CHAIN</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2314172b'/%3E%3Crect x='9' y='9' width='20' height='20' rx='6' fill='%23ff9a86'/%3E%3Crect x='35' y='9' width='20' height='20' rx='6' fill='%2356cfbd'/%3E%3Crect x='9' y='35' width='20' height='20' rx='6' fill='%23a693f5'/%3E%3Crect x='35' y='35' width='20' height='20' rx='6' fill='%23ff9a86'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span></div>
+
+<div id="app" class="app">
+
+  <!-- ============================ HOME ============================ -->
+  <section id="screen-home" class="screen screen-home is-active" aria-label="홈">
+    <header class="brand">
+      <div class="brand-tiles" aria-hidden="true">
+        <i class="mini t0"></i><i class="mini t1"></i><i class="mini t2"></i>
+      </div>
+      <h1 class="brand-title">FLIP<span>CHAIN</span></h1>
+      <p class="brand-sub" data-i18n="tagline">뒤집고, 맞추고, 끝없이</p>
+    </header>
+
+    <main class="home-main">
+      <button id="btn-play-stage" class="mode-card mode-stage" type="button">
+        <span class="mode-icon" aria-hidden="true">🎯</span>
+        <span class="mode-text">
+          <b data-i18n="stage">무한 스테이지</b>
+          <em id="stage-sub" data-i18n="stageSub">계속 오르는 레벨</em>
+        </span>
+        <span class="mode-go" id="stage-go">시작</span>
+      </button>
+
+      <button id="btn-play-time" class="mode-card mode-time" type="button">
+        <span class="mode-icon" aria-hidden="true">⏱️</span>
+        <span class="mode-text">
+          <b data-i18n="time">60초 타임어택</b>
+          <em><span data-i18n="timeBest">최고</span> <span id="time-best">0</span></em>
+        </span>
+        <span class="mode-go" aria-hidden="true">▶</span>
+      </button>
+
+      <div class="home-tools">
+        <button id="btn-home-sound" class="tool" type="button" aria-pressed="true"><span id="ico-sound">🔊</span><em data-i18n="sound">소리</em></button>
+        <button id="btn-home-symbols" class="tool" type="button" aria-pressed="true"><span>◐</span><em data-i18n="symbols">심볼</em></button>
+        <button id="btn-home-help" class="tool" type="button"><span>?</span><em data-i18n="howto">방법</em></button>
+        <button id="btn-home-lang" class="tool" type="button"><span id="ico-lang">EN</span><em data-i18n="langLabel">언어</em></button>
+      </div>
+    </main>
+
+    <footer class="home-foot">
+      <p id="home-progress">Lv 1 · 0점</p>
+      <p class="credit">by 청솔제이 · v1.0.0</p>
+    </footer>
+  </section>
+
+  <!-- ============================ GAME ============================ -->
+  <section id="screen-game" class="screen screen-game" aria-label="게임" hidden>
+    <header class="hud">
+      <button id="btn-back" class="icon-btn" type="button" aria-label="뒤로">‹</button>
+      <div class="hud-center">
+        <div id="hud-level" class="pill">Lv 1</div>
+        <div id="hud-timer" class="timer" hidden>
+          <span id="timer-fill" class="timer-fill"></span>
+          <em id="timer-text">60</em>
+        </div>
+      </div>
+      <button id="btn-sound" class="icon-btn" type="button" aria-label="소리"><span id="ico-sound-2">🔊</span></button>
+    </header>
+
+    <div class="statline">
+      <div class="stat"><b id="stat-moves">0</b><span id="stat-moves-label">이동</span></div>
+      <div class="stat par"><b id="stat-par">5</b><span data-i18n="par">기준</span></div>
+      <div class="stat"><b id="stat-score">0</b><span data-i18n="score">점수</span></div>
+    </div>
+
+    <div id="combo" class="combo" hidden><b id="combo-mult">x2</b><em data-i18n="combo">콤보</em></div>
+
+    <main class="board-wrap">
+      <div id="board" class="board" role="grid" aria-label="퍼즐 보드"></div>
+    </main>
+
+    <footer class="controls">
+      <button id="btn-undo" class="control" type="button"><span aria-hidden="true">↶</span><em data-i18n="undo">되돌리기</em></button>
+      <button id="btn-reset" class="control" type="button"><span aria-hidden="true">⟲</span><em data-i18n="reset">다시</em></button>
+      <button id="btn-hint" class="control" type="button"><span aria-hidden="true">💡</span><em data-i18n="hint">힌트</em></button>
+    </footer>
+  </section>
+</div>
+
+<!-- ============================ OVERLAY ============================ -->
+<div id="overlay" class="overlay" hidden>
+  <div id="overlay-panel" class="panel" role="dialog" aria-modal="true"></div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<noscript><p class="noscript">이 게임을 하려면 JavaScript를 켜 주세요. / Please enable JavaScript.</p></noscript>
+
+<script src="core.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
