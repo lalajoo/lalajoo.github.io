@@ -289,7 +289,7 @@
       }
     } else {
       el.scoreLabel.textContent = '점수';
-      el.scoreValue.textContent = String(G.score);
+      el.scoreValue.textContent = fmt(G.score);
       el.goalChip.classList.add('hidden');
     }
     el.comboBox.classList.toggle('hidden', G.combo < 2);
