@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#0b0f1e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="시소 밸런스">
+<meta name="description" content="시소 밸런스 — 떨어뜨리고, 쌓고, 균형을 지켜라. 5초면 규칙을 익히는 물리 밸런스 게임.">
+<title>시소 밸런스 · SEESAW BALANCE</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0f1e'/%3E%3Cpath d='M32 44 L20 56 L44 56 Z' fill='%238f8bb8'/%3E%3Crect x='8' y='38' width='48' height='7' rx='3.5' fill='%23ffc65c'/%3E%3Crect x='14' y='26' width='11' height='11' rx='3' fill='%235fe0bd'/%3E%3Crect x='38' y='28' width='13' height='9' rx='3' fill='%23ff7e90'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+  <span class="grain"></span>
+</div>
+
+<div id="app">
+
+  <!-- ================= HOME ================= -->
+  <section id="screen-home" class="screen is-active" aria-label="홈">
+    <header class="home-top">
+      <div class="mini-brand">청솔제이</div>
+      <div class="home-top-actions">
+        <button id="btn-help" class="icon-btn" aria-label="게임 방법">?</button>
+        <button id="btn-sound" class="icon-btn" aria-label="소리 켜기/끄기"><span class="ico-sound">🔊</span></button>
+      </div>
+    </header>
+
+    <div class="home-main">
+      <div class="logo" aria-hidden="true">
+        <div class="logo-float f1"></div>
+        <div class="logo-float f2"></div>
+        <div class="logo-float f3"></div>
+        <div class="logo-board">
+          <i class="lb lb1"></i><i class="lb lb2"></i><i class="lb lb3"></i>
+        </div>
+        <div class="logo-pivot"></div>
+      </div>
+
+      <h1 class="title">
+        <span class="title-top">SEESAW</span>
+        <span class="title-bottom">BALANCE</span>
+        <span class="title-ko">시소 밸런스</span>
+      </h1>
+      <p class="tagline">쌓을수록 기운다. 균형을 지켜라.</p>
+
+      <div class="home-actions">
+        <button id="btn-endless" class="btn btn-primary">
+          <span class="btn-label">무한 밸런스</span>
+          <span class="btn-sub">끝없이 쌓고 버티기</span>
+        </button>
+        <button id="btn-stages" class="btn btn-ghost">
+          <span class="btn-label">스테이지</span>
+          <span class="btn-sub"><span id="stage-progress">0</span> / 40 클리어</span>
+        </button>
+      </div>
+
+      <div class="best-card">
+        <span class="best-label">최고 기록</span>
+        <b id="home-best-blocks">0</b><span class="best-unit">블록</span>
+        <span class="best-dot">·</span>
+        <b id="home-best-score">0</b><span class="best-unit">점</span>
+      </div>
+
+      <div class="howto">
+        <div class="howto-step"><span class="howto-num">1</span><span class="howto-ico">↔</span><span>좌우로 옮기고</span></div>
+        <div class="howto-arrow">›</div>
+        <div class="howto-step"><span class="howto-num">2</span><span class="howto-ico">↓</span><span>손을 떼면 낙하</span></div>
+        <div class="howto-arrow">›</div>
+        <div class="howto-step"><span class="howto-num">3</span><span class="howto-ico">△</span><span>균형을 지켜라</span></div>
+      </div>
+    </div>
+
+    <footer class="home-foot">청솔제이 · SEESAW BALANCE v1.0</footer>
+  </section>
+
+  <!-- ================= STAGE SELECT ================= -->
+  <section id="screen-stages" class="screen" aria-label="스테이지 선택">
+    <header class="sub-header">
+      <button id="btn-stages-back" class="icon-btn" aria-label="뒤로">‹</button>
+      <h2>스테이지</h2>
+      <div class="sub-header-right"><span id="stages-star-total">★ 0</span></div>
+    </header>
+    <div class="stage-scroll">
+      <div id="stage-grid" class="stage-grid"></div>
+    </div>
+    <p class="stage-foot">별을 얻으면 다음 스테이지가 열려요. 최고 별 기록이 저장됩니다.</p>
+  </section>
+
+  <!-- ================= GAME ================= -->
+  <section id="screen-game" class="screen" aria-label="게임">
+   <div class="stage-wrap">
+    <canvas id="cv"></canvas>
+
+    <div class="hud">
+      <div class="hud-row">
+        <button id="btn-pause" class="hud-btn" aria-label="일시정지">❚❚</button>
+        <div class="hud-stats">
+          <div class="stat">
+            <span class="stat-label" id="stat-label">블록</span>
+            <b class="stat-value" id="stat-value">0</b>
+          </div>
+          <div class="combo hidden" id="combo-box">콤보 <b id="combo-value">1</b></div>
+        </div>
+        <div class="hud-actions">
+          <div class="score-box" id="score-box">
+            <span class="score-label">점수</span>
+            <b id="score-value">0</b>
+          </div>
+          <button id="btn-mute" class="hud-btn" aria-label="소리">🔊</button>
+        </div>
+      </div>
+
+      <div class="gauge-row">
+        <span class="gauge-cap left">◀</span>
+        <div class="gauge" id="gauge">
+          <div class="gauge-track">
+            <div class="gauge-safe"></div>
+            <div class="gauge-danger left"></div>
+            <div class="gauge-danger right"></div>
+            <div class="gauge-center"></div>
+          </div>
+          <div class="gauge-needle" id="gauge-needle"></div>
+        </div>
+        <span class="gauge-cap right">▶</span>
+      </div>
+
+      <div class="hud-lower">
+        <div class="hearts" id="hearts"></div>
+        <div class="goal-chip hidden" id="goal-chip">
+          <span class="goal-ico">🧱</span>
+          <b id="goal-now">0</b><span class="goal-sep">/</span><span id="goal-max">5</span>
+          <span class="goal-hold hidden" id="goal-hold">3.0초</span>
+        </div>
+        <div class="wind-chip hidden" id="wind-chip"><span id="wind-arrow">→</span><span id="wind-text">바람</span></div>
+      </div>
+    </div>
+
+    <div class="next-tray" id="next-tray">
+      <span class="next-label">NEXT</span>
+      <div class="next-list" id="next-list"></div>
+    </div>
+
+    <div id="stage-banner" class="stage-banner hidden">
+      <span class="banner-num" id="banner-num">STAGE 1</span>
+      <span class="banner-name" id="banner-name">첫 균형</span>
+    </div>
+
+    <div id="hint-bubble" class="hint-bubble hidden"></div>
+    <div id="float-layer" class="float-layer"></div>
+    <div id="flash" class="flash"></div>
+   </div>
+  </section>
+
+  <!-- ================= OVERLAY ================= -->
+  <div id="overlay" class="overlay hidden" role="dialog" aria-modal="true">
+    <div class="sheet" id="sheet">
+      <div class="sheet-emoji" id="sheet-emoji">⚖️</div>
+      <h2 id="sheet-title">제목</h2>
+      <p id="sheet-sub" class="sheet-sub"></p>
+      <div id="sheet-body" class="sheet-body"></div>
+      <div id="sheet-actions" class="sheet-actions"></div>
+    </div>
+  </div>
+
+</div>
+
+<script src="tuning.js"></script>
+<script src="physics.js"></script>
+<script src="stages.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
