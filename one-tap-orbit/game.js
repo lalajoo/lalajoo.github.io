@@ -1247,7 +1247,7 @@
     var hit = w.aim;
     var ox = w.core.x, oy = w.core.y;
     var col = hit ? (hit.perfect ? '#ffd166' : '#5fe0bd') : '#ff7a90';
-    var len = hit ? hit.enter + 4.5 : 24;
+    var len = hit ? hit.enter + 4.5 : 13;
     var ex = ox + d.x * len, ey = oy + d.y * len;
     var x1 = sx(ox), y1 = sy(oy), x2 = sx(ex), y2 = sy(ey);
 
@@ -1258,7 +1258,7 @@
     ctx.beginPath();
     ctx.moveTo(x1, y1);
     ctx.lineTo(x2, y2);
-    ctx.strokeStyle = hexA(col, 0.14);
+    ctx.strokeStyle = hexA(col, hit ? 0.14 : 0.08);
     ctx.lineWidth = 6;
     ctx.stroke();
 
