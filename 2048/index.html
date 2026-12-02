@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#faf8ef">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="2048">
+<meta name="description" content="2048 — 같은 숫자를 합쳐 2048을 만드는 클래식 숫자 퍼즐. 되돌리기와 합체 효과음, 모바일 한 손 조작 지원.">
+<title>2048 · 숫자 합치기 퍼즐</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23bbada0'/%3E%3Crect x='6' y='6' width='24' height='24' rx='5' fill='%23eee4da'/%3E%3Crect x='34' y='6' width='24' height='24' rx='5' fill='%23ede0c8'/%3E%3Crect x='6' y='34' width='24' height='24' rx='5' fill='%23f2b179'/%3E%3Crect x='34' y='34' width='24' height='24' rx='5' fill='%23edc22e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+
+  <header class="top">
+    <div class="brand">
+      <h1 class="logo" aria-label="2048">2048</h1>
+      <p class="tagline">같은 숫자를 합쳐 <b>2048</b>을 만드세요</p>
+    </div>
+    <div class="scores">
+      <div class="score-box">
+        <span class="score-label">SCORE</span>
+        <strong id="score" class="score-value" aria-live="polite">0</strong>
+        <span id="score-add" class="score-add" aria-hidden="true"></span>
+      </div>
+      <div class="score-box score-box--best">
+        <span class="score-label">BEST</span>
+        <strong id="best" class="score-value">0</strong>
+      </div>
+    </div>
+  </header>
+
+  <div class="toolbar">
+    <button id="btn-new" class="btn btn--primary" type="button">
+      <span class="btn-ico" aria-hidden="true">⟳</span>새 게임
+    </button>
+    <button id="btn-undo" class="btn" type="button" disabled>
+      <span class="btn-ico" aria-hidden="true">↶</span>되돌리기
+    </button>
+    <button id="btn-mute" class="btn btn--icon" type="button" aria-pressed="false" aria-label="소리 끄기" title="소리 켜기/끄기">
+      <svg class="ico ico--sound" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M4 9.3h3.3L12.5 5.2v13.6L7.3 14.7H4z"/>
+        <path class="wave" d="M15.6 8.6a4.9 4.9 0 0 1 0 6.8"/>
+        <path class="wave" d="M18.1 6.1a8.4 8.4 0 0 1 0 11.8"/>
+      </svg>
+      <svg class="ico ico--mute" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M4 9.3h3.3L12.5 5.2v13.6L7.3 14.7H4z"/>
+        <path class="wave" d="M16.2 9.6l5 4.8M21.2 9.6l-5 4.8"/>
+      </svg>
+    </button>
+  </div>
+
+  <main class="stage">
+    <div id="board" class="board" role="application" aria-label="2048 게임 보드. 방향키, WASD 또는 스와이프로 타일을 움직입니다." tabindex="0">
+      <div id="grid-bg" class="grid-bg" aria-hidden="true"></div>
+      <div id="tiles" class="tiles" aria-hidden="true"></div>
+      <div id="overlay" class="overlay is-hidden">
+        <div class="overlay-card">
+          <p id="over-kicker" class="over-kicker">2048</p>
+          <h2 id="over-title" class="over-title">게임 오버</h2>
+          <p id="over-text" class="over-text"></p>
+          <div class="overlay-actions">
+            <button id="btn-keep" class="btn btn--primary is-hidden" type="button">계속하기</button>
+            <button id="btn-restart" class="btn btn--primary" type="button">새 게임</button>
+            <button id="btn-undo-2" class="btn" type="button">되돌리기</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <p id="hint" class="hint"><b>방향키 · WASD</b> 또는 <b>스와이프</b>로 밀어 보세요</p>
+    <p class="sign">청솔제이 · 2048</p>
+  </footer>
+
+</div>
+
+<script src="core.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
