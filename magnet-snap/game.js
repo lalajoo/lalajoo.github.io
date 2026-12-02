@@ -617,7 +617,7 @@ function draw() {
   }
   var b = boardRect();
   ctx.save();
-  roundRect(ctx, b.x, b.y, b.w, b.h, 18 * (sc / 2.2));
+  roundRect(ctx, b.x, b.y, b.w, b.h, 20);
   ctx.clip();
 
   drawBoardBg(b);
@@ -658,12 +658,12 @@ function drawBoardBg(b) {
 function drawFrame(b) {
   ctx.strokeStyle = 'rgba(150,190,255,.16)';
   ctx.lineWidth = 1.2;
-  roundRect(ctx, b.x, b.y, b.w, b.h, 18 * (sc / 2.2));
+  roundRect(ctx, b.x + 0.5, b.y + 0.5, b.w - 1, b.h - 1, 20);
   ctx.stroke();
   // 코너 마커
   ctx.strokeStyle = 'rgba(120,220,255,.45)';
   ctx.lineWidth = 2;
-  var L = 12, pad = 6;
+  var L = 11, pad = 13;
   [[b.x + pad, b.y + pad, 1, 1], [b.x + b.w - pad, b.y + pad, -1, 1],
    [b.x + pad, b.y + b.h - pad, 1, -1], [b.x + b.w - pad, b.y + b.h - pad, -1, -1]]
     .forEach(function (c) {
