@@ -319,6 +319,18 @@ body {
 .map-foot-row { display: flex; gap: 8px; justify-content: flex-end; margin-top: 6px; }
 
 /* ------------------------------------------------------------- 전투 */
+#screen-battle::after {
+  content: "";
+  position: absolute; left: 50%; bottom: 0;
+  width: 130%; height: 48%;
+  transform: translateX(-50%);
+  background:
+    radial-gradient(ellipse at 50% 108%, rgba(201, 162, 39, .13), transparent 62%),
+    radial-gradient(ellipse at 50% 108%, rgba(120, 60, 20, .18), transparent 48%);
+  pointer-events: none;
+  z-index: 0;
+}
+#screen-battle > * { position: relative; z-index: 1; }
 .battle-top { padding-bottom: 4px; }
 .battle-stage {
   flex: 1 1 auto; min-height: 0;
