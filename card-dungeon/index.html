@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#15100d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="한 손 카드 던전 — 카드를 탭해 몬스터를 쓰러뜨리는 덱빌딩 로그라이크. 10층 보스와 무한 심연.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>한 손 카드 던전 · CARD DUNGEON</title>
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+<div id="app">
+
+  <!-- =============================== 홈 =============================== -->
+  <section id="screen-home" class="screen is-on">
+    <div class="home-bg" aria-hidden="true"></div>
+    <div class="home-inner">
+      <div class="home-top">
+        <span class="brand">청솔제이</span>
+        <button id="btn-sound" class="icon-btn" type="button" aria-label="효과음 켜기/끄기">♪</button>
+      </div>
+
+      <div class="title-wrap">
+        <div class="title-kicker">덱빌딩 · 로그라이크 · 카드</div>
+        <h1 class="title">한 손<br>카드 던전</h1>
+        <div class="title-sub">CARD&nbsp;DUNGEON</div>
+      </div>
+
+      <div class="hero-card" aria-hidden="true">
+        <div class="hero-halo"></div>
+        <div class="hero-frame" id="hero-frame">
+          <span class="hero-corner tl"></span>
+          <span class="hero-corner tr"></span>
+          <span class="hero-corner bl"></span>
+          <span class="hero-corner br"></span>
+        </div>
+      </div>
+
+      <div class="home-btns">
+        <button id="btn-start" class="btn btn-primary" type="button"><span>원정 시작</span></button>
+        <button id="btn-continue" class="btn btn-ghost" type="button">이어하기</button>
+        <div class="home-row">
+          <button id="btn-help" class="btn btn-small" type="button">도움말</button>
+          <button id="btn-records" class="btn btn-small" type="button">기록</button>
+        </div>
+      </div>
+      <div id="home-stats" class="home-stats">최고 1층 · 승리 0회</div>
+    </div>
+  </section>
+
+  <!-- =============================== 지도 =============================== -->
+  <section id="screen-map" class="screen">
+    <header class="topbar">
+      <div class="tb-left">
+        <div class="hp-wrap">
+          <span class="hp-heart" aria-hidden="true">♥</span>
+          <span id="map-hp" class="hp-text">75/75</span>
+        </div>
+        <div class="hp-bar"><i id="map-hpbar" style="width:100%"></i></div>
+      </div>
+      <div class="tb-right">
+        <span id="map-floor" class="chip">1층</span>
+        <span id="map-gold" class="gold-text">0 G</span>
+        <button id="btn-map-deck" class="icon-btn" type="button" aria-label="덱 보기">▤</button>
+      </div>
+    </header>
+
+    <div class="map-body">
+      <div class="map-head">
+        <h2 class="map-title">던전 지도</h2>
+        <p class="map-sub">다음 방을 골라 내려가세요</p>
+      </div>
+      <ol id="map-list" class="map-list"></ol>
+    </div>
+
+    <div class="map-foot">
+      <div id="room-choice" class="room-choice"></div>
+      <div class="map-foot-row">
+        <button id="btn-map-help" class="btn btn-mini" type="button">?</button>
+        <button id="btn-map-home" class="btn btn-mini" type="button">홈</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================== 전투 =============================== -->
+  <section id="screen-battle" class="screen">
+    <header class="topbar battle-top">
+      <div class="tb-left">
+        <div class="hp-wrap">
+          <span class="hp-heart" aria-hidden="true">♥</span>
+          <span id="battle-hp" class="hp-text">75/75</span>
+        </div>
+        <div class="hp-bar"><i id="battle-hpbar" style="width:100%"></i></div>
+      </div>
+      <div class="tb-right">
+        <span id="battle-floor" class="chip">1층</span>
+        <span id="battle-gold" class="gold-text">0 G</span>
+        <button id="btn-battle-help" class="icon-btn" type="button" aria-label="도움말">?</button>
+      </div>
+    </header>
+
+    <div class="battle-stage">
+      <div class="brazier bl" aria-hidden="true"><svg viewBox="0 0 40 90">
+        <path d="M20 6c5 12 12 15 12 27a12 12 0 0 1-24 0c0-7 5-10 7-15 0 6 3 8 5 7-1-8 0-12 0-19z" fill="#ffab3d" opacity=".92"/>
+        <path d="M20 18c3 7 7 9 7 16a7 7 0 0 1-14 0c0-5 3-7 5-10 0 3 1 5 2 4 0-5 0-7 0-10z" fill="#ffe9b0"/>
+        <path d="M7 52h26l-4 9H11z" fill="#4c3523" stroke="#2a1b10" stroke-width="1.4"/>
+        <path d="M20 61v18" stroke="#3a2718" stroke-width="4"/>
+      </svg></div>
+      <div class="brazier br" aria-hidden="true"><svg viewBox="0 0 40 90">
+        <path d="M20 6c5 12 12 15 12 27a12 12 0 0 1-24 0c0-7 5-10 7-15 0 6 3 8 5 7-1-8 0-12 0-19z" fill="#ffab3d" opacity=".92"/>
+        <path d="M20 18c3 7 7 9 7 16a7 7 0 0 1-14 0c0-5 3-7 5-10 0 3 1 5 2 4 0-5 0-7 0-10z" fill="#ffe9b0"/>
+        <path d="M7 52h26l-4 9H11z" fill="#4c3523" stroke="#2a1b10" stroke-width="1.4"/>
+        <path d="M20 61v18" stroke="#3a2718" stroke-width="4"/>
+      </svg></div>
+      <div id="enemies" class="enemies"></div>
+      <div id="battle-log" class="battle-log">던전에 입장했다</div>
+    </div>
+
+    <div class="battle-status">
+      <div id="energy" class="energy" aria-label="에너지"></div>
+      <div id="statuses" class="statuses"></div>
+      <div id="piles" class="piles"><span id="pile-draw">▤ 0</span><span id="pile-discard">▥ 0</span></div>
+    </div>
+
+    <div id="hand" class="hand"></div>
+
+    <div class="battle-actions">
+      <div id="target-hint" class="target-hint">대상</div>
+      <button id="btn-end" class="btn btn-end" type="button">턴 종료</button>
+    </div>
+  </section>
+
+  <!-- =============================== 오버레이 =============================== -->
+  <div id="overlay" class="overlay" hidden>
+    <div id="panel" class="panel" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <div id="floaters" class="floaters" aria-hidden="true"></div>
+</div>
+
+<script src="core.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
