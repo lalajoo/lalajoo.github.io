@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#ffdf9b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="따끈따끈 붕어빵 타이쿤 — 반죽 붓고, 뒤집고, 서빙하는 3초 규칙 포장마차 경영 게임.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>따끈따끈 붕어빵 타이쿤</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ============================== 홈 ============================== -->
+  <section id="screen-home" class="screen is-on">
+    <div class="home-wrap">
+      <div class="home-top">
+        <span class="brand">청솔제이</span>
+        <div class="home-icons">
+          <button id="btn-sound" class="icon-btn" aria-label="소리 켜기/끄기">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9h3l4.5-3.6v13.2L7 15H4z"/><path class="wave" d="M15.4 8.6a5 5 0 0 1 0 6.8M18 6a8.5 8.5 0 0 1 0 12"/></svg>
+          </button>
+          <button id="btn-help" class="icon-btn" aria-label="도움말">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.3 2.4c-.8.3-1 1-1 1.8"/><circle cx="12" cy="16.9" r="1"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="home-art" aria-hidden="true">
+        <svg viewBox="0 0 340 232" role="img">
+          <defs>
+            <linearGradient id="hSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffe8c2"/><stop offset="1" stop-color="#ffd3a3"/>
+            </linearGradient>
+            <linearGradient id="hWood" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#c88852"/><stop offset="1" stop-color="#9a5b2e"/>
+            </linearGradient>
+            <linearGradient id="hIron" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#5c4636"/><stop offset="1" stop-color="#3d2c21"/>
+            </linearGradient>
+            <radialGradient id="hSun" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#ffdca8"/><stop offset="0.55" stop-color="#ffbe6e" stop-opacity="0.55"/><stop offset="1" stop-color="#ffbe6e" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="hFish" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f9d68f"/><stop offset="0.45" stop-color="#eeb254"/><stop offset="1" stop-color="#c47a24"/>
+            </linearGradient>
+            <path id="bfish" d="M-36 0c0-11 11-19 26-19 12 0 21 7 29 14v10c-8 7-17 14-29 14-15 0-26-8-26-19z" />
+            <path id="btail" d="M17-13L36 0 17 13z"/>
+            <path id="bfin" d="M-2-17C2-25 8-26 13-17z"/>
+          </defs>
+
+          <rect width="340" height="232" rx="26" fill="url(#hSky)"/>
+          <circle cx="272" cy="62" r="58" fill="url(#hSun)"/>
+          <circle cx="272" cy="62" r="21" fill="#ffc276"/>
+          <path d="M0 122c34-16 58-6 84 4s54 6 82-6 58-14 92-2 60 8 82-2v40H0z" fill="#eeb79c" opacity="0.85"/>
+          <path d="M0 136c40-10 66 2 96 8s64 4 96-6 66-8 96 2 34 6 52 0v92H0z" fill="#e0a085" opacity="0.6"/>
+
+          <!-- 전구 줄 -->
+          <path d="M8 30q82 30 164 0t160 6" fill="none" stroke="#8a5a37" stroke-width="1.6" opacity="0.55"/>
+          <g fill="#ffe6a8">
+            <circle cx="46" cy="39" r="3.4"/><circle cx="104" cy="44" r="3.4"/><circle cx="162" cy="35" r="3.4"/>
+            <circle cx="222" cy="34" r="3.4"/><circle cx="284" cy="40" r="3.4"/>
+          </g>
+
+          <!-- 어닝 -->
+          <g>
+            <path d="M34 74h272v14H34z" fill="#e05840"/>
+            <g fill="#fff4dd">
+              <path d="M34 74h34v14H34zM102 74h34v14h-34zM170 74h34v14h-34zM238 74h34v14h-34z"/>
+            </g>
+            <path d="M34 88h272a0 0 0 0 1 0 0v3c0 5-7 9-16 9H50c-9 0-16-4-16-9z" fill="#f7e6c8"/>
+            <g fill="#f7e6c8">
+              <circle cx="50" cy="98" r="9"/><circle cx="118" cy="98" r="9"/><circle cx="186" cy="98" r="9"/><circle cx="254" cy="98" r="9"/><circle cx="306" cy="98" r="9"/>
+            </g>
+          </g>
+
+          <!-- 간판 -->
+          <g>
+            <rect x="214" y="112" width="94" height="28" rx="8" fill="#fff6e2" stroke="#b9713f" stroke-width="3"/>
+            <text x="261" y="132" text-anchor="middle" font-family="'Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="16" font-weight="800" fill="#8a4529">붕어빵</text>
+          </g>
+
+          <!-- 카트 몸체 -->
+          <rect x="26" y="132" width="288" height="92" rx="14" fill="url(#hWood)"/>
+          <rect x="26" y="132" width="288" height="10" rx="5" fill="#d69a63" opacity="0.7"/>
+          <g stroke="#7d441f" stroke-width="2" opacity="0.35">
+            <path d="M60 142v74M110 142v74M160 142v74M210 142v74M260 142v74"/>
+          </g>
+
+          <!-- 철판 -->
+          <rect x="44" y="146" width="252" height="64" rx="12" fill="url(#hIron)"/>
+          <g>
+            <g transform="translate(95 179) scale(0.86)">
+              <use href="#bfish" fill="url(#hFish)" stroke="#a9671f" stroke-width="2.6"/>
+              <use href="#btail" fill="#e3a348" stroke="#a9671f" stroke-width="2.4"/>
+              <use href="#bfin" fill="#e3a348" stroke="#a9671f" stroke-width="2.2"/>
+              <circle cx="-16" cy="-4" r="2.6" fill="#5b3418"/>
+            </g>
+            <g transform="translate(171 179) scale(0.86)">
+              <use href="#bfish" fill="url(#hFish)" stroke="#a9671f" stroke-width="2.6"/>
+              <use href="#btail" fill="#e3a348" stroke="#a9671f" stroke-width="2.4"/>
+              <use href="#bfin" fill="#e3a348" stroke="#a9671f" stroke-width="2.2"/>
+              <circle cx="-16" cy="-4" r="2.6" fill="#5b3418"/>
+            </g>
+            <g transform="translate(247 179) scale(0.86)">
+              <use href="#bfish" fill="#cf8b38" stroke="#a9671f" stroke-width="2.6"/>
+              <use href="#btail" fill="#c47a24" stroke="#a9671f" stroke-width="2.4"/>
+              <use href="#bfin" fill="#c47a24" stroke="#a9671f" stroke-width="2.2"/>
+              <circle cx="-16" cy="-4" r="2.6" fill="#4a2b14"/>
+            </g>
+          </g>
+
+          <!-- 김 -->
+          <g fill="none" stroke="#fffdf5" stroke-width="6" stroke-linecap="round" opacity="0.8">
+            <path d="M92 142c-5-8 5-12 0-20s4-10 0-16"/>
+            <path d="M168 142c-6-9 6-13 0-22s5-10 0-16"/>
+          </g>
+
+          <!-- 트레이 -->
+          <rect x="96" y="212" width="148" height="14" rx="7" fill="#7d441f" opacity="0.35"/>
+        </svg>
+      </div>
+
+      <div class="home-copy">
+        <p class="kicker">포장마차 3초 경영</p>
+        <h1 class="title">따끈따끈<br><span>붕어빵 타이쿤</span></h1>
+        <p class="latin">BUNG-EO TYCOON</p>
+      </div>
+
+      <div class="home-stats">
+        <div class="stat"><b id="st-coins">0</b><span>보유 코인</span></div>
+        <div class="stat"><b id="st-best">0</b><span>최고 매출</span></div>
+        <div class="stat"><b id="st-served">0</b><span>판매한 붕어빵</span></div>
+      </div>
+
+      <div class="home-steps">
+        <div class="home-step"><b>1</b><span><strong>반죽 붓기</strong> 맛을 고르고 빈 틀을 탭</span></div>
+        <div class="home-step"><b>2</b><span><strong>뒤집기</strong> 앞면이 노릇해지면 한 번 더</span></div>
+        <div class="home-step"><b>3</b><span><strong>서빙</strong> 트레이의 붕어빵을 탭</span></div>
+      </div>
+
+      <div class="home-buttons">
+        <button id="btn-day" class="big-btn">
+          <span class="bb-top">오늘 영업 시작</span>
+          <span class="bb-sub" id="day-label">DAY 1 · 목표 700원</span>
+        </button>
+        <div class="row-btns">
+          <button id="btn-rush" class="mid-btn">
+            <span>무한 러시</span>
+            <em id="rush-best">최고 0원</em>
+          </button>
+          <button id="btn-upgrade" class="mid-btn">
+            <span>가게 업그레이드</span>
+            <em id="up-count">0 / 5 완료</em>
+          </button>
+        </div>
+      </div>
+      <p class="home-foot">반죽 붓고 · 뒤집고 · 서빙하면 끝</p>
+    </div>
+  </section>
+
+  <!-- ============================== 플레이 ============================== -->
+  <section id="screen-play" class="screen">
+    <header id="hud">
+      <div class="hud-left">
+        <div class="coin-pill">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="#f7c34c" stroke="#c98a20" stroke-width="1.6"/><circle cx="12" cy="12" r="6.4" fill="none" stroke="#c98a20" stroke-width="1.3" opacity="0.75"/><path d="M12 8.4v7.2M9.6 10.4h4.2a1.6 1.6 0 0 1 0 3.2H10" fill="none" stroke="#8a5714" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <b id="hud-coins">0</b>
+        </div>
+        <div class="combo-chip" id="combo-chip"><span>COMBO</span><b>x0</b></div>
+      </div>
+      <div class="hud-mid">
+        <div class="hud-line"><span id="hud-mode">DAY 1</span><b id="hud-clock">60</b></div>
+        <div class="meter"><i id="hud-meter"></i></div>
+        <div class="hud-sub" id="hud-sub"></div>
+      </div>
+      <div class="hud-right">
+        <div class="hearts" id="hud-hearts"></div>
+        <button id="btn-pause" class="icon-btn" aria-label="일시정지">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7.9" y="5.6" width="3" height="12.8" rx="1.1"/><rect x="13.1" y="5.6" width="3" height="12.8" rx="1.1"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div id="stage">
+      <canvas id="scene"></canvas>
+      <div id="toast" class="toast"></div>
+    </div>
+
+    <footer id="traybar">
+      <div class="fill-row" id="fill-row"></div>
+      <p class="hint" id="hint">틀을 탭해 반죽 붓기 · 노릇해지면 한 번 더!</p>
+    </footer>
+  </section>
+
+  <!-- ============================== 오버레이 ============================== -->
+  <div id="overlay" class="overlay is-off" role="dialog" aria-modal="true">
+    <div id="panel" class="panel"></div>
+  </div>
+</div>
+<script src="core.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

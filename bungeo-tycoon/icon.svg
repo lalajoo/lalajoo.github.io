@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff8e8"/>
+      <stop offset="0.62" stop-color="#ffe3b0"/>
+      <stop offset="1" stop-color="#ffc987"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="50%" cy="42%" r="52%">
+      <stop offset="0" stop-color="#fff3cd" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#ffd489" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fish" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd997"/>
+      <stop offset="0.5" stop-color="#f0ad4e"/>
+      <stop offset="1" stop-color="#cf8126"/>
+    </linearGradient>
+    <linearGradient id="tail" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#e8a145"/>
+      <stop offset="1" stop-color="#c1761f"/>
+    </linearGradient>
+    <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c98a55"/>
+      <stop offset="1" stop-color="#9a5b2e"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1024" height="1024" rx="232" fill="url(#bg)"/>
+  <circle cx="512" cy="470" r="430" fill="url(#sun)"/>
+
+  <!-- 어닝 줄 -->
+  <g opacity="0.9">
+    <rect x="0" y="0" width="1024" height="72" fill="#e05840"/>
+    <g fill="#fff4dd">
+      <rect x="0" y="0" width="128" height="72"/><rect x="256" y="0" width="128" height="72"/>
+      <rect x="512" y="0" width="128" height="72"/><rect x="768" y="0" width="128" height="72"/>
+    </g>
+    <g fill="#fff4dd">
+      <circle cx="64" cy="72" r="40"/><circle cx="192" cy="72" r="40"/><circle cx="320" cy="72" r="40"/>
+      <circle cx="448" cy="72" r="40"/><circle cx="576" cy="72" r="40"/><circle cx="704" cy="72" r="40"/>
+      <circle cx="832" cy="72" r="40"/><circle cx="960" cy="72" r="40"/>
+    </g>
+  </g>
+
+  <!-- 김 -->
+  <g fill="none" stroke="#fffdf5" stroke-width="26" stroke-linecap="round" opacity="0.9">
+    <path d="M380 330c-24-44 26-58 0-104s22-56 0-96"/>
+    <path d="M512 300c-28-48 30-64 0-114s26-60 0-102"/>
+    <path d="M646 330c-24-44 26-58 0-104s22-56 0-96"/>
+  </g>
+
+  <!-- 철판 -->
+  <rect x="120" y="700" width="784" height="180" rx="70" fill="url(#plate)"/>
+  <rect x="150" y="722" width="724" height="48" rx="24" fill="#e2ab74" opacity="0.45"/>
+
+  <!-- 붕어빵 -->
+  <g>
+    <path d="M660 610l150-118v236z" fill="url(#tail)" stroke="#a9671f" stroke-width="12" stroke-linejoin="round"/>
+    <path d="M292 610c0-124 112-216 258-216s258 92 258 216-112 216-258 216S292 734 292 610z"
+          fill="url(#fish)" stroke="#a9671f" stroke-width="12"/>
+    <path d="M470 402c34-56 96-64 138-24-42 6-74 22-96 54z" fill="#e8a145" stroke="#a9671f" stroke-width="10" stroke-linejoin="round"/>
+    <circle cx="404" cy="566" r="28" fill="#5b3418"/>
+    <circle cx="396" cy="557" r="9" fill="#fff6e2"/>
+    <g fill="none" stroke="#b9772a" stroke-width="10" opacity="0.5" stroke-linecap="round">
+      <path d="M470 566c30-26 62-26 92 0"/>
+      <path d="M540 566c30-26 62-26 92 0"/>
+      <path d="M610 566c26-22 52-22 78 0"/>
+    </g>
+  </g>
+
+  <!-- 청솔제이 -->
+  <text x="512" y="944" text-anchor="middle" font-family="Helvetica, Arial, sans-serif"
+        font-size="42" font-weight="700" letter-spacing="8" fill="#b07340" opacity="0.75">CHEONG SOL J</text>
+</svg>
