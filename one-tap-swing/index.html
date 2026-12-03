@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#050912">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="원탭 스윙 — 탭 한 번으로 고리에 줄을 걸고, 탭 한 번으로 하늘을 가르는 네온 스윙 아케이드.">
+<title>원탭 스윙 · ONE-TAP SWING</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="game" aria-label="원탭 스윙 게임 화면"></canvas>
+
+  <!-- HUD -->
+  <div id="hud" class="hud">
+    <div class="hud-left">
+      <button id="btn-pause" class="icon-btn" aria-label="일시정지">❚❚</button>
+      <div class="hud-mode">
+        <span id="hud-label">무한 스윙</span>
+        <span id="hud-sub" class="hud-sub">앵커 0개</span>
+      </div>
+    </div>
+    <div class="hud-right">
+      <div class="hud-score"><span id="hud-score">0</span><small>점</small></div>
+      <div class="hud-best">최고 <b id="hud-best">0</b></div>
+    </div>
+  </div>
+
+  <div id="combo" class="combo" aria-live="polite"></div>
+
+  <!-- HOME -->
+  <section id="home" class="screen screen-home">
+    <div class="brand">
+      <div class="brand-ring" aria-hidden="true"></div>
+      <h1>원탭 스윙</h1>
+      <p class="brand-en">ONE-TAP SWING</p>
+      <p class="brand-tag">탭 한 번, 고리에 걸고 — 다시 탭, 하늘로.</p>
+    </div>
+    <div class="menu">
+      <button id="btn-endless" class="big-btn primary">
+        <span class="big-btn-main">무한 스윙</span>
+        <span class="big-btn-sub">끝없이 이어지는 네온 항로</span>
+      </button>
+      <button id="btn-stages" class="big-btn">
+        <span class="big-btn-main">스테이지 40</span>
+        <span class="big-btn-sub">입문부터 마스터까지 40단계</span>
+      </button>
+      <div class="home-row">
+        <div class="best-chip">최고 기록 <b id="home-best">0</b></div>
+        <div class="best-chip" id="home-stars">별 <b>0</b>/120</div>
+        <button id="btn-sound" class="icon-btn sound" aria-label="소리 켜기/끄기">♪</button>
+      </div>
+      <p class="howto">
+        <b>탭</b> = 줄 걸기 · <b>다시 탭</b> = 놓고 날아가기<br>
+        금빛 구간에서 놓으면 <b class="gold">PERFECT</b> 가속!
+      </p>
+    </div>
+  </section>
+
+  <!-- STAGE SELECT -->
+  <section id="stages" class="screen screen-stages hidden">
+    <header class="sheet-head">
+      <button id="btn-back" class="icon-btn" aria-label="뒤로">‹</button>
+      <h2>스테이지</h2>
+      <div class="sheet-score">별 <b id="stage-stars">0</b>/120</div>
+    </header>
+    <div id="stage-grid" class="stage-grid"></div>
+  </section>
+
+  <!-- MODAL -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <p id="modal-kicker" class="modal-kicker">준비</p>
+      <h2 id="modal-title">탭하여 시작</h2>
+      <p id="modal-desc" class="modal-desc"></p>
+      <div id="modal-stars" class="modal-stars"></div>
+      <div id="modal-stats" class="modal-stats"></div>
+      <div id="modal-buttons" class="modal-buttons"></div>
+    </div>
+  </div>
+
+  <div id="rotate" class="rotate-hint hidden">세로 화면에서 가장 잘 보여요</div>
+</div>
+
+<script src="stages.js"></script>
+<script src="core.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
