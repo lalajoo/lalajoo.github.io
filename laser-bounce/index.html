@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#05060f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="레이저 바운스">
+<meta name="description" content="레이저 바운스 — 거울을 45°씩 돌려 빛을 꺾어 모든 보석을 한 번에 켜는 반사 퍼즐. 40 스테이지 + 무한 퍼즐.">
+<title>레이저 바운스 · LASER BOUNCE</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2305060f'/%3E%3Cpath d='M12 44h14' stroke='%23ff3355' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M26 44 44 20' stroke='%23ff3355' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M44 20 40 40' stroke='%23ff8fa3' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='44' cy='20' r='5' fill='%235ff0c8'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+  <span class="aur a1"></span><span class="aur a2"></span><span class="aur a3"></span>
+  <span class="grid"></span>
+</div>
+
+<div id="app">
+
+  <!-- ==================== HOME ==================== -->
+  <section id="screen-home" class="screen is-active" aria-label="홈">
+    <header class="hdr">
+      <div class="brand">청솔제이</div>
+      <div class="hdr-btns">
+        <button id="btn-help" class="icon-btn" type="button" aria-label="게임 방법">?</button>
+        <button id="btn-sound-home" class="icon-btn" type="button" aria-label="소리 켜기/끄기"><span data-sound-icon>🔊</span></button>
+      </div>
+    </header>
+
+    <div class="home-main">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 200 200" class="logo-svg">
+          <defs>
+            <linearGradient id="lbBeam" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#ff3355"/><stop offset="1" stop-color="#ffc2cd"/>
+            </linearGradient>
+            <linearGradient id="lbBeam2" x1="0" y1="1" x2="0" y2="0">
+              <stop offset="0" stop-color="#ff8fa3"/><stop offset="1" stop-color="#8cffe4"/>
+            </linearGradient>
+            <linearGradient id="lbMirror" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#b9c8e8"/><stop offset="1" stop-color="#5b6a92"/>
+            </linearGradient>
+            <linearGradient id="lbBody" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#2c3652"/><stop offset="1" stop-color="#101528"/>
+            </linearGradient>
+            <radialGradient id="lbGem" cx="36%" cy="28%" r="78%">
+              <stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#9dffe6"/><stop offset="1" stop-color="#17a88b"/>
+            </radialGradient>
+            <filter id="lbGlow" x="-80%" y="-80%" width="260%" height="260%">
+              <feGaussianBlur stdDeviation="5" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <filter id="lbSoft" x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur stdDeviation="9" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <g opacity=".28" stroke="#7c8bc4" fill="none" stroke-width="1">
+            <path d="M20 60h160M20 100h160M20 140h160M60 20v160M100 20v160M140 20v160"/>
+          </g>
+          <g filter="url(#lbSoft)" opacity=".55">
+            <path d="M46 100h50" stroke="#ff3355" stroke-width="9" stroke-linecap="round"/>
+            <path d="M100 92V52" stroke="#ff8fa3" stroke-width="9" stroke-linecap="round"/>
+          </g>
+          <g filter="url(#lbGlow)">
+            <rect x="10" y="85" width="36" height="30" rx="9" fill="url(#lbBody)" stroke="#ff3355" stroke-width="2.4"/>
+            <path d="M46 100h50" stroke="url(#lbBeam)" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="45" cy="100" r="4.6" fill="#ffe3e8"/>
+            <g transform="rotate(-45 100 100)">
+              <rect x="74" y="93" width="52" height="14" rx="7" fill="url(#lbMirror)"/>
+              <rect x="77" y="94.6" width="46" height="3.2" rx="1.6" fill="#ffffff" opacity=".85"/>
+            </g>
+            <path d="M100 92V52" stroke="url(#lbBeam2)" stroke-width="7" stroke-linecap="round"/>
+            <g transform="translate(100 34)">
+              <path d="M0-17 14-6 9.5 15-9.5 15-14-6Z" fill="url(#lbGem)" stroke="#dcfff8" stroke-width="1.8"/>
+              <path d="M0-17V15M-14-6H14" stroke="#ffffff" stroke-width="1" opacity=".45"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <h1 class="title-h1">
+        <span class="t-en">LASER</span>
+        <span class="t-en t-bounce">BOUNCE</span>
+        <span class="t-ko">레이저 바운스</span>
+      </h1>
+      <p class="tagline">거울을 돌려, <b>빛을 이어라</b></p>
+
+      <div class="actions">
+        <button id="btn-stages" class="btn btn-primary" type="button">
+          <span class="btn-label">스테이지</span>
+          <span class="btn-sub"><b id="stage-progress">0</b> / 40 클리어</span>
+        </button>
+        <button id="btn-endless" class="btn btn-ghost" type="button">
+          <span class="btn-label">무한 퍼즐</span>
+          <span class="btn-sub">최고 연속 <b id="endless-best">0</b> · 끝없이 이어지는 반사 퍼즐</span>
+        </button>
+      </div>
+
+      <div class="best-card">
+        <span class="best-label">★</span><b id="home-stars">0</b><span class="best-unit">/120</span>
+        <span class="best-sep">·</span>
+        <span class="best-label">연속</span><b id="home-streak">0</b>
+        <span class="best-sep">·</span>
+        <span class="best-label">클리어</span><b id="home-cleared">0</b>
+      </div>
+
+      <div class="howto">
+        <div class="how"><i>1</i><span>거울을 탭해<br>45° 회전</span></div>
+        <div class="arr">›</div>
+        <div class="how"><i>2</i><span>빛줄기가<br>실시간 반사</span></div>
+        <div class="arr">›</div>
+        <div class="how"><i>3</i><span>보석을 모두<br>동시에 점등</span></div>
+      </div>
+    </div>
+
+    <footer class="home-foot">© 2026 청솔제이 · LASER BOUNCE v1.0</footer>
+  </section>
+
+  <!-- ==================== STAGES ==================== -->
+  <section id="screen-stages" class="screen" aria-label="스테이지 선택">
+    <header class="hdr hdr-stages">
+      <button id="btn-back-home" class="icon-btn" type="button" aria-label="뒤로">‹</button>
+      <h2 class="hdr-title">스테이지</h2>
+      <div class="stage-total"><b id="stage-cleared">0</b><span>/40</span></div>
+    </header>
+    <div class="stage-legend">
+      <span><i class="lg-mirror"></i>거울 · 탭하면 45°</span>
+      <span><i class="lg-gem"></i>보석 · 모두 켜면 클리어</span>
+      <span><i class="lg-prism"></i>프리즘 · 빛이 갈라짐</span>
+    </div>
+    <div id="stage-grid" class="stage-grid"></div>
+    <p class="stage-note">별 3개는 <b>최소 탭</b>으로 풀었을 때 · 순서대로 열려요</p>
+  </section>
+
+  <!-- ==================== GAME ==================== -->
+  <section id="screen-game" class="screen" aria-label="게임">
+    <div class="hud">
+      <div class="hud-left">
+        <div id="hud-mode" class="hud-mode">스테이지 1 · 첫 빛</div>
+        <div class="hud-gems">
+          <span class="gem-chip"><b id="hud-gems">0</b>/<span id="hud-gems-total">1</span> 보석</span>
+          <span id="hud-par" class="par-chip">최소 <b>1</b>탭</span>
+        </div>
+      </div>
+      <div class="hud-right">
+        <div id="hud-taps" class="tap-chip"><b>0</b><span>탭</span></div>
+        <button id="btn-sound" class="icon-btn sm" type="button" aria-label="소리 켜기/끄기"><span data-sound-icon>🔊</span></button>
+        <button id="btn-home" class="icon-btn sm" type="button" aria-label="홈으로">⌂</button>
+      </div>
+    </div>
+
+    <div class="tipbar"><div id="tip" class="tip"></div></div>
+
+    <div id="stage-wrap" class="stage-wrap">
+      <div id="board" class="board">
+        <canvas id="cv"></canvas>
+        <div id="flash" class="flash"></div>
+      </div>
+    </div>
+
+    <div class="dock">
+      <div class="dock-actions">
+        <button id="btn-undo" class="tool" type="button" aria-label="되돌리기"><span>↶</span><em>되돌리기</em></button>
+        <button id="btn-reset" class="tool" type="button" aria-label="초기화"><span>⟲</span><em>초기화</em></button>
+        <button id="btn-hint" class="tool" type="button" aria-label="힌트"><span>◎</span><em>힌트</em></button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div id="overlay" class="overlay" hidden>
+  <div id="panel" class="panel" role="dialog" aria-modal="true"></div>
+</div>
+
+<noscript><p class="noscript">이 게임을 하려면 JavaScript를 켜 주세요. / Please enable JavaScript.</p></noscript>
+
+<script src="core.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
