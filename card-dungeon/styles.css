@@ -45,6 +45,7 @@ body {
   position: relative;
   width: 100%;
   max-width: 470px;
+  height: 100vh; /* 구형 WebView 대비 */
   height: 100dvh;
   margin: 0 auto;
   overflow: hidden;
