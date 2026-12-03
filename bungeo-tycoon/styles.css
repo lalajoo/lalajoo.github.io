@@ -115,6 +115,7 @@ button:focus-visible { outline: 3px solid #f0a93c; outline-offset: 3px; }
   position: relative;
   display: flex;
   flex-direction: column;
+  justify-content: space-between;
   gap: 10px;
   min-height: 100%;
   padding: calc(var(--sat) + 10px) 20px calc(var(--sab) + 14px);
@@ -186,7 +187,7 @@ button:focus-visible { outline: 3px solid #f0a93c; outline-offset: 3px; }
 .stat b { display: block; font-size: 16px; font-weight: 900; color: var(--wood-deep); letter-spacing: -0.4px; }
 .stat span { display: block; font-size: 10.5px; color: var(--ink-soft); margin-top: 1px; }
 
-.home-buttons { margin-top: auto; display: flex; flex-direction: column; gap: 9px; padding-top: 6px; }
+.home-buttons { display: flex; flex-direction: column; gap: 9px; }
 
 .home-steps {
   display: grid;
