@@ -77,6 +77,7 @@
     this.releaseT = -1;
     this.attachT = 0;
     this.missFlash = 0;
+    this.pendingTap = 0;
     this.shake = 0;
     this.events = [];
     this.hopPerfect = false;
@@ -146,7 +147,12 @@
       if (this.phase === 'free') {
         var idx = this.attachable();
         this.taps++;
-        if (idx < 0) { this.missFlash = 0.35; this.events.push('miss'); return false; }
+        if (idx < 0) {
+          // 입력 버퍼: 아주 살짝 이른 탭은 0.3초 안에 사거리에 들어오면 자동으로 걸린다
+          this.pendingTap = 0.30;
+          return false;
+        }
+        this.pendingTap = 0;
         this._attach(idx);
         return true;
       }
@@ -257,6 +263,12 @@
         this.vy += TUNING.G * dt;
         this.x += this.vx * dt;
         this.y += this.vy * dt;
+        if (this.pendingTap > 0) {
+          this.pendingTap -= dt;
+          var pi = this.attachable();
+          if (pi >= 0) { this.pendingTap = 0; this._attach(pi); }
+          else if (this.pendingTap <= 0) { this.missFlash = 0.3; this.events.push('miss'); }
+        }
       } else if (this.phase === 'swing') {
         var p = anchorPos(this.anchors[this.attached], this.t);
         var alpha = TUNING.G * Math.cos(this.theta) / this.rope - TUNING.PUMP;
