@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#080d1a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="통통 숫자 합체">
+<meta name="description" content="통통 숫자 합체 — 같은 숫자 버블을 떨어뜨려 톡! 합치는 3초 규칙 물리 퍼즐. 무한 합체 + 스테이지 40.">
+<title>통통 숫자 합체 · BOUNCY MERGE</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23080d1a'/%3E%3Ccircle cx='24' cy='38' r='13' fill='%2325c9ea'/%3E%3Ccircle cx='43' cy='40' r='9' fill='%2322c07a'/%3E%3Ccircle cx='34' cy='22' r='7' fill='%23f6b301'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+  <span class="grid"></span>
+</div>
+
+<div id="app">
+
+  <!-- ==================== HOME ==================== -->
+  <section id="screen-home" class="screen is-active" aria-label="홈">
+    <header class="hdr">
+      <div class="brand">청솔제이</div>
+      <div class="hdr-btns">
+        <button id="btn-help" class="icon-btn" type="button" aria-label="게임 방법">?</button>
+        <button id="btn-sound-home" class="icon-btn" type="button" aria-label="소리 켜기/끄기"><span data-sound-icon>🔊</span></button>
+      </div>
+    </header>
+
+    <div class="home-main">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 180 150" class="logo-svg">
+          <defs>
+            <radialGradient id="bmA" cx="35%" cy="30%" r="72%">
+              <stop offset="0" stop-color="#ffffff"/><stop offset=".28" stop-color="#b6f7ff"/>
+              <stop offset=".7" stop-color="#25c9ea"/><stop offset="1" stop-color="#0a7f9c"/>
+            </radialGradient>
+            <radialGradient id="bmB" cx="35%" cy="30%" r="72%">
+              <stop offset="0" stop-color="#ffffff"/><stop offset=".28" stop-color="#fff0a3"/>
+              <stop offset=".7" stop-color="#f6b301"/><stop offset="1" stop-color="#a86f00"/>
+            </radialGradient>
+            <radialGradient id="bmC" cx="35%" cy="30%" r="72%">
+              <stop offset="0" stop-color="#ffffff"/><stop offset=".28" stop-color="#ffc0cf"/>
+              <stop offset=".7" stop-color="#f0456e"/><stop offset="1" stop-color="#a5133a"/>
+            </radialGradient>
+            <filter id="bmGlow" x="-60%" y="-60%" width="220%" height="220%">
+              <feGaussianBlur stdDeviation="5" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+          <g filter="url(#bmGlow)">
+            <circle cx="62" cy="96" r="30" fill="url(#bmA)" opacity=".95"/>
+            <circle cx="112" cy="102" r="24" fill="url(#bmB)" opacity=".95"/>
+            <circle cx="98" cy="56" r="19" fill="url(#bmC)" opacity=".95"/>
+            <circle cx="140" cy="60" r="11" fill="url(#bmA)" opacity=".85"/>
+          </g>
+          <g fill="#081426" font-family="system-ui,-apple-system,'Segoe UI',sans-serif" font-weight="800" text-anchor="middle">
+            <text x="62" y="105" font-size="24">2</text>
+            <text x="112" y="110" font-size="19">4</text>
+            <text x="98" y="64" font-size="16">8</text>
+          </g>
+          <g fill="#dff3ff" opacity=".9" font-family="system-ui,-apple-system,sans-serif" font-weight="700" font-size="13">
+            <text x="26" y="34">톡!</text>
+          </g>
+          <path d="M40 40c6-8 14-11 22-9" fill="none" stroke="#8fd8ff" stroke-width="2" stroke-linecap="round" opacity=".6" stroke-dasharray="3 5"/>
+        </svg>
+      </div>
+
+      <h1 class="title">
+        <span class="t-en">BOUNCY</span>
+        <span class="t-en t-merge">MERGE</span>
+        <span class="t-ko">통통 숫자 합체</span>
+      </h1>
+      <p class="tagline">같은 숫자끼리 <b>톡!</b> 붙으면 커진다</p>
+
+      <div class="actions">
+        <button id="btn-classic" class="btn btn-primary" type="button">
+          <span class="btn-label">무한 합체</span>
+          <span class="btn-sub">끝없이 쌓고 터뜨리기</span>
+        </button>
+        <button id="btn-stage" class="btn btn-ghost" type="button">
+          <span class="btn-label">스테이지 40</span>
+          <span class="btn-sub"><b id="home-stage-progress">0</b> / 40 클리어</span>
+        </button>
+      </div>
+
+      <div class="best-card">
+        <span class="best-label">최고 점수</span><b id="home-best">0</b>
+        <span class="best-sep">·</span>
+        <span class="best-label">최고 숫자</span><b id="home-best-lvl">2</b>
+      </div>
+
+      <div class="howto">
+        <div class="how"><i>1</i><span>좌우로<br>위치 잡기</span></div>
+        <div class="arr">›</div>
+        <div class="how"><i>2</i><span>톡!<br>떨어뜨리기</span></div>
+        <div class="arr">›</div>
+        <div class="how"><i>3</i><span>같은 숫자면<br>합체!</span></div>
+      </div>
+    </div>
+
+    <footer class="home-foot">© 2026 청솔제이 · BOUNCY MERGE v1.0</footer>
+  </section>
+
+  <!-- ==================== STAGES ==================== -->
+  <section id="screen-stages" class="screen" aria-label="스테이지 선택">
+    <header class="hdr hdr-stages">
+      <button id="btn-back-home" class="icon-btn" type="button" aria-label="뒤로">‹</button>
+      <h2 class="hdr-title">스테이지</h2>
+      <div class="stage-total"><b id="stage-cleared">0</b><span>/40</span></div>
+    </header>
+    <div class="stage-legend">
+      <span><i class="dot g"></i>같은 숫자 = 합체</span>
+      <span><b class="glyph">◍</b>탄성 범퍼</span>
+      <span><b class="glyph">／</b>경사 가이드</span>
+    </div>
+    <div id="stage-grid" class="stage-grid"></div>
+    <p class="stage-note">별 3개는 <b>드롭을 아끼고</b> 클리어했을 때 · 목표 숫자 이상이면 인정</p>
+  </section>
+
+  <!-- ==================== GAME ==================== -->
+  <section id="screen-game" class="screen" aria-label="게임">
+    <div class="hud">
+      <div class="hud-left">
+        <div id="hud-mode" class="hud-mode">무한 합체</div>
+        <div class="hud-score"><b id="hud-score">0</b><span>점</span></div>
+        <div id="hud-goal" class="hud-goal"></div>
+      </div>
+      <div class="hud-right">
+        <div class="next-chip" title="다음 버블">
+          <span class="next-label">NEXT</span>
+          <div id="next-bubble" class="next-bubble">2</div>
+        </div>
+        <button id="btn-sound" class="icon-btn sm" type="button" aria-label="소리 켜기/끄기"><span data-sound-icon>🔊</span></button>
+        <button id="btn-restart" class="icon-btn sm" type="button" aria-label="다시하기">↻</button>
+        <button id="btn-pause" class="icon-btn sm" type="button" aria-label="일시정지">❚❚</button>
+        <button id="btn-home" class="icon-btn sm" type="button" aria-label="홈으로">⌂</button>
+      </div>
+    </div>
+
+    <div id="board" class="board">
+      <canvas id="cv"></canvas>
+      <div id="combo" class="combo" hidden><b id="combo-n">x2</b><span>콤보</span></div>
+      <div id="toast" class="toast"></div>
+    </div>
+
+    <div class="dock">
+      <div class="dock-left">
+        <div id="moves-chip" class="moves-chip">남은 드롭 <b id="moves-left">0</b></div>
+        <div id="dock-hint" class="dock-hint">좌우로 움직여 떨어뜨리세요</div>
+      </div>
+      <button id="btn-drop" class="btn-drop" type="button">떨어뜨리기</button>
+    </div>
+  </section>
+</div>
+
+<div id="overlay" class="overlay" hidden>
+  <div id="panel" class="panel" role="dialog" aria-modal="true"></div>
+</div>
+
+<noscript><p class="noscript">이 게임을 하려면 JavaScript를 켜 주세요. / Please enable JavaScript.</p></noscript>
+
+<script src="core.js"></script>
+<script src="stages.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
