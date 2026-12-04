@@ -1249,9 +1249,9 @@
       el.setAttribute('aria-label', st.id + '탄 ' + st.name + (locked ? ' 잠김' : ''));
       var stars = save.stars[st.id] || 0;
       var maxS = maxStars(st);
-      el.innerHTML = '<span class="num">' + (locked ? '🔒' : st.id) + '</span>' +
+      el.innerHTML = '<span class="num">' + st.id + '</span>' +
         '<span class="nm">' + st.name + '</span>' +
-        '<span class="st">' + (locked ? '' : '★'.repeat(stars) + '☆'.repeat(Math.max(0, maxS - stars))) + '</span>';
+        '<span class="st">' + (locked ? '잠김' : '★'.repeat(stars) + '☆'.repeat(Math.max(0, maxS - stars))) + '</span>';
       el.addEventListener('click', function () {
         Sound.ensure();
         if (locked) { Sound.deny(); return; }
