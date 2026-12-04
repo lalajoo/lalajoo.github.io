@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9ee8fb"/><stop offset="0.55" stop-color="#c9f2fb"/><stop offset="1" stop-color="#ffe9bd"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#22b2d8"/><stop offset="1" stop-color="#63dbee"/>
+    </linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5a6474"/><stop offset="1" stop-color="#3c4552"/>
+    </linearGradient>
+    <linearGradient id="car" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#66cffa"/><stop offset="1" stop-color="#1c86cb"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fff5cc"/><stop offset="0.55" stop-color="#ffdc8c" stop-opacity="0.8"/><stop offset="1" stop-color="#ffdc8c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="220" fill="url(#sky)"/>
+  <circle cx="790" cy="250" r="190" fill="url(#sun)"/>
+  <circle cx="790" cy="250" r="78" fill="#ffe28c"/>
+  <path d="M0 470c120-34 214 20 330 12s212-52 336-30 236 42 358 10v210H0z" fill="url(#sea)"/>
+  <g stroke="#ffffff" stroke-opacity="0.6" stroke-width="16" fill="none" stroke-linecap="round">
+    <path d="M110 540c40-14 74 14 114 0s74 14 114 0"/>
+    <path d="M600 585c40-14 74 14 114 0s74 14 114 0"/>
+    <path d="M250 640c40-14 74 14 114 0s74 14 114 0"/>
+  </g>
+  <path d="M0 620c130-40 240 24 360 14s236-52 356-30 180 34 308 12v408H0z" fill="#ffe4b0"/>
+  <path d="M-60 900c170-60 250-230 420-250 190-22 250 130 420 108 130-16 190-84 300-96"
+        fill="none" stroke="#ef5a4c" stroke-width="170" stroke-linecap="round"/>
+  <path d="M-60 900c170-60 250-230 420-250 190-22 250 130 420 108 130-16 190-84 300-96"
+        fill="none" stroke="url(#road)" stroke-width="140" stroke-linecap="round"/>
+  <path d="M-60 900c170-60 250-230 420-250 190-22 250 130 420 108 130-16 190-84 300-96"
+        fill="none" stroke="#ffeaa8" stroke-width="12" stroke-dasharray="52 52" stroke-linecap="round" opacity="0.9"/>
+  <g transform="translate(455 640) rotate(-18)">
+    <ellipse cx="0" cy="30" rx="132" ry="30" fill="#0d2f47" opacity="0.2"/>
+    <rect x="-118" y="-58" width="236" height="116" rx="40" fill="url(#car)"/>
+    <rect x="-64" y="-38" width="86" height="76" rx="22" fill="#eefaff"/>
+    <rect x="34" y="-38" width="40" height="76" rx="16" fill="#c3e9f8"/>
+    <rect x="-128" y="-66" width="28" height="132" rx="12" fill="#123247"/>
+    <rect x="-100" y="-70" width="42" height="16" rx="8" fill="#ffd24a"/>
+    <rect x="66" y="-70" width="42" height="16" rx="8" fill="#ffd24a"/>
+    <circle cx="-66" cy="-64" r="19" fill="#1b2531"/><circle cx="-66" cy="64" r="19" fill="#1b2531"/>
+    <circle cx="64" cy="-64" r="19" fill="#1b2531"/><circle cx="64" cy="64" r="19" fill="#1b2531"/>
+  </g>
+  <g fill="#ffffff" opacity="0.85">
+    <rect x="250" y="470" width="70" height="12" rx="6" transform="rotate(-8 250 470)"/>
+    <rect x="196" y="512" width="52" height="12" rx="6" transform="rotate(-8 196 512)"/>
+  </g>
+</svg>
