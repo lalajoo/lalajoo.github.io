@@ -427,9 +427,11 @@
       ctx.strokeStyle = "#8a6a44"; ctx.lineWidth = o * 0.14; ctx.lineCap = "round";
       ctx.beginPath(); ctx.moveTo(o * 0.7, -o * 0.3); ctx.lineTo(o * 1.15, -o * 1.25); ctx.stroke();
       ctx.fillStyle = "#cfd6dd";
+      ctx.strokeStyle = "#8f8677";
+      ctx.lineWidth = o * 0.07;
       ctx.beginPath();
       ctx.moveTo(o * 1.0, -o * 1.35); ctx.lineTo(o * 1.5, -o * 1.2); ctx.lineTo(o * 1.2, -o * 0.85);
-      ctx.closePath(); ctx.fill();
+      ctx.closePath(); ctx.fill(); ctx.stroke();
     } else {
       /* boss */
       var b = 13.0 * PX;
@@ -730,7 +732,7 @@
     }
   }
 
-  var STAR_RING = ["#cfdcec", "#93dcc8", "#93c8ef", "#c4a8ee", "#f7c34c"];
+  var STAR_RING = ["#dbe6f4", "#8fd6f2", "#a9a4f0", "#f2a6d8", "#f7c34c"];
 
   function unitMarkup(u) {
     var stars = "";
