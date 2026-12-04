@@ -508,8 +508,8 @@
       popText('+' + fmt(run.lastGain), card, run.combo >= T.feverAt ? 'gold' : '');
       if (run.combo >= 2) popText('콤보 ×' + run.combo, card, 'combo');
       if (card) {
-        card.classList.add('pop');
-        setTimeout(function () { card.classList.remove('pop'); }, 360);
+        card.classList.add('card-pop');
+        setTimeout(function () { card.classList.remove('card-pop'); }, 380);
       }
       if (run.gotGold && card && run.cards[run.order[pos]].golden) {
         popText('황금 카드 +' + T.goldTime + '초', card, 'gold');
