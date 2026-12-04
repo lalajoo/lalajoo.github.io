@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8fd4f7"/><stop offset="0.55" stop-color="#c8ecff"/><stop offset="1" stop-color="#eaf9e6"/>
+    </linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#aee083"/><stop offset="1" stop-color="#7cc85c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fff8c8" stop-opacity="0.95"/><stop offset="1" stop-color="#fff8c8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c48a4d"/><stop offset="1" stop-color="#8b5a2b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#sky)"/>
+  <circle cx="782" cy="238" r="184" fill="url(#glow)"/>
+  <circle cx="782" cy="238" r="86" fill="#ffe98a"/>
+  <g fill="#ffffff" opacity="0.9">
+    <ellipse cx="238" cy="258" rx="104" ry="50"/><ellipse cx="318" cy="238" rx="64" ry="42"/>
+    <ellipse cx="556" cy="150" rx="72" ry="34"/>
+  </g>
+  <path d="M0 700c180-84 320-46 500 12s338 44 524-24v336H0z" fill="url(#hill)"/>
+  <path d="M0 790c200-56 340-12 520 24s330 10 504-30v240H0z" fill="#6cbb52" opacity="0.9"/>
+
+  <!-- 과녁 -->
+  <g transform="translate(738 690)">
+    <path d="M-6 92l-44 128h28l34-104z" fill="#a97445"/>
+    <path d="M6 92l44 128h-28l-34-104z" fill="#a97445"/>
+    <circle r="112" fill="#fbf4e2" stroke="#e2d3b2" stroke-width="10"/>
+    <circle r="86" fill="#f4a261"/>
+    <circle r="58" fill="#fdf7e8"/>
+    <circle r="32" fill="#e05252"/>
+    <circle r="12" fill="#ffd75e"/>
+  </g>
+
+  <!-- 활과 화살 -->
+  <g transform="translate(430 430) rotate(-38)">
+    <path d="M0 -286c126 76 186 172 186 286S126 674 0 750" fill="none" stroke="url(#wood)" stroke-width="38" stroke-linecap="round"/>
+    <path d="M0 -286L-128 232 0 750" fill="none" stroke="#fffdf4" stroke-width="10" stroke-linejoin="round"/>
+    <path d="M-128 232L430 232" stroke="#b98d5c" stroke-width="18" stroke-linecap="round"/>
+    <path d="M430 232l70-30v60z" fill="#7a5a3a"/>
+    <path d="M-150 194l-62 38 62 38 30-38z" fill="#e05252"/>
+  </g>
+
+  <!-- 힘줄 손 -->
+  <circle cx="352" cy="300" r="52" fill="#f6cba1"/>
+</svg>

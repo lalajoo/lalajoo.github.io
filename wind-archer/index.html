@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#bde6ff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="바람의 궁수 — 바람을 읽고 활시위를 당겨 과녁을 맞히는 한 손 궁술 게임.">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>바람의 궁수 · WIND ARCHER</title>
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+<div id="app">
+
+  <!-- ===================== 홈 ===================== -->
+  <section id="screen-home" class="screen is-on">
+    <div class="home-scroll">
+      <header class="home-top">
+        <span class="brand">청솔제이</span>
+        <div class="home-icons">
+          <div class="coin-pill" aria-label="보유 코인">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="#ffd75e" stroke="#e0a72c" stroke-width="2"/><path d="M12 7.5v9M9.4 9.6h4a1.9 1.9 0 0 1 0 3.8h-4M9.4 13.4h4.6" fill="none" stroke="#b07a12" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <span id="home-coins">0</span>
+          </div>
+          <button class="icon-btn js-sound" aria-label="소리 켜기/끄기">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9h3l4.5-3.6v13.2L7 15H4z"/><path class="wave" d="M15.4 8.6a5 5 0 0 1 0 6.8M18 6a8.5 8.5 0 0 1 0 12"/><path class="mute" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg>
+          </button>
+          <button id="btn-help" class="icon-btn" aria-label="도움말">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle class="ring" cx="12" cy="12" r="9"/><path class="qmark" d="M9.6 9.3a2.5 2.5 0 1 1 3.3 2.4c-.8.3-1 1-1 1.8"/><circle class="qmark" cx="12" cy="17" r="1"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="home-art" aria-hidden="true">
+        <svg viewBox="0 0 340 222" role="img">
+          <defs>
+            <linearGradient id="hSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#9fdcff"/><stop offset="0.55" stop-color="#cfeeff"/><stop offset="1" stop-color="#eef9e8"/>
+            </linearGradient>
+            <linearGradient id="hFar" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#b6dcb0"/><stop offset="1" stop-color="#9ccf96"/>
+            </linearGradient>
+            <linearGradient id="hHill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#a8dd7c"/><stop offset="1" stop-color="#7ec95e"/>
+            </linearGradient>
+            <linearGradient id="hHill2" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#8fd06c"/><stop offset="1" stop-color="#63b34c"/>
+            </linearGradient>
+            <linearGradient id="hStone" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f6edda"/><stop offset="1" stop-color="#dccdb0"/>
+            </linearGradient>
+          </defs>
+
+          <rect width="340" height="222" fill="url(#hSky)"/>
+          <circle cx="278" cy="50" r="44" fill="#fff6c9" opacity="0.45"/>
+          <circle cx="278" cy="50" r="22" fill="#ffe98a"/>
+          <g fill="#ffffff" opacity="0.95">
+            <ellipse cx="58" cy="44" rx="24" ry="12"/><ellipse cx="80" cy="40" rx="16" ry="11"/>
+            <ellipse cx="38" cy="50" rx="14" ry="8"/>
+            <ellipse cx="196" cy="28" rx="18" ry="9"/><ellipse cx="213" cy="25" rx="12" ry="7"/>
+            <ellipse cx="150" cy="66" rx="14" ry="7" opacity="0.8"/>
+          </g>
+          <g fill="none" stroke="#8fb8cf" stroke-width="1.6" stroke-linecap="round" opacity="0.75">
+            <path d="M104 40q5-5 10 0M116 36q5-5 10 0"/>
+            <path d="M225 66q4-4 8 0M235 63q4-4 8 0"/>
+          </g>
+
+          <!-- 먼 산 -->
+          <path d="M0 150c30-26 56-34 84-20s46 18 74 4 50-24 82-8 62 20 100 6v90H0z" fill="url(#hFar)" opacity="0.85"/>
+          <!-- 성채 -->
+          <g>
+            <path d="M252 108h56v46h-56z" fill="url(#hStone)"/>
+            <path d="M252 108h10v-9h8v9h8v-9h8v9h8v-9h8v9h6v46h-56z" fill="#efe3ca"/>
+            <path d="M266 96h10v12h-10zM288 96h10v12h-10z" fill="#efe3ca"/>
+            <path d="M270 88h6l-3-9zM292 88h6l-3-9z" fill="#e07a5f"/>
+            <path d="M276 128h9v26h-9z" fill="#c9a86a"/>
+            <path d="M250 110l30-20 30 20z" fill="#e8836a"/>
+            <circle cx="280" cy="104" r="3" fill="#fff3c4"/>
+          </g>
+          <!-- 언덕 -->
+          <path d="M0 158c40-18 68-8 100 6s64 12 98-2 66-14 92 0 40 10 50 4v56H0z" fill="url(#hHill)"/>
+          <path d="M0 182c44-14 70-4 104 8s64 8 100-4 62-10 90 2 36 8 46 4v30H0z" fill="url(#hHill2)"/>
+
+          <!-- 과녁 -->
+          <g transform="translate(232 168)">
+            <path d="M-2 14l-9 24h6l7-20z" fill="#a9744a"/>
+            <path d="M2 14l9 24h-6l-7-20z" fill="#a9744a"/>
+            <circle r="17" fill="#fbf4e2" stroke="#e0d3b4" stroke-width="2"/>
+            <circle r="12" fill="#f4a261"/>
+            <circle r="7" fill="#f6f2e6"/>
+            <circle r="3" fill="#e05252"/>
+          </g>
+
+          <!-- 깃발 -->
+          <g>
+            <path d="M44 196v-40" stroke="#b98d5c" stroke-width="3" stroke-linecap="round"/>
+            <path d="M45 158c12-6 22-2 30-6-6 6-20 8-30 12z" fill="#5fb7e8"/>
+          </g>
+
+          <!-- 궁수 -->
+          <g transform="translate(72 176)">
+            <ellipse cx="0" cy="26" rx="17" ry="5" fill="#5aa646" opacity="0.45"/>
+            <path d="M-6 26l2-16h3l1 16z" fill="#7a5236"/>
+            <path d="M3 26l3-16h3l2 16z" fill="#7a5236"/>
+            <path d="M-8 6c0-8 5-13 9-13s9 5 9 13l-2 8h-14z" fill="#4e9c5a"/>
+            <path d="M-8 6l-4 9 3 2 5-7z" fill="#4e9c5a"/>
+            <circle cx="1" cy="-12" r="7" fill="#f5cba1"/>
+            <path d="M-6-13c0-6 4-9 8-9s8 3 8 9l-3-1c-2-4-8-4-10 0z" fill="#5a3d2b"/>
+            <path d="M-5-18c2-4 10-4 12 0-2 2-10 2-12 0z" fill="#79b85a"/>
+            <path d="M6 7c7-1 12-6 15-12" stroke="#8b5a2b" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+            <path d="M21-5c4 6 4 12 0 18" stroke="#8b5a2b" stroke-width="2.4" fill="none"/>
+            <path d="M21-5c-4 6-4 12 0 18" stroke="#f2ece0" stroke-width="1" fill="none"/>
+            <path d="M7 8l13-11" stroke="#c9a06a" stroke-width="1.6" stroke-linecap="round"/>
+          </g>
+
+          <!-- 바람 꽃잎 -->
+          <g fill="#ffd6e2" opacity="0.9">
+            <ellipse cx="130" cy="120" rx="3.4" ry="2" transform="rotate(-18 130 120)"/>
+            <ellipse cx="158" cy="96" rx="3" ry="1.8" transform="rotate(12 158 96)"/>
+            <ellipse cx="112" cy="86" rx="2.6" ry="1.6" transform="rotate(-30 112 86)"/>
+          </g>
+        </svg>
+        <div class="home-title">
+          <h1>바람의 궁수</h1>
+          <p>WIND ARCHER</p>
+        </div>
+      </div>
+
+      <div class="home-cta">
+        <button id="btn-continue" class="btn-play">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>
+          <span id="continue-label">스테이지 1 · 첫 번째 바람</span>
+        </button>
+        <div class="cta-row">
+          <button id="btn-endless" class="btn-soft">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 10.4-2.4M18 16A6 6 0 0 1 7.6 18.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M16 3v3.4h-3.4M8 21v-3.4h3.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            무한 챌린지
+          </button>
+          <button id="btn-upgrade" class="btn-soft">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6-5.3-2.9L6.7 19.6l1.1-6L3.4 9.4l6-.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            강화
+          </button>
+        </div>
+      </div>
+
+      <div class="stage-head">
+        <h2>스테이지</h2>
+        <span id="home-progress">0 / 30</span>
+      </div>
+      <div id="stage-grid" class="stage-grid"></div>
+
+      <footer class="home-foot">
+        <span>바람을 읽는 자가 과녁을 맞힌다</span>
+        <span class="best-line" id="home-best"></span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ===================== 플레이 ===================== -->
+  <section id="screen-play" class="screen">
+    <div class="field-wrap">
+      <canvas id="field" aria-label="궁술 경기장"></canvas>
+
+      <div class="hud">
+        <div class="hud-row">
+          <button id="btn-pause" class="icon-btn hud-btn" aria-label="일시정지">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h3v12H8zM13 6h3v12h-3z" fill="currentColor"/></svg>
+          </button>
+          <div class="hud-title">
+            <span id="hud-stage">스테이지 1</span>
+            <span id="hud-name">첫 번째 바람</span>
+          </div>
+          <div class="wind-chip" id="hud-wind">
+            <svg class="wind-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h9a3 3 0 1 0-3-3M3 12h13a3 3 0 1 1-3 3M3 16h6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+            <span id="hud-wind-dir">→</span>
+            <b id="hud-wind-val">0.0</b>
+            <span class="unit">m/s</span>
+          </div>
+          <button class="icon-btn hud-btn js-sound" aria-label="소리 켜기/끄기">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9h3l4.5-3.6v13.2L7 15H4z"/><path class="wave" d="M15.4 8.6a5 5 0 0 1 0 6.8M18 6a8.5 8.5 0 0 1 0 12"/><path class="mute" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="deck">
+      <div class="deck-stats">
+        <div class="arrows-box">
+          <span class="mini-label">화살</span>
+          <span id="hud-arrows" class="arrow-dots"></span>
+        </div>
+        <div id="hud-combo" class="combo-box is-off">콤보 <b>0</b></div>
+        <div class="score-box">
+          <span id="hud-score">0</span><span class="mini-label">점</span>
+        </div>
+      </div>
+      <div class="power-bar" id="power-bar">
+        <div class="power-track"><div class="power-fill" id="power-fill"></div></div>
+        <div class="power-meta">
+          <span id="power-pct">0%</span>
+          <span id="power-ang">45°</span>
+        </div>
+      </div>
+      <div class="aim-hint" id="hint">화면을 뒤로 당겨 조준 · 손을 떼면 발사</div>
+    </div>
+  </section>
+
+  <!-- ===================== 모달 ===================== -->
+  <div id="modal" class="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <h2 id="modal-title">제목</h2>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-actions" class="modal-actions"></div>
+    </div>
+  </div>
+</div>
+
+<script src="core.js?v=1"></script>
+<script src="game.js?v=1"></script>
+</body>
+</html>
