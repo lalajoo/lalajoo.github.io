@@ -1300,10 +1300,8 @@
 
   function updateCornerHint(run) {
     var el = $("corner");
-    var show = false, txt = "";
-    if (run.charge >= T.chargeMin && run.steer > 0.3) { show = true; txt = "손 떼면 터보!"; }
-    if (!show && run.slip > 0.45) { show = true; txt = "드리프트!"; }
-    el.textContent = txt;
+    var show = run.slip > 0.42 && run.combo >= 2;
+    el.textContent = show ? "드리프트 콤보 " + run.combo : "";
     el.classList.toggle("is-on", show);
   }
 

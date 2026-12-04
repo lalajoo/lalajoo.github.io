@@ -29,7 +29,8 @@
     "driftSpeedMin": 90, "driftSlipMin": 0.09, "driftCornerDrag": 0.16,
     "chargeRate": 0.50, "chargeSlipGain": 1.2, "chargeDecay": 0.50, "chargeMin": 0.42,
     "boostDur": 0.95, "boostMult": 1.28, "boostPop": 92, "boostAccel": 140,
-    "coinR": 30, "wallSlow": 0.86, "wallScrub": 150, "wallPenalty": 0.8,
+    "coinR": 30, "wallSlow": 0.80, "wallSoft": 0.93, "wallScrub": 95, "wallScrubSteer": 80,
+    "wallPenalty": 0.5, "wallPenaltySoft": 0.15, "wallHardAngle": 0.30,
     "checkEvery": 0.25, "checkBonus": 2.5,
     "driftScore": 1.35, "comboStep": 0.22, "comboMax": 2.4,
     "rallyTime": 30, "rallyCheck": 2.0
@@ -376,16 +377,18 @@
       s.h = wrapPi(s.hv + wrapPi(s.h - s.hv) * 0.55);
       s.combo = 0;
       if (s.wallCool <= 0) {
-        s.v *= T.wallSlow;
+        var ang = Math.asin(Math.min(1, Math.abs(vr) / Math.max(1, s.v)));
+        var hard = ang > T.wallHardAngle;
+        s.v *= hard ? T.wallSlow : T.wallSoft;
         s.wallHits++;
-        s.wallCool = 0.30;
+        s.wallCool = 0.35;
         s.hits.push({"x": s.x, "y": s.y, "life": 0.5});
-        s.timeLeft -= T.wallPenalty;
-        emit(s, "wall", T.wallPenalty);
-      } else {
-        s.v *= 0.985;
+        var pen = hard ? T.wallPenalty : T.wallPenaltySoft;
+        s.timeLeft -= pen;
+        emit(s, "wall", pen);
       }
-      if (s.v > T.wallScrub) s.v = T.wallScrub + (s.v - T.wallScrub) * 0.45;
+      var cap = T.wallScrub + T.wallScrubSteer * s.steer;
+      if (s.v > cap) s.v = cap + (s.v - cap) * 0.45;
     }
     if (s.wallCool > 0) s.wallCool -= dt;
 
