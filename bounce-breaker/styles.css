@@ -69,7 +69,8 @@ html, body {
     linear-gradient(180deg, #ffe3f1 0%, #fff2d8 46%, #d9f6ff 100%);
   padding: max(10px, env(safe-area-inset-top)) 16px max(12px, env(safe-area-inset-bottom));
   overflow: hidden;
-  gap: 5px;
+  gap: 4px;
+  justify-content: space-between;
 }
 
 .home-top {
@@ -109,7 +110,7 @@ html, body {
 .icon-btn.is-muted svg .spk { fill: #b9a8bd; }
 
 .home-hero {
-  flex: 1 1 auto;
+  flex: 0 1 auto;
   min-height: 0;
   display: grid;
   place-items: center;
