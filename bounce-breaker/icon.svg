@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd9ec"/><stop offset="1" stop-color="#d9f6ff"/>
+    </linearGradient>
+    <linearGradient id="blk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d3bfff"/><stop offset="1" stop-color="#8a68f0"/>
+    </linearGradient>
+    <linearGradient id="blk2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8ff0c6"/><stop offset="1" stop-color="#38c48f"/>
+    </linearGradient>
+    <radialGradient id="ball" cx="34%" cy="30%" r="72%">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="0.62" stop-color="#fff6d8"/><stop offset="1" stop-color="#ffc85a"/>
+    </radialGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#bg)"/>
+  <circle cx="100" cy="26" r="20" fill="#fff4b8" opacity="0.7"/>
+  <rect x="18" y="24" width="34" height="24" rx="7" fill="url(#blk2)"/>
+  <text x="35" y="42" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="900" fill="#0f4c3a">3</text>
+  <rect x="58" y="24" width="34" height="24" rx="7" fill="url(#blk)"/>
+  <text x="75" y="42" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="900" fill="#2f1e63">2</text>
+  <rect x="38" y="54" width="34" height="24" rx="7" fill="#ffab7f"/>
+  <text x="55" y="72" text-anchor="middle" font-family="system-ui, sans-serif" font-size="15" font-weight="900" fill="#5c2410">4</text>
+  <path d="M30 108c14-10 22-22 26-34" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-dasharray="6 8" fill="none" opacity="0.9"/>
+  <circle cx="88" cy="80" r="13" fill="url(#ball)"/>
+  <circle cx="84" cy="76" r="4" fill="#ffffff"/>
+  <circle cx="58" cy="96" r="9" fill="url(#ball)"/>
+</svg>
