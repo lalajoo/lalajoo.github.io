@@ -239,13 +239,20 @@
 
     ctx.clearRect(0, 0, W, H);
 
+    /* 성문 피격 흔들림 */
+    var shakeM = view.shake > 0.01 ? view.shake * Math.min(W, H) * 0.022 : 0;
+    if (shakeM) {
+      ctx.save();
+      ctx.translate(Math.sin(t * 63) * shakeM, Math.cos(t * 77) * shakeM);
+    }
+
     /* 하늘 */
     var sky = ctx.createLinearGradient(0, 0, 0, H * 0.85);
     sky.addColorStop(0, th.sky1);
     sky.addColorStop(0.5, th.sky2);
     sky.addColorStop(1, th.sky3);
     ctx.fillStyle = sky;
-    ctx.fillRect(0, 0, W, H);
+    ctx.fillRect(-shakeM - 2, -shakeM - 2, W + shakeM * 2 + 4, H + shakeM * 2 + 4);
 
     /* 해 */
     var sx = W * 0.79, sy = H * 0.14, sr = Math.min(W, H) * 0.075;
@@ -351,6 +358,8 @@
 
     /* 이펙트 */
     drawFx();
+
+    if (shakeM) ctx.restore();
   }
 
   function drawMonster(e, th, t) {
