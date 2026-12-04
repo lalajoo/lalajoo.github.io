@@ -258,16 +258,17 @@ body::before {
 .factory::after {
   content: "";
   position: absolute;
-  right: 10px;
-  top: 8px;
-  width: 46px;
-  height: 34px;
-  border-radius: 10px;
+  right: 14px;
+  bottom: 10px;
+  width: 40px;
+  height: 26px;
+  border-radius: 9px;
   background:
-    radial-gradient(circle at 12px 12px, #ffe9a8 0 5px, transparent 6px),
-    radial-gradient(circle at 30px 12px, #ffd0e2 0 5px, transparent 6px);
-  opacity: 0.8;
+    radial-gradient(circle at 11px 11px, #ffe9a8 0 4px, transparent 5px),
+    radial-gradient(circle at 29px 11px, #ffd0e2 0 4px, transparent 5px);
+  opacity: 0.55;
   pointer-events: none;
+  z-index: 0;
 }
 
 .bench-head {
