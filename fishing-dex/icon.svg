@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="손맛 낚시 도감 아이콘">
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c6f0ff"/>
+      <stop offset="0.46" stop-color="#6fd6e6"/>
+      <stop offset="1" stop-color="#157c96"/>
+    </linearGradient>
+    <linearGradient id="fishBody" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff6dc"/>
+      <stop offset="1" stop-color="#ffd189"/>
+    </linearGradient>
+    <linearGradient id="finG" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffc471"/>
+      <stop offset="1" stop-color="#f39a45"/>
+    </linearGradient>
+    <radialGradient id="sunG" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fff7d2" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#fff7d2" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1024" height="1024" rx="232" fill="url(#sea)"/>
+  <circle cx="770" cy="252" r="190" fill="url(#sunG)"/>
+  <circle cx="770" cy="252" r="86" fill="#fff3c0" opacity="0.9"/>
+
+  <!-- 물결 -->
+  <g fill="none" stroke="#ffffff" stroke-opacity="0.45" stroke-width="16" stroke-linecap="round">
+    <path d="M70 288c46-26 82-26 128 0s82 26 128 0"/>
+    <path d="M120 372c44-24 78-24 122 0s78 24 122 0"/>
+  </g>
+
+  <!-- 물살 -->
+  <path d="M0 690c118-46 206 34 322-2s196-58 322-8 268 40 380-4v348H0z" fill="#0f6b85" opacity="0.32"/>
+
+  <!-- 물고기 -->
+  <g transform="translate(486 604)">
+    <path d="M-186 4 L-352 -128 Q-268 4 -352 136 Z" fill="url(#finG)"/>
+    <path d="M-186 4 L-352 -128 Q-300 -6 -352 136 Z" fill="#ffd79a" opacity="0.55"/>
+    <ellipse cx="56" cy="0" rx="262" ry="146" fill="url(#fishBody)"/>
+    <path d="M-96 62 Q56 168 288 44 Q140 128 -8 116 Q-72 104 -96 62 Z" fill="#fffaea" opacity="0.7"/>
+    <path d="M-48 -132 Q56 -268 190 -118 Q54 -164 -48 -132 Z" fill="url(#finG)"/>
+    <path d="M-70 128 Q-116 216 12 176 Q-30 168 -34 118 Z" fill="url(#finG)" opacity="0.95"/>
+    <circle cx="206" cy="-46" r="40" fill="#ffffff"/>
+    <circle cx="218" cy="-46" r="21" fill="#16303a"/>
+    <circle cx="228" cy="-56" r="7" fill="#ffffff" opacity="0.9"/>
+    <path d="M172 -112 Q214 -104 172 -84" fill="none" stroke="#f0a95c" stroke-width="14" stroke-linecap="round" opacity="0.7"/>
+    <path d="M258 20 q34 18 66 8" fill="none" stroke="#f0a95c" stroke-width="13" stroke-linecap="round" opacity="0.8"/>
+  </g>
+
+  <!-- 찌 -->
+  <g transform="translate(806 470)">
+    <path d="M0 -104 L0 -206" stroke="#ff6f61" stroke-width="16" stroke-linecap="round"/>
+    <circle cx="0" cy="-214" r="24" fill="#ffe27a"/>
+    <circle cx="0" cy="0" r="62" fill="#ff6f61"/>
+    <path d="M-62 0a62 62 0 0 1 124 0z" fill="#ffffff" transform="translate(0 10)"/>
+    <ellipse cx="0" cy="74" rx="86" ry="18" fill="#ffffff" opacity="0.35"/>
+  </g>
+
+  <!-- 거품 -->
+  <g fill="#ffffff" opacity="0.55">
+    <circle cx="196" cy="252" r="14"/>
+    <circle cx="236" cy="212" r="9"/>
+    <circle cx="272" cy="264" r="6"/>
+  </g>
+</svg>
