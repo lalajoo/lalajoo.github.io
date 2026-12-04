@@ -141,6 +141,9 @@
       });
     },
     turn: function () { this.blip(420, 0.1, "triangle", 0.06, 320); },
+    tick: function (a) {
+      this.blip(1180 + Math.abs(a) * 420, 0.035, "sine", 0.045);
+    },
     ui: function () { this.blip(680, 0.055, "sine", 0.06); }
   };
 
@@ -1130,6 +1133,7 @@
     state.dragStart = { x: e.clientX, y: e.clientY };
     var p = toWorld(e.clientX, e.clientY);
     C.aimAtPoint(state.run, p.x, p.y);
+    Audio2.tick(state.run.aim);
     $("aimhint").classList.remove("is-on");
   }
 
@@ -1172,7 +1176,10 @@
     if (state.screen !== "play" || !state.run) return;
     if (e.code === "ArrowLeft" || e.code === "ArrowRight") {
       e.preventDefault();
-      if (canAim()) C.setAim(state.run, state.run.aim + (e.code === "ArrowLeft" ? -0.045 : 0.045));
+      if (canAim()) {
+        C.setAim(state.run, state.run.aim + (e.code === "ArrowLeft" ? -0.045 : 0.045));
+        Audio2.tick(state.run.aim);
+      }
     } else if (e.code === "Space" || e.code === "Enter") {
       e.preventDefault();
       if (!e.repeat) doFire();
