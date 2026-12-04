@@ -474,8 +474,9 @@
 
   function showClear(stars, got) {
     var card = $('#overlay-clear');
+    var maxSlots = state.mode === 'endless' ? 3 : maxStars(state.board.stage);
     $('#clear-stars').innerHTML = '';
-    for (var i = 0; i < 3; i++) {
+    for (var i = 0; i < maxSlots; i++) {
       var d = document.createElement('span');
       d.className = 'cs';
       d.textContent = '★';
