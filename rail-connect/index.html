@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#fff7e9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="레일 연결">
+<meta name="description" content="레일 연결 — 선로 조각을 돌려 기차를 역까지 이어 주는 미니어처 디오라마 퍼즐. 40 스테이지 + 무한 모드.">
+<title>레일 연결 · RAIL CONNECT</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23fff7e9'/%3E%3Crect x='8' y='40' width='48' height='6' rx='3' fill='%23c49a6c'/%3E%3Crect x='10' y='20' width='26' height='16' rx='4' fill='%23e0443a'/%3E%3Crect x='34' y='14' width='14' height='22' rx='3' fill='%23f2b544'/%3E%3Ccircle cx='18' cy='40' r='5' fill='%233b2d2a'/%3E%3Ccircle cx='40' cy='40' r='5' fill='%233b2d2a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="sky" aria-hidden="true">
+  <span class="sun"></span>
+  <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span>
+  <span class="hill h1"></span><span class="hill h2"></span>
+</div>
+
+<div id="app">
+
+  <!-- ==================== HOME ==================== -->
+  <section id="screen-home" class="screen is-active" aria-label="홈">
+    <header class="topbar">
+      <div class="brand">청솔제이</div>
+      <div class="topbar-btns">
+        <button id="btn-help" class="icon-btn" type="button" aria-label="게임 방법">?</button>
+        <button id="btn-sound-home" class="icon-btn" type="button" aria-label="소리 켜기/끄기"><span data-sound-icon>🔊</span></button>
+      </div>
+    </header>
+
+    <div class="home-main">
+      <div class="home-art" aria-hidden="true">
+        <svg viewBox="0 0 220 170" class="art-svg">
+          <ellipse cx="110" cy="150" rx="92" ry="12" fill="#000" opacity=".08"/>
+          <path d="M10 132h200" stroke="#c49a6c" stroke-width="10" stroke-linecap="round"/>
+          <path d="M10 132h200" stroke="#8a5f3a" stroke-width="2" stroke-dasharray="6 8"/>
+          <path d="M18 141h184" stroke="#d9dee4" stroke-width="4" stroke-linecap="round"/>
+          <path d="M18 123h184" stroke="#d9dee4" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="52" cy="132" r="12" fill="#3b2d2a"/><circle cx="52" cy="132" r="5" fill="#8a7f78"/>
+          <circle cx="88" cy="132" r="12" fill="#3b2d2a"/><circle cx="88" cy="132" r="5" fill="#8a7f78"/>
+          <circle cx="128" cy="132" r="9" fill="#3b2d2a"/><circle cx="128" cy="132" r="4" fill="#8a7f78"/>
+          <rect x="36" y="94" width="68" height="34" rx="9" fill="#e0443a"/>
+          <rect x="36" y="112" width="68" height="8" fill="#c2352d"/>
+          <rect x="96" y="76" width="34" height="52" rx="7" fill="#f2b544"/>
+          <rect x="102" y="84" width="22" height="18" rx="4" fill="#bfe6f7"/>
+          <rect x="26" y="120" width="18" height="8" rx="4" fill="#3b2d2a"/>
+          <rect x="46" y="86" width="14" height="16" rx="4" fill="#3b2d2a"/>
+          <path d="M42 84q8-6 16 0" stroke="#f7e7c3" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <circle cx="62" cy="104" r="7" fill="#fff4df"/>
+          <circle cx="62" cy="104" r="3" fill="#7fc7e8"/>
+          <g class="puff">
+            <circle cx="52" cy="70" r="9" fill="#fff" opacity=".85"/>
+            <circle cx="40" cy="56" r="12" fill="#fff" opacity=".7"/>
+            <circle cx="58" cy="44" r="8" fill="#fff" opacity=".55"/>
+          </g>
+          <g transform="translate(158 86)">
+            <rect x="0" y="18" width="46" height="34" rx="6" fill="#fff4df"/>
+            <path d="M-4 20 23 2l27 18z" fill="#e4573d"/>
+            <rect x="6" y="30" width="14" height="14" rx="2" fill="#bfe6f7"/>
+            <rect x="26" y="30" width="12" height="22" rx="2" fill="#b98a5a"/>
+            <rect x="23" y="0" width="3" height="14" fill="#8a5f3a"/>
+            <path d="M26 2h16l-4 5 4 5H26z" fill="#f2b544"/>
+          </g>
+          <circle cx="188" cy="128" r="7" fill="#f2b544"/>
+          <path d="M188 121v14M182 128h12" stroke="#fff" stroke-width="2"/>
+        </svg>
+      </div>
+
+      <h1 class="home-title">레일 연결</h1>
+      <div class="home-sub">RAIL CONNECT</div>
+      <p class="home-tag">선로를 돌려 기차를 역까지 이어 주세요</p>
+
+      <div class="home-actions">
+        <button id="btn-play" class="btn btn-primary" type="button">
+          <span id="btn-play-label">이어서 하기</span>
+          <span class="btn-note" id="btn-play-note">스테이지 1</span>
+        </button>
+        <button id="btn-stages" class="btn btn-ghost" type="button">스테이지 선택 <span class="btn-star" id="home-star-total">★ 0</span></button>
+        <button id="btn-endless" class="btn btn-ghost" type="button">무한 모드 <span class="btn-note" id="home-best">최고 0</span></button>
+      </div>
+    </div>
+
+    <footer class="home-foot">조각을 탭하면 90° 회전 · 기차가 달리는 동안 탭하면 2배속</footer>
+  </section>
+
+  <!-- ==================== STAGE SELECT ==================== -->
+  <section id="screen-stages" class="screen" aria-label="스테이지 선택">
+    <header class="topbar">
+      <button id="btn-stages-back" class="icon-btn" type="button" aria-label="뒤로">←</button>
+      <div class="topbar-title">스테이지</div>
+      <div class="topbar-star" id="stages-star-total">★ 0 / 120</div>
+    </header>
+    <div class="stage-wrap">
+      <div class="stage-grid" id="stage-grid" role="grid" aria-label="40개 스테이지"></div>
+    </div>
+  </section>
+
+  <!-- ==================== GAME ==================== -->
+  <section id="screen-game" class="screen" aria-label="게임">
+    <header class="game-hud">
+      <button id="btn-game-back" class="icon-btn" type="button" aria-label="나가기">←</button>
+      <div class="hud-center">
+        <div class="hud-title" id="hud-title">1탄 · 새싹 들판</div>
+        <div class="hud-sub"><span id="hud-moves">0수</span><span class="dot">·</span><span id="hud-mode">스테이지</span></div>
+      </div>
+      <div class="hud-right">
+        <div class="chip" id="hud-tickets" aria-label="승차권"><span class="chip-ico">🎫</span><span id="hud-ticket-num">0/1</span></div>
+        <button id="btn-sound-game" class="icon-btn" type="button" aria-label="소리 켜기/끄기"><span data-sound-icon>🔊</span></button>
+      </div>
+    </header>
+
+    <div class="board-area">
+      <div class="board-frame" id="board-frame">
+        <canvas id="board" aria-label="선로 보드"></canvas>
+      </div>
+      <div class="board-tip" id="board-tip">선로 조각을 탭해서 돌려 보세요</div>
+      <div class="trip-card" aria-hidden="true">
+        <div class="trip-rail">
+          <span class="trip-dot a">🚂</span>
+          <span class="trip-line"></span>
+          <span class="trip-dot b">🚉</span>
+        </div>
+        <div class="trip-meta">
+          <span id="trip-size">4×4</span><span class="tsep">·</span>
+          <span id="trip-goal">승차권 1개</span><span class="tsep">·</span>
+          <span id="trip-best">★ 최고 0</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="dock">
+      <button id="btn-hint" class="tool" type="button"><span class="tool-ico">💡</span><span>힌트</span></button>
+      <button id="btn-undo" class="tool" type="button"><span class="tool-ico">↩</span><span>되돌리기</span></button>
+      <button id="btn-restart" class="tool" type="button"><span class="tool-ico">⟲</span><span>다시</span></button>
+      <button id="btn-go" class="go-btn" type="button" disabled><span id="go-label">출발</span><span class="go-ico">🚂</span></button>
+    </div>
+
+    <!-- clear overlay -->
+    <div id="overlay-clear" class="overlay" hidden>
+      <div class="clear-card">
+        <div class="clear-burst" aria-hidden="true"></div>
+        <div class="clear-kicker" id="clear-kicker">스테이지 클리어!</div>
+        <div class="clear-stars" id="clear-stars" aria-label="별점"></div>
+        <div class="clear-title" id="clear-title">1탄 · 새싹 들판</div>
+        <div class="clear-stats" id="clear-stats">4수 · 승차권 1</div>
+        <div class="clear-actions">
+          <button id="btn-next" class="btn btn-primary" type="button">다음 스테이지</button>
+          <div class="clear-row">
+            <button id="btn-clear-replay" class="btn btn-ghost" type="button">다시 하기</button>
+            <button id="btn-clear-stages" class="btn btn-ghost" type="button">스테이지 목록</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- help overlay -->
+  <div id="overlay-help" class="overlay" hidden>
+    <div class="help-card">
+      <div class="help-head">
+        <h2>이렇게 놀아요</h2>
+        <button id="btn-help-close" class="icon-btn" type="button" aria-label="닫기">✕</button>
+      </div>
+      <ol class="help-list">
+        <li><b>선로 조각을 탭</b>하면 90° 돌아갑니다. 직선 조각은 가로·세로로 바뀝니다.</li>
+        <li>출발역에서 도착역까지 <b>선로가 끊기지 않게</b> 이어 주세요.</li>
+        <li>길이 이어지면 기차가 출발! 달리는 동안 탭하면 <b>2배속</b>입니다.</li>
+        <li>선로 위의 <b>황금 승차권 🎫</b>을 지나가면 별이 하나 더 쌓입니다.</li>
+        <li>막히면 <b>힌트</b>가 어느 조각을 어느 쪽으로 돌릴지 알려 줍니다.</li>
+      </ol>
+      <div class="help-pic" aria-hidden="true">
+        <svg viewBox="0 0 300 74">
+          <rect x="0" y="0" width="300" height="74" rx="12" fill="#fdf3d8"/>
+          <g stroke="#c49a6c" stroke-width="7" fill="none" stroke-linecap="round">
+            <path d="M24 20v34"/><path d="M60 20v34"/>
+          </g>
+          <g stroke="#d9dee4" stroke-width="3" fill="none" stroke-linecap="round">
+            <path d="M20 20v34"/><path d="M30 20v34"/><path d="M56 20v34"/><path d="M66 20v34"/>
+          </g>
+          <path d="M90 12a16 16 0 0 0 16 16h28a16 16 0 0 1 16 16" stroke="#c49a6c" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <path d="M90 8a20 20 0 0 0 20 20h24a20 20 0 0 1 20 20" stroke="#d9dee4" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <circle cx="150" cy="66" r="0" fill="none"/>
+          <text x="196" y="30" font-size="12" fill="#7a6353">탭!</text>
+          <path d="M196 44c12 4 20 2 26-4" stroke="#e4573d" stroke-width="2.5" fill="none" stroke-linecap="round" marker-end=""/>
+          <text x="236" y="58" font-size="11" fill="#7a6353">90°</text>
+        </svg>
+      </div>
+      <button id="btn-help-ok" class="btn btn-primary" type="button">알겠어요</button>
+    </div>
+  </div>
+
+</div>
+
+<script src="stages.js"></script>
+<script src="core.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
