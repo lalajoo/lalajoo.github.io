@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#8fd66a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="한 손 서바이버 — 한 손 조이스틱으로 누비며 자동 공격으로 몰려오는 몬스터를 쓸어버리는 밝은 아케이드 서바이버 게임.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>한 손 서바이버 · ONE-HAND SURVIVOR</title>
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+<div id="app-shell">
+
+  <canvas id="game" aria-label="게임 화면"></canvas>
+
+  <!-- ============================== 인게임 HUD ============================== -->
+  <div id="hud" class="hud is-hidden">
+    <div class="hud-top">
+      <div class="hud-left">
+        <div class="lvl-badge"><span id="hud-level">1</span><small>LV</small></div>
+        <div class="bars">
+          <div class="bar hp-bar"><i id="hud-hp-fill"></i><b id="hud-hp-text">100 / 100</b></div>
+          <div class="bar xp-bar"><i id="hud-xp-fill"></i><b id="hud-xp-text">0 / 5</b></div>
+        </div>
+      </div>
+      <div class="hud-center">
+        <div class="timer" id="hud-timer">0:00</div>
+        <div class="stage-tag" id="hud-stage">입문 초원</div>
+      </div>
+      <div class="hud-right">
+        <div class="coin-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="#ffcf4a"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="#e5a319" stroke-width="1.6"/><path d="M12 8v8M9.4 10h5.2M9.4 14h5.2" stroke="#a9711a" stroke-width="1.6" stroke-linecap="round"/></svg><span id="hud-gold">0</span></div>
+        <div class="kill-chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5l12 12M18 5L6 17" stroke="#7c5a3a" stroke-width="2.6" stroke-linecap="round"/><circle cx="5" cy="19" r="2.4" fill="#ff8a3d"/><circle cx="19" cy="19" r="2.4" fill="#ff8a3d"/></svg><span id="hud-kills">0</span></div>
+        <button id="btn-pause" class="round-btn" aria-label="일시정지">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5.5" width="3.6" height="13" rx="1.4" fill="currentColor"/><rect x="13.4" y="5.5" width="3.6" height="13" rx="1.4" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="boss-wrap is-hidden" id="boss-wrap">
+      <div class="boss-label">숲의 수호자</div>
+      <div class="bar boss-bar"><i id="boss-fill"></i></div>
+    </div>
+
+    <div class="weapon-dock" id="weapon-dock"></div>
+    <div class="hint-fade" id="hint-fade">화면을 터치한 채 드래그!</div>
+    <div class="boss-banner is-hidden" id="boss-banner">BOSS!</div>
+  </div>
+
+  <!-- ============================== 홈 ============================== -->
+  <section id="screen-home" class="screen is-on">
+    <div class="home-scroll">
+      <header class="home-top">
+        <span class="brand">청솔제이</span>
+        <div class="home-icons">
+          <button id="btn-sound" class="icon-btn" aria-label="소리 켜기/끄기">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9h3l4.5-3.6v13.2L7 15H4z" fill="currentColor"/><path class="wave" d="M15.4 8.6a5 5 0 0 1 0 6.8M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </button>
+          <button id="btn-help" class="icon-btn" aria-label="도움말">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.3 2.4c-.8.3-1 1-1 1.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="16.9" r="1.1" fill="currentColor"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="home-art" aria-hidden="true">
+        <svg viewBox="0 0 360 250" role="img">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c9efff"/><stop offset="1" stop-color="#eafbe0"/></linearGradient>
+            <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a6e77c"/><stop offset="1" stop-color="#77c95c"/></linearGradient>
+            <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fff6c9"/><stop offset="0.5" stop-color="#ffe89a" stop-opacity="0.75"/><stop offset="1" stop-color="#ffe89a" stop-opacity="0"/></radialGradient>
+            <linearGradient id="heroTunic" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#67c46f"/><stop offset="1" stop-color="#3f9a52"/></linearGradient>
+            <linearGradient id="gemG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b6f6ff"/><stop offset="1" stop-color="#2cc2e6"/></linearGradient>
+          </defs>
+          <rect width="360" height="250" rx="26" fill="url(#sky)"/>
+          <circle cx="292" cy="52" r="70" fill="url(#sunGlow)"/>
+          <circle cx="292" cy="52" r="24" fill="#ffe07a"/>
+          <g opacity="0.55" fill="#ffffff">
+            <ellipse cx="78" cy="48" rx="26" ry="12"/><ellipse cx="100" cy="43" rx="18" ry="10"/>
+            <ellipse cx="212" cy="34" rx="20" ry="9"/>
+          </g>
+          <path d="M0 150c46-26 84-16 122-4s76 10 116-4 86-10 122 4v104H0z" fill="#8fd66a"/>
+          <path d="M0 172c50-18 88-6 128 4s80 4 120-6 74-6 112 4v76H0z" fill="url(#grass)"/>
+          <!-- 멀리 언덕 -->
+          <path d="M0 138c40-24 74-30 112-14 26 11 46 12 70 2 30-13 58-12 84 2 28 15 58 14 94-2v26c-40 14-70 16-100 2-24-11-48-10-72 2-30 15-60 16-94 2-30-13-60-10-94 2z" fill="#6fbf58" opacity="0.55"/>
+          <!-- 나무 -->
+          <g>
+            <rect x="286" y="98" width="10" height="36" rx="4" fill="#9a6b3f"/>
+            <circle cx="291" cy="88" r="30" fill="#4ea84f"/><circle cx="272" cy="98" r="20" fill="#5cbb59"/><circle cx="310" cy="98" r="19" fill="#45a04b"/>
+            <circle cx="281" cy="80" r="9" fill="#7bd06e" opacity="0.8"/>
+          </g>
+          <g>
+            <rect x="44" y="118" width="8" height="28" rx="3.5" fill="#9a6b3f"/>
+            <circle cx="48" cy="110" r="22" fill="#57b455"/><circle cx="34" cy="118" r="14" fill="#6ac765"/><circle cx="63" cy="118" r="13" fill="#4aa04d"/>
+          </g>
+
+          <!-- 영웅 -->
+          <ellipse cx="176" cy="208" rx="30" ry="8" fill="#3f8f45" opacity="0.28"/>
+          <g>
+            <path d="M160 196c-6 8-16 10-22 6 4-10 12-14 20-14z" fill="#e8533f"/>
+            <path d="M150 200c2-6 8-10 14-11l4 8z" fill="#c53e2f"/>
+            <path d="M160 172h32v24a8 8 0 0 1-8 8h-16a8 8 0 0 1-8-8z" fill="url(#heroTunic)"/>
+            <rect x="160" y="186" width="32" height="7" fill="#8a5a32"/>
+            <rect x="172" y="184" width="8" height="10" rx="2" fill="#ffd45e"/>
+            <path d="M162 204l-3 12h8l3-10zM190 204l3 12h-8l-3-10z" fill="#4b6b8f"/>
+            <circle cx="176" cy="156" r="19" fill="#ffd9b0"/>
+            <path d="M157 154c0-13 9-21 20-21s19 8 19 18c-5-6-12-8-20-7-8 1-14 4-19 10z" fill="#6b4a2f"/>
+            <circle cx="170" cy="157" r="2.4" fill="#3c2a1e"/><circle cx="183" cy="157" r="2.4" fill="#3c2a1e"/>
+            <path d="M173 164q4 4 8 0" fill="none" stroke="#8a5a3c" stroke-width="2" stroke-linecap="round"/>
+            <path d="M192 160l14 6" stroke="#9a9a9a" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M204 164l8 6-4 6-7-8z" fill="#dfe6ee"/>
+            <circle cx="196" cy="170" r="2.2" fill="#ffd45e"/>
+          </g>
+
+          <!-- 슬라임 -->
+          <g>
+            <ellipse cx="96" cy="204" rx="22" ry="16" fill="#7fd35a"/>
+            <ellipse cx="96" cy="200" rx="18" ry="13" fill="#95e26b"/>
+            <circle cx="90" cy="199" r="2.6" fill="#2f5a2a"/><circle cx="102" cy="199" r="2.6" fill="#2f5a2a"/>
+            <path d="M92 207q4 4 8 0" stroke="#2f5a2a" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <path d="M112 190l12-10" stroke="#5fae45" stroke-width="3" stroke-linecap="round"/>
+          </g>
+          <!-- 고블린 -->
+          <g>
+            <ellipse cx="264" cy="212" rx="19" ry="14" fill="#e08a4a"/>
+            <path d="M248 200l-14-8 10 14zM280 200l14-8-10 14z" fill="#c97439"/>
+            <circle cx="258" cy="207" r="2.4" fill="#37241a"/><circle cx="270" cy="207" r="2.4" fill="#37241a"/>
+            <path d="M259 215q5 5 10 0" stroke="#7c4a22" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </g>
+          <!-- 젬 -->
+          <g>
+            <path d="M228 168l8 8-8 10-8-10z" fill="url(#gemG)"/>
+            <ellipse cx="228" cy="183" rx="10" ry="3" fill="#2cc2e6" opacity="0.25"/>
+          </g>
+          <g opacity="0.9">
+            <path d="M52 62l3 6 6 3-6 3-3 6-3-6-6-3 6-3z" fill="#fff3a8"/>
+            <path d="M140 40l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="#ffffff"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="title-block">
+        <p class="title-kicker">ONE-HAND SURVIVOR</p>
+        <h1>한 손 서바이버</h1>
+        <p class="title-sub">엄지 하나로 누비고, 몬스터는 자동으로 쓸어버려요.</p>
+      </div>
+
+      <div class="wallet">
+        <div class="wallet-gold">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.4" fill="#ffcf4a"/><circle cx="12" cy="12" r="6.8" fill="none" stroke="#e5a319" stroke-width="1.6"/><path d="M12 8v8M9.2 10h5.6M9.2 14h5.6" stroke="#a9711a" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <strong id="home-gold">0</strong><span>골드</span>
+        </div>
+        <button id="btn-upgrade" class="mini-btn">영구 강화</button>
+      </div>
+
+      <div class="stage-list" id="stage-list">
+        <!-- JS 가 채운다 -->
+      </div>
+
+      <footer class="home-foot">
+        <p><b>조작</b> 화면을 터치한 채 드래그 → 그 자리에 조이스틱이 생겨요. PC는 WASD/방향키도 OK.</p>
+        <p class="fine">모든 그래픽과 소리는 이 앱 안에서 직접 그려요. 인터넷 없이도 동작합니다.</p>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ============================== 레벨업 카드 ============================== -->
+  <section id="overlay-levelup" class="overlay levelup">
+    <div class="lv-head">
+      <div class="lv-rays" aria-hidden="true"></div>
+      <p class="lv-kicker">LEVEL UP</p>
+      <h2>스킬을 골라요!</h2>
+      <p class="lv-sub">하나를 탭하면 바로 이어져요</p>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <!-- ============================== 일시정지 ============================== -->
+  <section id="overlay-pause" class="overlay pause">
+    <div class="panel">
+      <h2>잠깐 쉬는 중</h2>
+      <p class="panel-sub" id="pause-stage">입문 초원</p>
+      <div class="pause-stats">
+        <div><b id="pause-time">0:00</b><span>생존 시간</span></div>
+        <div><b id="pause-kills">0</b><span>처치</span></div>
+        <div><b id="pause-gold">0</b><span>골드</span></div>
+      </div>
+      <button id="btn-resume" class="big-btn">계속하기</button>
+      <div class="pause-row">
+        <button id="btn-pause-sound" class="ghost-btn">소리 켜기</button>
+        <button id="btn-quit" class="ghost-btn">홈으로</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== 결과 ============================== -->
+  <section id="overlay-result" class="overlay result">
+    <div class="panel">
+      <div class="result-badge" id="result-badge">승리</div>
+      <h2 id="result-title">초원을 정화했어요!</h2>
+      <p class="panel-sub" id="result-sub">숲의 수호자를 쓰러뜨렸어요</p>
+      <div class="pause-stats">
+        <div><b id="result-time">0:00</b><span>생존 시간</span></div>
+        <div><b id="result-kills">0</b><span>처치</span></div>
+        <div><b id="result-level">1</b><span>레벨</span></div>
+      </div>
+      <div class="gold-gain" id="gold-gain">+0 골드</div>
+      <button id="btn-again" class="big-btn">다시 도전</button>
+      <div class="pause-row">
+        <button id="btn-result-home" class="ghost-btn">홈으로</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================== 영구 강화 ============================== -->
+  <section id="overlay-upgrade" class="overlay upgrade">
+    <div class="panel wide">
+      <div class="up-head">
+        <div>
+          <p class="lv-kicker">PERMANENT</p>
+          <h2>영구 강화</h2>
+        </div>
+        <div class="wallet-gold small">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.4" fill="#ffcf4a"/><circle cx="12" cy="12" r="6.8" fill="none" stroke="#e5a319" stroke-width="1.6"/><path d="M12 8v8M9.2 10h5.6M9.2 14h5.6" stroke="#a9711a" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <strong id="up-gold">0</strong>
+        </div>
+      </div>
+      <p class="up-note">모은 골드는 판이 끝나도 남아요. 다음 판이 조금 더 쉬워져요.</p>
+      <div class="up-list" id="up-list"></div>
+      <button id="btn-up-close" class="big-btn">홈으로</button>
+    </div>
+  </section>
+
+  <!-- ============================== 도움말 ============================== -->
+  <section id="overlay-help" class="overlay help">
+    <div class="panel wide">
+      <div class="up-head">
+        <div>
+          <p class="lv-kicker">HOW TO PLAY</p>
+          <h2>한 손 플레이</h2>
+        </div>
+      </div>
+      <ol class="help-list">
+        <li><b>움직이기</b> 화면 아무 곳이나 터치한 채 드래그하면, 그 자리를 기준으로 조이스틱이 생겨요. 엄지 하나면 충분해요.</li>
+        <li><b>공격은 자동</b> 무기는 알아서 적을 공격해요. 움직임에만 집중하세요.</li>
+        <li><b>경험치 젬</b> 반짝이는 젬을 먹으면 레벨업! 카드 3장 중 하나를 골라 무기와 능력을 키워요.</li>
+        <li><b>스테이지</b> 초원 · 유적은 마지막 보스를 잡으면 클리어, 무한 생존은 끝까지 버티는 모드예요.</li>
+        <li><b>골드</b> 판이 끝나면 모은 골드로 홈에서 영구 강화를 살 수 있어요.</li>
+      </ol>
+      <button id="btn-help-close" class="big-btn">알겠어요</button>
+    </div>
+  </section>
+
+  <div id="toast" class="toast"></div>
+  <div id="rotate-hint" class="rotate-hint">가로 화면은 지원하지 않아요. 세로로 잡아 주세요 🌱</div>
+
+</div>
+
+<script src="core.js?v=1"></script>
+<script src="game.js?v=1"></script>
+</body>
+</html>

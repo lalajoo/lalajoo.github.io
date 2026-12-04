@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#c9efff"/><stop offset="0.55" stop-color="#ddf7cd"/><stop offset="1" stop-color="#8ed267"/>
+    </linearGradient>
+    <linearGradient id="tunic" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#67c46f"/><stop offset="1" stop-color="#3f9a52"/>
+    </linearGradient>
+    <linearGradient id="gem" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b6f6ff"/><stop offset="1" stop-color="#2cc2e6"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#fff6c9"/><stop offset="0.55" stop-color="#ffe89a" stop-opacity="0.8"/><stop offset="1" stop-color="#ffe89a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="220" fill="url(#bg)"/>
+  <circle cx="760" cy="270" r="210" fill="url(#sun)"/>
+  <circle cx="760" cy="270" r="78" fill="#ffe07a"/>
+  <path d="M0 640c120-70 220-40 320-10s210 26 320-14 240-20 384 24v384H0z" fill="#8fd66a"/>
+  <path d="M0 720c130-46 230-10 330 18s210 8 310-26 220-14 384 30v282H0z" fill="#77c95c"/>
+  <g opacity="0.9">
+    <rect x="784" y="380" width="26" height="96" rx="12" fill="#9a6b3f"/>
+    <circle cx="797" cy="356" r="70" fill="#4ea84f"/>
+    <circle cx="741" cy="386" r="46" fill="#5cbb59"/>
+    <circle cx="853" cy="386" r="44" fill="#45a04b"/>
+  </g>
+  <!-- 영웅 -->
+  <ellipse cx="512" cy="812" rx="130" ry="34" fill="#3f8f45" opacity="0.28"/>
+  <g>
+    <path d="M448 770c-30 40-76 50-104 30 18-48 56-68 94-68z" fill="#e8533f"/>
+    <path d="M436 744h152v112a38 38 0 0 1-38 38H474a38 38 0 0 1-38-38z" fill="url(#tunic)"/>
+    <rect x="436" y="812" width="152" height="34" fill="#8a5a32"/>
+    <rect x="494" y="802" width="36" height="48" rx="10" fill="#ffd45e"/>
+    <path d="M446 878l-14 56h38l14-46zM578 878l14 56h-38l-14-46z" fill="#4b6b8f"/>
+    <circle cx="512" cy="672" r="92" fill="#ffd9b0"/>
+    <path d="M420 664c0-62 44-100 96-100s92 38 92 86c-24-30-58-40-96-34-38 6-68 20-92 48z" fill="#6b4a2f"/>
+    <circle cx="482" cy="678" r="11" fill="#3c2a1e"/>
+    <circle cx="544" cy="678" r="11" fill="#3c2a1e"/>
+    <path d="M494 712q18 18 36 0" fill="none" stroke="#8a5a3c" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="460" cy="712" r="13" fill="#ff9d9d" opacity="0.45"/>
+    <circle cx="566" cy="712" r="13" fill="#ff9d9d" opacity="0.45"/>
+    <path d="M588 690l76 34" stroke="#9a9a9a" stroke-width="14" stroke-linecap="round"/>
+    <path d="M652 712l42 32-20 30-38-44z" fill="#dfe6ee" stroke="#b9c3cf" stroke-width="5"/>
+    <circle cx="616" cy="734" r="12" fill="#ffd45e"/>
+  </g>
+  <!-- 슬라임 -->
+  <g>
+    <ellipse cx="228" cy="800" rx="86" ry="64" fill="#7fd35a"/>
+    <ellipse cx="228" cy="784" rx="70" ry="51" fill="#95e26b"/>
+    <circle cx="204" cy="780" r="11" fill="#2f5a2a"/>
+    <circle cx="252" cy="780" r="11" fill="#2f5a2a"/>
+    <path d="M210 812q18 16 36 0" stroke="#2f5a2a" stroke-width="8" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- 고블린 -->
+  <g>
+    <ellipse cx="804" cy="824" rx="72" ry="54" fill="#e08a4a"/>
+    <path d="M742 780l-56-32 40 56zM866 780l56-32-40 56z" fill="#c97439"/>
+    <circle cx="780" cy="806" r="10" fill="#37241a"/>
+    <circle cx="828" cy="806" r="10" fill="#37241a"/>
+    <path d="M784 838q22 20 40 0" stroke="#7c4a22" stroke-width="8" fill="none" stroke-linecap="round"/>
+  </g>
+  <!-- 젬 -->
+  <g>
+    <path d="M668 566l42 42-42 52-42-52z" fill="url(#gem)"/>
+    <ellipse cx="668" cy="646" rx="48" ry="14" fill="#2cc2e6" opacity="0.3"/>
+  </g>
+  <g opacity="0.9">
+    <path d="M170 300l16 32 32 16-32 16-16 32-16-32-32-16 32-16z" fill="#fff6c0"/>
+    <path d="M330 200l11 22 22 11-22 11-11 22-11-22-22-11 22-11z" fill="#ffffff"/>
+  </g>
+</svg>
