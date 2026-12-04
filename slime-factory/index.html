@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>🧊 슬라임 팩토리 · SLIME FACTORY</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#eafaf1">
+<meta name="description" content="말랑말랑 슬라임을 합치고 키워서 코인을 뽑아내는 한 손 합체 방치 공장 게임">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app" class="app">
+
+  <!-- ── 상단 HUD ─────────────────────────────────────────────── -->
+  <header class="hud">
+    <div class="coin-box">
+      <span class="coin-dot" aria-hidden="true"></span>
+      <div class="coin-text">
+        <b id="coins">0</b>
+        <small><span id="rate">0.0</span> /초</small>
+      </div>
+    </div>
+    <div class="hud-tools">
+      <button id="btn-sound" class="icon-btn" type="button" aria-label="소리 켜기/끄기">
+        <svg class="ico-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.2v5.6h3.6L12.6 19V5L7.6 9.2H4z" fill="currentColor"/><path d="M15.6 8.4a5.2 5.2 0 0 1 0 7.2M18.2 6a8.4 8.4 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <svg class="ico-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.2v5.6h3.6L12.6 19V5L7.6 9.2H4z" fill="currentColor"/><path d="M16 9.5l5 5m0-5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <button id="btn-dex" class="icon-btn" type="button" aria-label="슬라임 도감">
+        <span class="dex-ico">📖</span><i id="dex-badge">1</i>
+      </button>
+      <button id="btn-help" class="icon-btn" type="button" aria-label="도움말">?</button>
+    </div>
+  </header>
+
+  <!-- ── 피버 게이지 ──────────────────────────────────────────── -->
+  <div class="fever" id="fever">
+    <div class="fever-track"><div class="fever-fill" id="fever-fill"></div></div>
+    <span class="fever-tag" id="fever-tag">피버</span>
+  </div>
+
+  <!-- ── 공장 (작업대 + 컨베이어) ─────────────────────────────── -->
+  <main class="scene">
+    <div class="scene-glow" aria-hidden="true"></div>
+    <div class="factory">
+      <div class="bench-head">
+        <span class="bench-title">작업대 <b id="bench-count">0/12</b></span>
+        <span class="bench-hint" id="bench-hint">같은 슬라임을 합쳐보세요!</span>
+      </div>
+      <div class="bench" id="bench" role="grid" aria-label="슬라임 작업대"></div>
+      <div class="belt" id="belt">
+        <div class="belt-rail"></div>
+        <div class="belt-stripes" aria-hidden="true"></div>
+        <div class="belt-coins" id="belt-coins"></div>
+        <div class="belt-mouth" aria-hidden="true"><span></span></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ── 하단 조작 ────────────────────────────────────────────── -->
+  <footer class="dock">
+    <button id="btn-spawn" class="spawn-btn" type="button">
+      <span class="spawn-ring" id="spawn-ring"></span>
+      <span class="spawn-face" aria-hidden="true">
+        <svg viewBox="0 0 48 48"><path d="M24 6C14 6 7 13.5 7 23.5c0 9 6.6 16.5 17 16.5s17-7.5 17-16.5C41 13.5 34 6 24 6z" fill="#bff6e0"/><circle cx="18" cy="23" r="2.7" fill="#2f6a5a"/><circle cx="30" cy="23" r="2.7" fill="#2f6a5a"/><path d="M20 30c2.4 2 5.6 2 8 0" stroke="#2f6a5a" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>
+      </span>
+      <span class="spawn-label">슬라임 소환</span>
+      <span class="spawn-sub" id="spawn-sub">준비 완료</span>
+    </button>
+    <div class="dock-side">
+      <button id="btn-buy" class="side-btn" type="button">
+        <span class="side-ico">🪙</span>
+        <span class="side-txt">코인 소환<small id="buy-cost">12</small></span>
+      </button>
+      <button id="btn-upgrade" class="side-btn" type="button">
+        <span class="side-ico">⚙️</span>
+        <span class="side-txt">업그레이드<small id="upg-badge">0</small></span>
+      </button>
+    </div>
+  </footer>
+
+  <!-- ── 업그레이드 시트 ─────────────────────────────────────── -->
+  <section id="sheet-upgrade" class="sheet" aria-hidden="true">
+    <div class="sheet-back" data-close="upgrade"></div>
+    <div class="sheet-body">
+      <div class="sheet-grip"></div>
+      <div class="sheet-head">
+        <h2>공장 업그레이드</h2>
+        <button class="sheet-x" type="button" data-close="upgrade" aria-label="닫기">✕</button>
+      </div>
+      <p class="sheet-note">코인을 써서 공장을 키우면 생산이 점점 빨라져요.</p>
+      <div class="upg-list" id="upg-list"></div>
+    </div>
+  </section>
+
+  <!-- ── 도감 시트 ───────────────────────────────────────────── -->
+  <section id="sheet-dex" class="sheet" aria-hidden="true">
+    <div class="sheet-back" data-close="dex"></div>
+    <div class="sheet-body">
+      <div class="sheet-grip"></div>
+      <div class="sheet-head">
+        <h2>슬라임 도감 <small id="dex-progress">1 / 12</small></h2>
+        <button class="sheet-x" type="button" data-close="dex" aria-label="닫기">✕</button>
+      </div>
+      <div class="dex-grid" id="dex-grid"></div>
+    </div>
+  </section>
+
+  <!-- ── 시작 안내 ───────────────────────────────────────────── -->
+  <section id="tutorial" class="tutorial">
+    <div class="tut-card">
+      <div class="tut-hero" aria-hidden="true">
+        <svg viewBox="0 0 200 140">
+          <defs>
+            <linearGradient id="tg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c6ffe9"/><stop offset="1" stop-color="#5cd3ab"/></linearGradient>
+            <linearGradient id="tg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe8ff"/><stop offset="1" stop-color="#54b0ec"/></linearGradient>
+            <linearGradient id="tg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe6a8"/><stop offset="1" stop-color="#f2c249"/></linearGradient>
+          </defs>
+          <ellipse cx="100" cy="126" rx="82" ry="10" fill="#bfe8d8" opacity=".55"/>
+          <g class="tut-s1">
+            <path d="M42 62c0-19 14-32 30-32s30 13 30 32c0 21-13 34-30 34S42 83 42 62z" fill="url(#tg1)"/>
+            <ellipse cx="58" cy="56" rx="7" ry="10" fill="#fff" opacity=".5"/>
+            <circle cx="62" cy="66" r="4" fill="#2b6b59"/><circle cx="82" cy="66" r="4" fill="#2b6b59"/>
+            <path d="M66 76c5 4 10 4 15 0" stroke="#2b6b59" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+          </g>
+          <g class="tut-s2">
+            <path d="M104 74c0-16 12-27 26-27s26 11 26 27c0 18-11 28-26 28s-26-10-26-28z" fill="url(#tg2)"/>
+            <ellipse cx="118" cy="70" rx="6" ry="8" fill="#fff" opacity=".5"/>
+            <circle cx="121" cy="79" r="3.4" fill="#20597e"/><circle cx="138" cy="79" r="3.4" fill="#20597e"/>
+            <path d="M124 87c4 3 8 3 12 0" stroke="#20597e" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </g>
+          <g class="tut-spark">
+            <path d="M150 26l3.6 8.4L162 38l-8.4 3.6L150 50l-3.6-8.4L138 38l8.4-3.6z" fill="url(#tg3)"/>
+            <circle cx="60" cy="26" r="4" fill="#ffd9ea"/>
+            <circle cx="86" cy="18" r="2.6" fill="#cfe6ff"/>
+          </g>
+        </svg>
+      </div>
+      <h1 class="tut-title">🧊 슬라임 팩토리</h1>
+      <p class="tut-sub">말랑이를 합치고, 코인을 뽑아내는 방치 공장</p>
+      <ul class="tut-steps">
+        <li><b>1</b> 아래 <em>슬라임 소환</em>을 눌러 작업대를 채워요</li>
+        <li><b>2</b> 같은 슬라임끼리 <em>끌어다 놓기</em> — 한 단계 진화!</li>
+        <li><b>3</b> 슬라임이 만든 코인이 <em>컨베이어</em>로 흘러와 쌓여요</li>
+      </ul>
+      <button id="btn-start" class="start-btn" type="button">공장 가동 시작</button>
+      <p class="tut-foot">10초면 감이 와요 · 언제든 이어서 하기</p>
+    </div>
+  </section>
+
+  <!-- ── 방치 보상 ───────────────────────────────────────────── -->
+  <section id="offline" class="modal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-ico" aria-hidden="true">🌙</div>
+      <h2>다녀오셨네요!</h2>
+      <p class="modal-sub" id="offline-time">자리를 비운 동안</p>
+      <div class="modal-reward"><span class="coin-dot"></span><b id="offline-coins">0</b></div>
+      <p class="modal-note">슬라임들이 열심히 일했어요 (최대 8시간)</p>
+      <button id="btn-offline-ok" class="start-btn" type="button">받기</button>
+    </div>
+  </section>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+</div>
+<script src="core.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
