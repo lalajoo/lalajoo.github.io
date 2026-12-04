@@ -326,6 +326,7 @@
       node.classList.toggle('matched', card.state === 2);
       node.classList.toggle('golden', !!card.golden);
       node.classList.toggle('wrong', run.phase === 'reveal' && run.picked.indexOf(pos) >= 0);
+      node.classList.toggle('picked', card.state === 1 && run.phase === 'play');
     }
   }
 
