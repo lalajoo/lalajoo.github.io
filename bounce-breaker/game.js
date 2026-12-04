@@ -1364,7 +1364,10 @@
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, view.cw, view.ch);
     var th = C.THEMES[run ? run.theme : "candy"] || C.THEMES.candy;
-    ctx.fillStyle = th.sky[1];
+    var bgGrad = ctx.createLinearGradient(0, 0, 0, view.ch);
+    bgGrad.addColorStop(0, th.sky[0]);
+    bgGrad.addColorStop(1, th.sky[1]);
+    ctx.fillStyle = bgGrad;
     ctx.fillRect(0, 0, view.cw, view.ch);
 
     if (!run) return;
@@ -1385,6 +1388,20 @@
     drawFx();
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    /* 넓은 화면에서는 보드를 한 장의 카드처럼 */
+    if (view.ox > 4) {
+      var bx = view.ox, by = view.oy, bw = T.W * sc, bh = view.H * sc;
+      ctx.save();
+      ctx.strokeStyle = "rgba(255,255,255,0.95)";
+      ctx.lineWidth = 6;
+      ctx.shadowColor = "rgba(110,50,90,0.22)";
+      ctx.shadowBlur = 30;
+      ctx.beginPath();
+      ctx.roundRect(bx + 3, by + 3, bw - 6, bh - 6, 22);
+      ctx.stroke();
+      ctx.restore();
+    }
   }
 
   function frame(ts) {

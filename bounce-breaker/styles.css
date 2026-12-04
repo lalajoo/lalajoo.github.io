@@ -610,8 +610,8 @@ html, body {
   #screen-home { align-items: center; }
   #screen-home > * { width: min(100%, 460px); }
   .home-hero svg { max-height: 40dvh; }
-  .foot { max-width: 520px; margin: 0 auto; }
-  .hud { max-width: 560px; margin: 0 auto; }
+  .foot { max-width: 470px; margin: 0 auto; }
+  .hud { max-width: 470px; margin: 0 auto; }
 }
 
 @media (max-height: 720px) {
