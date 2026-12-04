@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<title>비트 탭 리듬 · BEAT TAP RHYTHM</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no" />
+<meta name="theme-color" content="#e8f7ff" />
+<meta name="description" content="손끝으로 두드리는 파스텔 아케이드 리듬 게임 · 비트 탭 리듬" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="비트 탭 리듬" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="format-detection" content="telephone=no" />
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="icon.svg" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div id="app">
+  <div id="bg" aria-hidden="true">
+    <div class="sun"></div>
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="cloud c3"></div>
+    <div class="hill h1"></div>
+    <div class="hill h2"></div>
+    <div class="confetti" id="confetti"></div>
+  </div>
+
+  <main id="screens">
+
+    <!-- ============ 홈 ============ -->
+    <section id="screen-home" class="screen active">
+      <button id="btn-sound" class="sound-btn" aria-label="소리 끄기" title="소리 켜기/끄기">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z" fill="currentColor"/>
+          <path d="M15.4 8.6a4.6 4.6 0 0 1 0 6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M18 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" class="wave2"/>
+        </svg>
+      </button>
+      <div class="home-inner">
+        <div class="brand">
+          <svg class="brand-mark" viewBox="0 0 96 96" aria-hidden="true">
+            <rect x="4" y="4" width="88" height="88" rx="26" fill="#ffffff" opacity="0.72"/>
+            <rect x="4" y="4" width="88" height="88" rx="26" fill="none" stroke="#ffffff" stroke-width="3"/>
+            <g stroke-linecap="round">
+              <line x1="33" y1="66" x2="33" y2="30" stroke="#ff8d7a" stroke-width="9"/>
+              <line x1="63" y1="58" x2="63" y2="24" stroke="#5fc8f5" stroke-width="9"/>
+              <line x1="33" y1="30" x2="63" y2="24" stroke="#ffd166" stroke-width="9"/>
+              <circle cx="26" cy="68" r="9" fill="#ff8d7a"/>
+              <circle cx="56" cy="60" r="9" fill="#5fc8f5"/>
+            </g>
+          </svg>
+          <p class="brand-en">BEAT&nbsp;TAP&nbsp;RHYTHM</p>
+          <h1 class="brand-title"><span>비트</span> 탭 <em>리듬</em></h1>
+          <p class="brand-sub">손끝으로 두드리면 음악이 터진다</p>
+        </div>
+
+        <div class="eq" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+
+        <div class="home-actions">
+          <button id="btn-start" class="btn-main">
+            <span>바로 플레이</span><small>가장 쉬운 곡부터</small>
+          </button>
+          <button id="btn-select" class="btn-ghost">곡 고르기 · 5가지</button>
+        </div>
+
+        <div class="home-foot">
+          <div id="home-best" class="best-chip">아직 기록이 없어요 · 첫 곡을 눌러보세요</div>
+          <p class="howto">레인을 톡톡! · 키보드 <b>D F J K</b> · 쭉 누르면 롱노트</p>
+        </div>
+        <p class="made">청솔제이 · v1.0.0</p>
+      </div>
+    </section>
+
+    <!-- ============ 곡 선택 ============ -->
+    <section id="screen-select" class="screen">
+      <div class="select-head">
+        <button class="btn-back" id="btn-select-back" aria-label="홈으로">←</button>
+        <div class="select-title">
+          <h2>곡 선택</h2>
+          <p>아래로 갈수록 빨라져요</p>
+        </div>
+        <div class="select-total" id="select-total">5곡</div>
+      </div>
+      <div id="song-list" class="song-list"></div>
+      <p class="select-foot">2마디 카운트인 뒤 첫 노트가 떨어져요</p>
+    </section>
+
+    <!-- ============ 플레이 ============ -->
+    <section id="screen-play" class="screen">
+      <div id="hud">
+        <div class="hud-row">
+          <button id="btn-pause" aria-label="일시정지"><i></i><i></i></button>
+          <div class="hud-song">
+            <b id="hud-title">솔솔 바람</b>
+            <span id="hud-en">BREEZE STEP</span>
+          </div>
+          <div class="hud-score"><span>SCORE</span><b id="hud-score">0</b></div>
+        </div>
+        <div class="hud-bars">
+          <div id="progress" class="bar"><i></i></div>
+          <div id="fever-meter" class="bar fever"><i></i></div>
+        </div>
+      </div>
+
+      <div id="board-wrap">
+        <canvas id="board"></canvas>
+        <div id="combo"><b id="combo-num">0</b><span>COMBO</span></div>
+        <div id="judge"><span id="judge-word">PERFECT</span></div>
+        <div id="count-in"></div>
+        <div id="fever-frame" aria-hidden="true"></div>
+        <div id="fever-badge">FEVER ×2</div>
+      </div>
+
+      <div id="pads"></div>
+    </section>
+
+    <!-- ============ 결과 ============ -->
+    <section id="screen-result" class="screen">
+      <div class="result-card">
+        <p class="result-kicker" id="result-kicker">곡 완주!</p>
+        <div class="grade-badge" id="grade-badge"><span id="grade-letter">S</span></div>
+        <h2 id="result-song">솔솔 바람</h2>
+        <p class="result-msg" id="result-msg">완벽에 가까워요!</p>
+        <div class="stat-grid">
+          <div><span>정확도</span><b id="stat-acc">0%</b></div>
+          <div><span>점수</span><b id="stat-score">0</b></div>
+          <div><span>최대 콤보</span><b id="stat-combo">0</b></div>
+          <div><span>PERFECT</span><b id="stat-perfect">0</b></div>
+          <div><span>GOOD</span><b id="stat-good">0</b></div>
+          <div><span>MISS</span><b id="stat-miss">0</b></div>
+        </div>
+        <p class="result-best" id="result-best"></p>
+        <div class="result-actions">
+          <button id="btn-retry" class="btn-main small"><span>다시 하기</span></button>
+          <button id="btn-songs" class="btn-ghost small">곡 선택</button>
+          <button id="btn-home" class="btn-ghost small">홈</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="overlay" class="hide" role="dialog" aria-modal="true">
+    <div class="sheet">
+      <h3 id="ov-title">잠시 멈춤</h3>
+      <p id="ov-body">숨 한 번 고르고 이어서 가요.</p>
+      <div id="ov-actions" class="ov-actions"></div>
+    </div>
+  </div>
+</div>
+
+<script src="core.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

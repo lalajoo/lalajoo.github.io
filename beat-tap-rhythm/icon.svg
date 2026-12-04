@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="비트 탭 리듬 아이콘">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ddf2ff"/>
+      <stop offset="0.52" stop-color="#e7fff8"/>
+      <stop offset="1" stop-color="#fff6e0"/>
+    </linearGradient>
+    <linearGradient id="coral" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffb3a5"/>
+      <stop offset="1" stop-color="#f97763"/>
+    </linearGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffc79a"/>
+      <stop offset="1" stop-color="#f39454"/>
+    </linearGradient>
+    <linearGradient id="lemon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe59a"/>
+      <stop offset="1" stop-color="#f2bd3c"/>
+    </linearGradient>
+    <linearGradient id="mint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a7f4df"/>
+      <stop offset="1" stop-color="#37c7a7"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#b6e8ff"/>
+      <stop offset="1" stop-color="#41aee3"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1024" height="1024" rx="232" fill="url(#bg)"/>
+  <circle cx="826" cy="196" r="164" fill="#fff2b8" opacity="0.72"/>
+  <circle cx="186" cy="868" r="196" fill="#cbf5e8" opacity="0.62"/>
+  <circle cx="120" cy="180" r="96" fill="#d8f1ff" opacity="0.8"/>
+
+  <!-- 이퀄라이저 다섯 칸 -->
+  <g>
+    <rect x="204" y="470" width="92" height="300" rx="46" fill="url(#coral)"/>
+    <rect x="330" y="352" width="92" height="418" rx="46" fill="url(#amber)"/>
+    <rect x="456" y="256" width="92" height="514" rx="46" fill="url(#lemon)"/>
+    <rect x="582" y="404" width="92" height="366" rx="46" fill="url(#mint)"/>
+    <rect x="708" y="320" width="92" height="450" rx="46" fill="url(#sky)"/>
+  </g>
+
+  <!-- 유리 반사 -->
+  <g fill="#ffffff" opacity="0.6">
+    <rect x="220" y="492" width="30" height="110" rx="15"/>
+    <rect x="346" y="374" width="30" height="132" rx="15"/>
+    <rect x="472" y="278" width="30" height="150" rx="15"/>
+    <rect x="598" y="426" width="30" height="116" rx="15"/>
+    <rect x="724" y="342" width="30" height="140" rx="15"/>
+  </g>
+
+  <!-- 판정 라인 -->
+  <rect x="164" y="812" width="700" height="26" rx="13" fill="#ffffff" opacity="0.92"/>
+  <g>
+    <circle cx="250" cy="825" r="15" fill="url(#coral)"/>
+    <circle cx="382" cy="825" r="15" fill="url(#lemon)"/>
+    <circle cx="514" cy="825" r="15" fill="url(#mint)"/>
+    <circle cx="646" cy="825" r="15" fill="url(#sky)"/>
+  </g>
+
+  <!-- 음표 -->
+  <g transform="translate(660 168) rotate(-12)">
+    <rect x="0" y="0" width="20" height="120" rx="10" fill="#2a3a52" opacity="0.82"/>
+    <rect x="70" y="-30" width="20" height="120" rx="10" fill="#2a3a52" opacity="0.82"/>
+    <rect x="0" y="-30" width="90" height="22" rx="11" fill="#2a3a52" opacity="0.82"/>
+    <ellipse cx="10" cy="128" rx="30" ry="24" fill="#2a3a52" opacity="0.82"/>
+    <ellipse cx="80" cy="98" rx="30" ry="24" fill="#2a3a52" opacity="0.82"/>
+  </g>
+
+  <!-- 반짝이 -->
+  <g fill="#ffffff" opacity="0.9">
+    <path d="M176 300 l10 26 l26 10 l-26 10 l-10 26 l-10 -26 l-26 -10 l26 -10 z"/>
+    <path d="M860 640 l8 20 l20 8 l-20 8 l-8 20 l-8 -20 l-20 -8 l20 -8 z"/>
+  </g>
+</svg>
