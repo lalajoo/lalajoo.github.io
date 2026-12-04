@@ -381,6 +381,7 @@
     G.state = 'levelup';
     input.active = false; input.mag = 0;
     SFX.levelup();
+    updateHud(true);
     buildCards();
     $('overlay-levelup').classList.add('is-on');
   }
@@ -433,7 +434,10 @@
     $('overlay-levelup').classList.remove('is-on');
     if (G.pendingLevels > 0) {
       setTimeout(function () {
-        if (G.pendingLevels > 0 && G.state === 'levelup') buildCards();
+        if (G.pendingLevels > 0 && G.state === 'levelup') {
+          buildCards();
+          $('overlay-levelup').classList.add('is-on');
+        }
       }, 60);
     } else {
       G.state = 'playing';

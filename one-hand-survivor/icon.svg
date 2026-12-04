@@ -13,7 +13,7 @@
       <stop offset="0" stop-color="#fff6c9"/><stop offset="0.55" stop-color="#ffe89a" stop-opacity="0.8"/><stop offset="1" stop-color="#ffe89a" stop-opacity="0"/>
     </radialGradient>
   </defs>
-  <rect width="1024" height="1024" rx="220" fill="url(#bg)"/>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
   <circle cx="760" cy="270" r="210" fill="url(#sun)"/>
   <circle cx="760" cy="270" r="78" fill="#ffe07a"/>
   <path d="M0 640c120-70 220-40 320-10s210 26 320-14 240-20 384 24v384H0z" fill="#8fd66a"/>
