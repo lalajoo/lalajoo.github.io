@@ -236,11 +236,12 @@ html, body {
 }
 .stage-card:active { transform: scale(0.96); }
 .stage-card .no { line-height: 1; }
-.stage-card .st { display: flex; gap: 1px; height: 8px; }
+.stage-card .st { display: flex; gap: 2.5px; height: 9px; align-items: center; }
 .stage-card .st i {
-  width: 5px; height: 5px; border-radius: 50%;
-  background: #e2e9d4;
+  width: 6px; height: 6px; border-radius: 50%;
+  background: #e4ead6;
 }
+.stage-card .st { gap: 2.5px; }
 .stage-card .st i.on { background: var(--sun); }
 .stage-card.is-clear { background: linear-gradient(180deg, #fffdf0 0%, #eaf6d6 100%); }
 .stage-card.is-lock {
