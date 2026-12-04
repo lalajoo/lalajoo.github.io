@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#fdf6e9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="플래시 메모리 듀오">
+<meta name="description" content="플래시 메모리 듀오 — 3초만 보고 같은 그림 두 장을 찾는 기억력 카드 게임. 30 스테이지 + 타임어택.">
+<title>플래시 메모리 듀오 · FLASH MEMORY DUO</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23fdf6e9'/%3E%3Crect x='10' y='14' width='26' height='36' rx='6' fill='%23fffdf6' stroke='%23c89a68' stroke-width='2.5' transform='rotate(-9 23 32)'/%3E%3Crect x='28' y='14' width='26' height='36' rx='6' fill='%23fffdf6' stroke='%23c89a68' stroke-width='2.5' transform='rotate(9 41 32)'/%3E%3Cpath d='M41 24l3 6 6 .9-4.5 4.3 1 6-5.5-3-5.5 3 1-6L32 31l6-.9z' fill='%23f2b544'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="bg" aria-hidden="true">
+  <span class="blob b1"></span>
+  <span class="blob b2"></span>
+  <span class="blob b3"></span>
+  <span class="grain"></span>
+</div>
+
+<div id="app">
+
+  <!-- ==================== HOME ==================== -->
+  <section id="screen-home" class="screen is-active" aria-label="홈">
+    <header class="topbar">
+      <div class="brand">청솔제이</div>
+      <div class="topbar-btns">
+        <button id="btn-help" class="icon-btn" type="button" aria-label="게임 방법">?</button>
+        <button id="btn-sound-home" class="icon-btn" type="button" aria-label="소리 켜기/끄기"><span data-sound-icon>🔊</span></button>
+      </div>
+    </header>
+
+    <div class="home-main">
+      <div class="home-art" aria-hidden="true">
+        <svg viewBox="0 0 240 176" class="art-svg">
+          <ellipse cx="120" cy="160" rx="96" ry="12" fill="#8a5f3a" opacity=".13"/>
+          <rect x="14" y="118" width="212" height="30" rx="12" fill="#d9ae7e"/>
+          <rect x="14" y="118" width="212" height="9" rx="4.5" fill="#e7c49a"/>
+          <g transform="rotate(-13 64 96)">
+            <rect x="34" y="48" width="60" height="84" rx="11" fill="#fffdf6" stroke="#c89a68" stroke-width="4"/>
+            <rect x="43" y="57" width="42" height="66" rx="7" fill="#f7e6c8"/>
+            <path d="M64 76c-6-5-13-1-13 6 0 8 8 13 13 16 5-3 13-8 13-16 0-7-7-11-13-6z" fill="#e8735a"/>
+          </g>
+          <g transform="rotate(12 176 96)">
+            <rect x="146" y="46" width="60" height="84" rx="11" fill="#fffdf6" stroke="#c89a68" stroke-width="4"/>
+            <rect x="155" y="55" width="42" height="66" rx="7" fill="#e8f4e2"/>
+            <circle cx="176" cy="88" r="17" fill="#8ccf6b"/>
+            <circle cx="170" cy="84" r="3.4" fill="#fff"/><circle cx="182" cy="84" r="3.4" fill="#fff"/>
+            <path d="M170 94q6 6 12 0" stroke="#4a3527" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+          </g>
+          <g>
+            <rect x="88" y="30" width="70" height="98" rx="13" fill="#fffdf6" stroke="#c89a68" stroke-width="4.5"/>
+            <rect x="96" y="38" width="54" height="82" rx="8" fill="#fff5cf"/>
+            <path d="M123 56l7.6 15.2 16.8 2.4-12.2 11.8 2.9 16.7-15.1-8-15.1 8 2.9-16.7L78.6 73.6l16.8-2.4z" fill="#f2b544" transform="translate(0 -2) scale(.92) translate(11 6)"/>
+            <circle cx="112" cy="40" r="4" fill="#fffdf6"/>
+          </g>
+          <g class="spark">
+            <path d="M40 40l2.6 6.4L49 49l-6.4 2.6L40 58l-2.6-6.4L31 49l6.4-2.6z" fill="#f2b544"/>
+            <path d="M204 60l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#f7a37a"/>
+            <circle cx="212" cy="26" r="3.4" fill="#7cc7a3"/>
+            <circle cx="26" cy="86" r="2.8" fill="#bfe3f2"/>
+          </g>
+          <text x="120" y="22" text-anchor="middle" font-size="15" font-weight="900" fill="#c89a68" letter-spacing="4">3  2  1</text>
+        </svg>
+      </div>
+
+      <h1 class="home-title">플래시 메모리 듀오</h1>
+      <div class="home-sub">FLASH MEMORY DUO</div>
+      <p class="home-tag">3초만 보고, 같은 그림 두 장을 찾아라!</p>
+
+      <div class="home-actions">
+        <button id="btn-stage" class="btn btn-primary" type="button">
+          <span id="btn-stage-label">시작하기</span>
+          <span class="btn-note" id="btn-stage-note">STAGE 1</span>
+        </button>
+        <button id="btn-attack" class="btn btn-ghost" type="button">
+          ⚡ 타임어택
+          <span class="btn-note" id="home-attack-best">최고 0</span>
+        </button>
+        <button id="btn-select" class="btn btn-ghost" type="button">
+          스테이지 선택
+          <span class="btn-note" id="home-best">최고 STAGE 0</span>
+        </button>
+      </div>
+
+      <div class="home-stats">
+        <div class="stat"><span class="stat-k">힌트</span><b id="home-hints">3</b></div>
+        <div class="stat"><span class="stat-k">최고 점수</span><b id="home-score">0</b></div>
+        <div class="stat"><span class="stat-k">최고 콤보</span><b id="home-combo">0</b></div>
+      </div>
+    </div>
+
+    <footer class="home-foot">짝마다 콤보 배수 · 3콤보부터 피버 · 5스테이지마다 힌트 +1</footer>
+  </section>
+
+  <!-- ==================== STAGE SELECT ==================== -->
+  <section id="screen-select" class="screen" aria-label="스테이지 선택">
+    <header class="topbar">
+      <button id="btn-select-back" class="icon-btn" type="button" aria-label="뒤로">←</button>
+      <div class="select-title">스테이지 <span id="select-progress">0 / 30</span></div>
+      <div class="select-hints">👀 <span id="select-hints">3</span></div>
+    </header>
+    <div class="select-wrap">
+      <div class="select-grid" id="select-grid" role="grid" aria-label="30개 스테이지"></div>
+    </div>
+  </section>
+
+  <!-- ==================== PLAY ==================== -->
+  <section id="screen-play" class="screen" aria-label="게임">
+    <header class="play-hud">
+      <button id="btn-quit" class="icon-btn" type="button" aria-label="나가기">←</button>
+      <div class="hud-mid">
+        <div class="hud-line"><span id="hud-stage">STAGE 1</span><span class="hud-dot">·</span><span id="hud-pairs">짝 2</span></div>
+        <div class="hud-timer" id="hud-timer">∞</div>
+      </div>
+      <div class="hud-right">
+        <div class="score-box"><span id="hud-score">0</span><small>점</small></div>
+        <button id="btn-sound-play" class="icon-btn" type="button" aria-label="소리 켜기/끄기"><span data-sound-icon>🔊</span></button>
+      </div>
+    </header>
+
+    <div class="combo-row">
+      <div class="combo-badge" id="combo-badge">콤보 0</div>
+      <div class="fever-flag" id="fever-flag">🔥 피버 ×1.25</div>
+      <div class="combo-mult" id="combo-mult">×1.00</div>
+      <div class="flash-pill" id="flash-pill" hidden>
+        <b id="flash-num">3</b>
+        <span id="flash-label">외워두세요!</span>
+      </div>
+    </div>
+
+    <div class="board-area">
+      <div class="board-slot" id="board-slot">
+        <div class="board-frame" id="board-frame">
+          <div class="board-inner" id="board-inner">
+            <div class="grid" id="grid" role="grid" aria-label="카드 보드"></div>
+          </div>
+          <div class="pop-layer" id="pop-layer" aria-hidden="true"></div>
+        </div>
+        <div class="board-tip" id="board-tip">같은 그림 두 장을 탭!</div>
+      </div>
+    </div>
+
+    <div class="dock">
+      <button id="btn-hint" class="tool" type="button">
+        <span class="tool-ico">👀</span>
+        <span class="tool-txt">미리보기</span>
+        <span class="tool-num" id="hint-count">3</span>
+      </button>
+      <button id="btn-restart" class="tool" type="button">
+        <span class="tool-ico">⟲</span><span class="tool-txt">다시</span>
+      </button>
+      <button id="btn-pause" class="tool" type="button">
+        <span class="tool-ico">⏸</span><span class="tool-txt">일시정지</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== OVERLAY ==================== -->
+  <div id="overlay" class="overlay" hidden>
+    <div id="panel" class="panel" role="dialog" aria-modal="true"></div>
+  </div>
+</div>
+
+<script src="core.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
