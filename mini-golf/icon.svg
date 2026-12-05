@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7ee6ec"/>
+      <stop offset="1" stop-color="#0f86ab"/>
+    </linearGradient>
+    <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fdf2d3"/>
+      <stop offset="1" stop-color="#efd8a2"/>
+    </linearGradient>
+    <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#95de80"/>
+      <stop offset="1" stop-color="#5fbb58"/>
+    </linearGradient>
+    <linearGradient id="ball" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#d9e4e8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="230" fill="url(#sea)"/>
+  <g stroke="#bff3ef" stroke-width="12" fill="none" opacity=".55" stroke-linecap="round">
+    <path d="M70 250q44-18 88 0t88 0"/>
+    <path d="M830 300q44-18 88 0t88 0"/>
+    <path d="M110 760q40-16 80 0t80 0"/>
+    <path d="M760 830q44-18 88 0t88 0"/>
+  </g>
+  <ellipse cx="512" cy="700" rx="398" ry="196" fill="#f6e7c1" opacity=".95"/>
+  <ellipse cx="512" cy="672" rx="344" ry="152" fill="url(#grass)"/>
+  <path d="M168 668q344-90 688 0" stroke="#8bd87a" stroke-width="26" fill="none" opacity=".5" stroke-linecap="round"/>
+  <path d="M188 740q324-70 648 0" stroke="#5cb055" stroke-width="20" fill="none" opacity=".35" stroke-linecap="round"/>
+
+  <!-- 야자수 -->
+  <g transform="translate(248 520)">
+    <path d="M8 170C-4 116-10 62 6 12" stroke="#b07a4a" stroke-width="26" fill="none" stroke-linecap="round"/>
+    <g fill="#45a455">
+      <path d="M6 14C-44-16-96-6-120 28c44-14 82-4 118 18z"/>
+      <path d="M6 14C52-24 112-18 142 10 92 4 50 12 12 34z"/>
+      <path d="M6 14C-6-42-40-72-86-78 12-50 34-16 28 20z"/>
+      <path d="M6 14C18-42 56-66 100-64 52-46 26-18 16 24z"/>
+      <path d="M6 14C-20 46-16 92 12 122 20 78 24 42 24 18z"/>
+    </g>
+    <circle cx="4" cy="24" r="14" fill="#8a5a34"/>
+    <circle cx="-1" cy="19" r="5" fill="#c99a5e"/>
+  </g>
+
+  <!-- 풍차 -->
+  <g transform="translate(730 470)">
+    <path d="M-46 234 46 234 30 46-30 46z" fill="#fdfaf0"/>
+    <path d="M-30 46 30 46 22 234-22 234z" fill="#efe6cf"/>
+    <rect x="-38" y="216" width="76" height="24" rx="12" fill="#c98f5c"/>
+    <g transform="rotate(24 0 46)">
+      <path d="M0 46 12 46 74-96 44-110z" fill="#ffffff" stroke="#dbe7dc" stroke-width="4"/>
+      <path d="M0 46-12 46-74-96-44-110z" fill="#ffffff" stroke="#dbe7dc" stroke-width="4"/>
+      <path d="M0 46 0 58-126 132-142 102z" fill="#ffffff" stroke="#dbe7dc" stroke-width="4"/>
+      <path d="M0 46 0 34 126-40 142-10z" fill="#ffffff" stroke="#dbe7dc" stroke-width="4"/>
+    </g>
+    <circle cx="0" cy="46" r="22" fill="#4f9d6a"/>
+    <circle cx="0" cy="46" r="9" fill="#f7f3e6"/>
+  </g>
+
+  <!-- 깃발과 컵 -->
+  <g transform="translate(512 520)">
+    <ellipse cx="0" cy="176" rx="40" ry="16" fill="#2c7f4f" opacity=".22"/>
+    <circle cx="0" cy="150" r="52" fill="#1c3b2c"/>
+    <circle cx="0" cy="150" r="52" fill="none" stroke="#f6f8e9" stroke-width="10"/>
+    <rect x="-7" y="-96" width="14" height="240" rx="7" fill="#ffffff"/>
+    <path d="M8-92 118-58 8-20z" fill="#ff6f5e"/>
+    <path d="M8-92 118-58 8-20z" fill="none" stroke="#ffd0c2" stroke-width="4"/>
+  </g>
+
+  <!-- 공 -->
+  <g transform="translate(392 738)">
+    <ellipse cx="8" cy="44" rx="52" ry="16" fill="#2c7f4f" opacity=".22"/>
+    <circle cx="0" cy="0" r="46" fill="url(#ball)"/>
+    <circle cx="-14" cy="-16" r="12" fill="#ffffff"/>
+    <circle cx="6" cy="8" r="5" fill="#cddbe0"/>
+    <circle cx="22" cy="-4" r="4" fill="#cddbe0"/>
+    <circle cx="-10" cy="24" r="4" fill="#cddbe0"/>
+  </g>
+</svg>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#37c2cf">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="미니 골프 아일랜드">
+<meta name="description" content="미니 골프 아일랜드 — 30홀 코스, 물웅덩이·모래벙커·풍차·포털을 넘나드는 한 손 미니 골프. 공 스킨 상점과 별점 기록.">
+<title>미니 골프 아일랜드 · MINI GOLF ISLAND</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%2337c2cf'/%3E%3Cellipse cx='32' cy='46' rx='24' ry='9' fill='%23f5e5bd'/%3E%3Cellipse cx='32' cy='43' rx='19' ry='7' fill='%237ccd6c'/%3E%3Ccircle cx='32' cy='41' r='6' fill='%23fff'/%3E%3Cpath d='M35 41V16l13 5-13 5z' fill='%23ff6f5e'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============================ HOME ============================ -->
+<section id="screen-home" class="screen active" aria-label="홈">
+  <div class="sky-deco" aria-hidden="true">
+    <span class="cloud c1"></span>
+    <span class="cloud c2"></span>
+    <span class="cloud c3"></span>
+    <span class="sun"></span>
+  </div>
+
+  <header class="home-top">
+    <div class="brand"><span class="brand-dot"></span>청솔제이</div>
+    <div class="top-btns">
+      <button id="btn-help" class="icon-btn" type="button" aria-label="게임 방법">?</button>
+      <button id="btn-sound-home" class="icon-btn" type="button" aria-label="소리 켜기/끄기"><span data-sound-icon>🔊</span></button>
+    </div>
+  </header>
+
+  <div class="home-main">
+    <div class="hero">
+      <svg class="hero-art" viewBox="0 0 320 250" role="img" aria-label="바다 위 미니 골프 섬">
+        <defs>
+          <linearGradient id="gSea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#6fe0e8"/><stop offset="1" stop-color="#1fa9c9"/>
+          </linearGradient>
+          <linearGradient id="gSand" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fdf1cd"/><stop offset="1" stop-color="#f0d9a2"/>
+          </linearGradient>
+          <linearGradient id="gGrass" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#93dd7f"/><stop offset="1" stop-color="#63bf5c"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="160" cy="198" rx="146" ry="42" fill="#0f88ad" opacity=".22"/>
+        <ellipse cx="160" cy="192" rx="136" ry="44" fill="url(#gSand)"/>
+        <ellipse cx="160" cy="184" rx="120" ry="36" fill="url(#gGrass)"/>
+        <g stroke="#c9f3ee" stroke-width="3" fill="none" opacity=".65" stroke-linecap="round">
+          <path d="M22 206q16-6 32 0t32 0"/>
+          <path d="M234 212q16-6 32 0t32 0"/>
+          <path d="M40 224q12-5 24 0t24 0"/>
+        </g>
+        <!-- 야자수 -->
+        <g transform="translate(78 118)">
+          <path d="M2 66C-2 44-6 24 2 4" stroke="#b07a4a" stroke-width="7" fill="none" stroke-linecap="round"/>
+          <g fill="#4fae5c">
+            <path d="M2 4C-16-6-32-2-40 10c14-4 26-1 38 6z"/>
+            <path d="M2 4C16-10 34-8 44 2 28 0 16 2 4 10z"/>
+            <path d="M2 4C-2-16-12-26-26-28c12 6 18 16 22 30z"/>
+            <path d="M2 4C6-16 18-24 30-24 18-18 10-8 6 6z"/>
+            <path d="M2 4C-8 16-6 30 4 40 6 26 8 14 8 6z"/>
+          </g>
+          <circle cx="0" cy="8" r="4" fill="#8a5a34"/>
+        </g>
+        <!-- 풍차 -->
+        <g transform="translate(238 120)">
+          <path d="M-12 62 12 62 8 14-8 14z" fill="#fdfaf0"/>
+          <path d="M-8 14 8 14 6 62-6 62z" fill="#efe7d2"/>
+          <rect x="-10" y="58" width="20" height="6" rx="3" fill="#c98f5c"/>
+          <g class="mill-blades" style="transform-origin:0 14px">
+            <path d="M0 14 3 14 18-18 12-22z" fill="#ffffff" stroke="#dfe8df"/>
+            <path d="M0 14-3 14-18-18-12-22z" fill="#ffffff" stroke="#dfe8df"/>
+            <path d="M0 14 0 17-30 34-34 28z" fill="#ffffff" stroke="#dfe8df"/>
+            <path d="M0 14 0 11 30-6 34 0z" fill="#ffffff" stroke="#dfe8df"/>
+          </g>
+          <circle cx="0" cy="14" r="5" fill="#4f9d6a"/>
+          <circle cx="0" cy="14" r="2" fill="#f7f3e6"/>
+        </g>
+        <!-- 깃발 -->
+        <g transform="translate(160 144)">
+          <ellipse cx="0" cy="44" rx="10" ry="4" fill="#2c7f4f" opacity=".22"/>
+          <rect x="-1.6" y="-34" width="3.2" height="48" rx="1.6" fill="#ffffff"/>
+          <path class="flag-wave" d="M2-33 30-24 2-14z" fill="#ff6f5e"/>
+          <ellipse cx="0" cy="16" rx="9" ry="4.6" fill="#2e5b3d"/>
+          <ellipse cx="0" cy="15" rx="7" ry="3.4" fill="#223f2e"/>
+        </g>
+        <!-- 공 -->
+        <g transform="translate(132 174)">
+          <ellipse cx="1" cy="9" rx="9" ry="3.4" fill="#2c7f4f" opacity=".2"/>
+          <circle cx="0" cy="0" r="8" fill="#ffffff"/>
+          <circle cx="-2.5" cy="-2.5" r="2.6" fill="#f4f9fb"/>
+          <circle cx="2" cy="2" r="1.2" fill="#dbe6ea"/>
+        </g>
+        <g fill="#ffffff" opacity=".85">
+          <circle cx="28" cy="40" r="2"/><circle cx="54" cy="66" r="1.4"/>
+          <circle cx="288" cy="52" r="2.2"/><circle cx="266" cy="30" r="1.4"/>
+        </g>
+      </svg>
+
+      <h1 class="title"><span>MINI GOLF</span><span class="title-2">ISLAND</span></h1>
+      <p class="subtitle">미니 골프 아일랜드 · 30홀</p>
+    </div>
+
+    <div class="home-actions">
+      <button id="btn-play" class="btn primary big" type="button">
+        <span id="play-label">플레이</span>
+        <small id="play-hint">1번 홀부터</small>
+      </button>
+      <div class="row">
+        <button id="btn-map" class="btn" type="button">코스 30홀</button>
+        <button id="btn-shop" class="btn" type="button">공 스킨</button>
+      </div>
+      <div class="stat-row">
+        <span id="home-stars">★ 0 / 90</span>
+        <span class="dot-sep">·</span>
+        <span id="home-coins">🪙 0</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ COURSE MAP ============================ -->
+<section id="screen-map" class="screen" aria-label="코스 선택">
+  <header class="page-head">
+    <button id="btn-map-back" class="icon-btn" type="button" aria-label="뒤로">←</button>
+    <h2>코스 30홀</h2>
+    <div class="coin-chip"><span class="coin-ico">🪙</span><b id="map-coins">0</b></div>
+  </header>
+  <div class="map-progress">
+    <div class="bar"><i id="map-bar"></i></div>
+    <span id="map-stars">0 / 90 ★</span>
+  </div>
+  <div id="hole-grid" class="hole-grid"></div>
+  <p class="map-foot">홀을 클리어하면 다음 홀이 열려요</p>
+</section>
+
+<!-- ============================ PLAY ============================ -->
+<section id="screen-play" class="screen" aria-label="플레이">
+  <header class="hud">
+    <button id="btn-back" class="icon-btn" type="button" aria-label="코스로">←</button>
+    <div class="hud-mid">
+      <span class="hud-hole">HOLE <b id="hud-hole">1</b></span>
+      <span class="hud-par">PAR <b id="hud-par">2</b></span>
+      <span class="hud-name" id="hud-name">첫 번째 티</span>
+    </div>
+    <div class="hud-shots"><b id="hud-strokes">0</b><small>타</small></div>
+    <button id="btn-sound-play" class="icon-btn" type="button" aria-label="소리 켜기/끄기"><span data-sound-icon>🔊</span></button>
+  </header>
+
+  <div id="stage-wrap">
+    <canvas id="course" width="320" height="480" aria-label="미니 골프 코스"></canvas>
+    <div id="hint-pill" class="hint-pill"></div>
+    <div id="hole-intro" class="hole-intro hidden">
+      <b id="intro-hole">1</b>
+      <span id="intro-line">첫 번째 티 · PAR 2</span>
+    </div>
+    <div id="toast" class="toast" role="status"></div>
+  </div>
+
+  <footer class="play-foot">
+    <button id="btn-retry" class="btn small" type="button">다시 치기</button>
+    <p class="drag-hint"><span class="finger">☝️</span>공을 뒤로 당겼다 놓기</p>
+    <button id="btn-view" class="btn small" type="button">코스</button>
+  </footer>
+</section>
+
+<!-- ============================ RESULT ============================ -->
+<div id="panel-result" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="res-title">
+  <div class="sheet-card result-card">
+    <p class="sheet-kicker">HOLE <span id="res-hole">1</span> · <span id="res-par">PAR 2</span></p>
+    <h2 id="res-title">홀인원!</h2>
+    <div id="res-stars" class="stars-big"><span>★</span><span>★</span><span>★</span></div>
+    <p id="res-line" class="res-line">1타</p>
+    <p id="res-coins" class="coin-gain">+25 코인</p>
+    <div class="sheet-actions">
+      <button id="btn-res-again" class="btn" type="button">다시</button>
+      <button id="btn-res-map" class="btn" type="button">코스</button>
+      <button id="btn-res-next" class="btn primary" type="button">다음 홀</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ SHOP ============================ -->
+<div id="panel-shop" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="shop-title">
+  <div class="sheet-card shop-card">
+    <div class="sheet-head">
+      <h2 id="shop-title">공 스킨 상점</h2>
+      <div class="coin-chip"><span class="coin-ico">🪙</span><b id="shop-coins">0</b></div>
+    </div>
+    <p class="sheet-sub">코인을 모아 나만의 공을 골라보세요</p>
+    <div id="shop-list" class="shop-list"></div>
+    <div class="sheet-actions">
+      <button id="btn-shop-close" class="btn primary" type="button">닫기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ HELP ============================ -->
+<div id="panel-help" class="sheet hidden" role="dialog" aria-modal="true" aria-labelledby="help-title">
+  <div class="sheet-card help-card">
+    <h2 id="help-title">이렇게 즐겨요</h2>
+    <ol class="help-list">
+      <li><b>뒤로 당기기</b><span>공에서 원하는 방향의 반대로 드래그하면 조준선과 파워 게이지가 나타나요.</span></li>
+      <li><b>손 떼면 샷!</b><span>당긴 만큼 세게 날아가요. 점선을 보고 힘을 조절하세요.</span></li>
+      <li><b>장애물 요리조리</b><span>모래는 느려지고, 물은 +1타, 풍차·문은 움직여요. 포털과 점프대도 있어요.</span></li>
+      <li><b>별 3개에 도전</b><span>PAR보다 적은 타수로 넣으면 별을 더 받고 코인도 쌓여요.</span></li>
+    </ol>
+    <div class="sheet-actions">
+      <button id="btn-help-close" class="btn primary" type="button">알겠어요</button>
+    </div>
+  </div>
+</div>
+
+<script src="holes.js"></script>
+<script src="core.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
