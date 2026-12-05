@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#fff6e5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="우리 동네 배달 라이더 — 햇살 가득한 동네를 달려 음식을 뜨끈하게 배달하는 한 손 아케이드. 구역 5곳 25개 배달 · 음식 도감 12종 · 업그레이드 4종 · 무한 피크타임.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>우리 동네 배달 라이더 · OUR TOWN DELIVERY RIDER</title>
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+<div id="app" data-skin="mint" data-district="sunny">
+
+  <!-- ============================================================ 홈 ==== -->
+  <section id="screen-home" class="screen is-on">
+    <div class="home">
+      <header class="home__top">
+        <div class="brand">
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#ffe7c4"/><path d="M11 30h16l4-8h6" fill="none" stroke="#4a3a2f" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="34" r="4.2" fill="#4a3a2f"/><circle cx="32" cy="34" r="4.2" fill="#4a3a2f"/><rect x="22" y="18" width="9" height="9" rx="2.5" fill="#ff8266"/><circle cx="15" cy="20" r="4" fill="#52c39b"/></svg>
+          </span>
+          <div class="brand__text">
+            <h1>우리 동네 배달 라이더</h1>
+            <p>OUR TOWN DELIVERY RIDER</p>
+          </div>
+        </div>
+        <button id="btn-sound" class="icon-btn" aria-label="소리 켜기/끄기" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="ico-on" d="M4 9h3l5-4v14l-5-4H4z" fill="currentColor"/><path class="ico-on" d="M16 8.5c1.6 1.8 1.6 5.2 0 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path class="ico-on" d="M18.5 6c2.8 3.2 2.8 8.8 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path class="ico-off" d="M4 9h3l5-4v14l-5-4H4z" fill="currentColor"/><path class="ico-off" d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+
+      <div class="home__hero" aria-hidden="true">
+        <svg class="scene" viewBox="0 0 320 186" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fff4da"/><stop offset="1" stop-color="#ffe6c3"/>
+            </linearGradient>
+            <linearGradient id="roadG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fff0d6"/><stop offset="1" stop-color="#ffe3bb"/>
+            </linearGradient>
+          </defs>
+          <rect width="320" height="186" fill="url(#skyG)"/>
+          <circle cx="266" cy="34" r="21" fill="#ffd166"/>
+          <circle cx="266" cy="34" r="30" fill="#ffd166" opacity=".22"/>
+          <g fill="#fff" opacity=".92">
+            <ellipse cx="52" cy="30" rx="21" ry="11"/><ellipse cx="70" cy="26" rx="14" ry="10"/>
+            <ellipse cx="206" cy="52" rx="18" ry="9"/><ellipse cx="220" cy="49" rx="11" ry="8"/>
+          </g>
+          <path d="M0 96c34-18 62-18 96-4 30-14 62-16 96-2 34-16 88-16 128 4v92H0z" fill="#e9f5d0"/>
+          <!-- 집 · 가게 -->
+          <g>
+            <rect x="12" y="70" width="76" height="66" rx="8" fill="#ffdfb4"/>
+            <rect x="12" y="70" width="76" height="18" rx="8" fill="#ffb45e"/>
+            <rect x="24" y="96" width="20" height="18" rx="4" fill="#fff8ea"/>
+            <rect x="56" y="96" width="20" height="18" rx="4" fill="#fff8ea"/>
+            <rect x="38" y="118" width="22" height="18" rx="5" fill="#e08a52"/>
+            <circle cx="50" cy="79" r="4" fill="#fff8ea"/>
+            <rect x="30" y="60" width="40" height="12" rx="6" fill="#fff8ea"/>
+            <circle cx="38" cy="66" r="2.6" fill="#ff8266"/><circle cx="48" cy="66" r="2.6" fill="#52c39b"/><circle cx="58" cy="66" r="2.6" fill="#ffc247"/>
+          </g>
+          <g>
+            <rect x="122" y="62" width="86" height="74" rx="9" fill="#d7f0e2"/>
+            <rect x="122" y="62" width="86" height="16" rx="8" fill="#52c39b"/>
+            <rect x="134" y="90" width="24" height="22" rx="4" fill="#fff8ea"/>
+            <rect x="168" y="90" width="24" height="22" rx="4" fill="#fff8ea"/>
+            <rect x="150" y="116" width="26" height="20" rx="5" fill="#3f9478"/>
+            <rect x="140" y="126" width="46" height="10" rx="5" fill="#a7e4c9"/>
+            <path d="M122 82h86" stroke="#3f9478" stroke-width="0" />
+            <g fill="#fff8ea"><rect x="130" y="70" width="14" height="7" rx="3.5"/><rect x="152" y="70" width="14" height="7" rx="3.5"/><rect x="174" y="70" width="14" height="7" rx="3.5"/></g>
+          </g>
+          <g>
+            <rect x="228" y="74" width="80" height="62" rx="8" fill="#ffe1e0"/>
+            <path d="M224 74h88l-8-16h-72z" fill="#ff8266"/>
+            <rect x="240" y="100" width="20" height="16" rx="4" fill="#fff8ea"/>
+            <rect x="272" y="100" width="20" height="16" rx="4" fill="#fff8ea"/>
+            <rect x="260" y="120" width="18" height="16" rx="4" fill="#e6745c"/>
+            <circle cx="248" cy="66" r="5" fill="#fff8ea" opacity=".8"/>
+          </g>
+          <!-- 가로수 -->
+          <g><rect x="104" y="108" width="7" height="26" rx="3" fill="#c99a6a"/><circle cx="107" cy="100" r="16" fill="#9ad9b0"/><circle cx="98" cy="106" r="11" fill="#b4e6c4"/><circle cx="117" cy="107" r="10" fill="#b4e6c4"/></g>
+          <g><rect x="214" y="112" width="6" height="22" rx="3" fill="#c99a6a"/><circle cx="217" cy="106" r="13" fill="#9ad9b0"/><circle cx="209" cy="111" r="9" fill="#b4e6c4"/></g>
+          <!-- 길 -->
+          <rect x="0" y="136" width="320" height="50" fill="url(#roadG)"/>
+          <rect x="0" y="136" width="320" height="4" fill="#fff8ea" opacity=".8"/>
+          <g stroke="#fff8ea" stroke-width="4" stroke-linecap="round" opacity=".95">
+            <path d="M8 158h26M56 158h26M104 158h26M152 158h26M200 158h26M248 158h26M296 158h16"/>
+          </g>
+          <!-- 스쿠터 -->
+          <g transform="translate(104 126)">
+            <ellipse cx="40" cy="34" rx="42" ry="6" fill="#d9b98f" opacity=".42"/>
+            <circle cx="16" cy="28" r="9" fill="#4a3a2f"/><circle cx="16" cy="28" r="4" fill="#f3e7d6"/>
+            <circle cx="64" cy="28" r="9" fill="#4a3a2f"/><circle cx="64" cy="28" r="4" fill="#f3e7d6"/>
+            <rect x="14" y="14" width="28" height="14" rx="7" fill="#7fd3b5"/>
+            <path d="M40 26h18l6-16h-9l-5 10H40z" fill="#7fd3b5"/>
+            <rect x="30" y="24" width="20" height="5" rx="2.5" fill="#52c39b"/>
+            <path d="M60 12h8" stroke="#4a3a2f" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M36 14c0-6 4-10 10-10" stroke="#4a3a2f" stroke-width="2" fill="none"/>
+            <rect x="34" y="0" width="16" height="14" rx="6" fill="#ff8266"/>
+            <circle cx="42" cy="-5" r="8" fill="#f6c9a8"/>
+            <path d="M34-6a8 8 0 0 1 16 0z" fill="#52c39b"/>
+            <rect x="36" y="-13" width="7" height="3" rx="1.5" fill="#3f9478"/>
+            <path d="M50 8l12 2" stroke="#f6c9a8" stroke-width="3.2" stroke-linecap="round"/>
+            <rect x="2" y="6" width="20" height="19" rx="5" fill="#ffb45e"/>
+            <rect x="4" y="9" width="16" height="6" rx="3" fill="#ffd08a"/>
+            <path d="M2 15h20" stroke="#e08a52" stroke-width="1.6"/>
+            <path d="M12 26v6" stroke="#e08a52" stroke-width="2"/>
+          </g>
+          <g fill="#ff8266" opacity=".9"><circle cx="20" cy="128" r="2.4"/><circle cx="36" cy="132" r="2"/><circle cx="290" cy="130" r="2.4"/><circle cx="304" cy="136" r="1.8"/></g>
+        </svg>
+        <div class="hero__tags"><span>5개 구역</span><span>25개 배달</span><span>음식 도감 12종</span></div>
+      </div>
+
+      <div class="home__today" id="home-today">
+        <div class="today__head">
+          <span>오늘의 일당</span>
+          <span id="today-date" class="today__date">-</span>
+        </div>
+        <div class="today__row">
+          <div><b id="today-earn">0원</b><span>매출</span></div>
+          <div><b id="today-count">0건</b><span>배달</span></div>
+          <div><b id="today-star">0.0</b><span>평균 별점</span></div>
+        </div>
+      </div>
+
+      <div class="home__actions">
+        <button id="btn-play" class="btn btn--primary btn--big">
+          <span class="btn__label">배달 시작</span>
+          <span id="play-sub" class="btn__sub">햇살 1 · 🍗 치킨</span>
+        </button>
+        <button id="btn-peak" class="btn btn--gold">
+          <span class="btn__label">무한 피크타임</span>
+          <span id="peak-sub" class="btn__sub">최고 0건</span>
+        </button>
+      </div>
+
+      <nav class="home__nav" aria-label="메뉴">
+        <button id="btn-map" class="btn btn--ghost"><span class="ico">🗺️</span><span>구역</span></button>
+        <button id="btn-dex" class="btn btn--ghost"><span class="ico">📖</span><span>도감</span></button>
+        <button id="btn-garage" class="btn btn--ghost"><span class="ico">🔧</span><span>정비소</span></button>
+        <button id="btn-settle" class="btn btn--ghost"><span class="ico">🧾</span><span>정산</span></button>
+      </nav>
+
+      <div class="home__stats">
+        <span>🪙 <b id="home-coins">0</b></span>
+        <span>⭐ <b id="home-stars">0</b> / 75</span>
+        <span>🛵 <b id="home-deliveries">0</b>건</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================== 구역 ==== -->
+  <section id="screen-map" class="screen">
+    <header class="sub-head">
+      <button id="btn-map-back" class="icon-btn" aria-label="뒤로">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <h2>동네 구역 <small>별 <span id="map-stars">0</span>/75</small></h2>
+      <div class="coin-chip">🪙 <span id="map-coins">0</span></div>
+    </header>
+    <div class="sub-body">
+      <div id="district-list" class="district-list"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================== 도감 ==== -->
+  <section id="screen-dex" class="screen">
+    <header class="sub-head">
+      <button id="btn-dex-back" class="icon-btn" aria-label="뒤로">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <h2>음식 도감 <small><span id="dex-count">0</span>/12</small></h2>
+      <div class="coin-chip">🪙 <span id="dex-coins">0</span></div>
+    </header>
+    <div class="sub-body">
+      <p class="sub-note">음식마다 온도가 식는 속도가 달라요. 초밥·아이스크림은 특히 빨리 식어요!</p>
+      <div id="food-grid" class="food-grid"></div>
+    </div>
+  </section>
+
+  <!-- ======================================================== 정비소 ==== -->
+  <section id="screen-garage" class="screen">
+    <header class="sub-head">
+      <button id="btn-garage-back" class="icon-btn" aria-label="뒤로">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <h2>정비소</h2>
+      <div class="coin-chip">🪙 <span id="garage-coins">0</span></div>
+    </header>
+    <div class="sub-body">
+      <h3 class="sec-title">장비 업그레이드</h3>
+      <div id="upgrade-list" class="upgrade-list"></div>
+      <h3 class="sec-title">스쿠터 스킨</h3>
+      <div id="skin-list" class="skin-list"></div>
+    </div>
+  </section>
+
+  <!-- ========================================================== 플레이 == -->
+  <section id="screen-play" class="screen">
+    <div class="play">
+      <header class="hud">
+        <button id="btn-quit" class="icon-btn" aria-label="그만두기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="hud__mid">
+          <div id="hud-mission" class="hud__mission">햇살 1</div>
+          <div id="hud-fever" class="hud__fever" hidden>🔥 피버타임!</div>
+        </div>
+        <div class="hud__coins">🪙 <span id="hud-coins" aria-live="polite">0</span></div>
+        <button id="btn-mute" class="icon-btn icon-btn--sm" aria-label="소리 켜기/끄기" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="ico-on" d="M4 9h3l5-4v14l-5-4H4z" fill="currentColor"/><path class="ico-on" d="M16 8.5c1.6 1.8 1.6 5.2 0 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path class="ico-off" d="M4 9h3l5-4v14l-5-4H4z" fill="currentColor"/><path class="ico-off" d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+
+      <div class="gauges">
+        <div class="gauge" aria-label="음식 온도">
+          <div class="gauge__top">
+            <span class="gauge__label">🌡️ 음식 온도</span>
+            <span id="temp-label" class="gauge__value">뜨끈뜨끈</span>
+          </div>
+          <div class="gauge__bar">
+            <i id="temp-fill"></i>
+            <span class="tick" data-tick="88"></span><span class="tick" data-tick="76"></span>
+            <span class="tick" data-tick="62"></span><span class="tick" data-tick="45"></span>
+          </div>
+        </div>
+        <div class="gauge gauge--time">
+          <div class="gauge__top">
+            <span class="gauge__label">⏱️ 남은 시간</span>
+            <span id="time-label" class="gauge__value">-</span>
+          </div>
+          <div class="gauge__bar gauge__bar--thin"><i id="time-fill"></i></div>
+        </div>
+      </div>
+
+      <div id="objective" class="objective">
+        <span id="obj-ico" class="objective__ico">🍗</span>
+        <span id="obj-text" class="objective__text">가게에서 픽업하세요</span>
+        <span id="obj-dist" class="objective__dist">0m</span>
+      </div>
+
+      <div id="stage" class="stage" role="application" aria-label="배달 주행 화면">
+        <canvas id="game" width="390" height="600"></canvas>
+        <div id="toast" class="toast" aria-live="polite"></div>
+        <div id="coach" class="coach" hidden><span id="coach-text"></span></div>
+      </div>
+
+      <footer class="controls">
+        <button id="btn-left" class="ctl ctl--arrow" aria-label="왼쪽 차선">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5l-6 7 6 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button id="btn-boost" class="ctl ctl--boost" aria-label="부스트">
+          <span class="boost__fill" id="boost-fill"></span>
+          <span class="boost__text">부스트</span>
+          <small id="boost-sub">준비</small>
+        </button>
+        <button id="btn-right" class="ctl ctl--arrow" aria-label="오른쪽 차선">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5l6 7-6 7" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ======================================================== 오버레이 === -->
+  <div id="overlay" class="overlay" hidden>
+    <div class="card" role="dialog" aria-modal="true" aria-labelledby="ov-title">
+      <div id="ov-badge" class="card__badge">배달 완료</div>
+      <h2 id="ov-title">배달 완료!</h2>
+      <div id="ov-stars" class="stars" aria-hidden="true"></div>
+      <p id="ov-text" class="card__text"></p>
+      <div id="ov-rows" class="card__rows"></div>
+      <div id="ov-actions" class="card__actions"></div>
+    </div>
+  </div>
+
+</div>
+<script src="core.js?v=1"></script>
+<script src="game.js?v=1"></script>
+</body>
+</html>
