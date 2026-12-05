@@ -269,11 +269,12 @@
     var guard = 0;
     while (totalOf(plates) % 3 !== 0 && guard++ < 40) {
       if (totalOf(plates) < 3) {
-        var p0 = rng.pick(plates), used = {}, free = [], a, b;
-        for (a = 0; a < p0.w; a++) for (b = 0; b < p0.h; b++) used[(p0.x + a) + ',' + (p0.y + b)] = 1;
-        for (var k = 0; k < p0.screws.length; k++) delete used[p0.screws[k].x + ',' + p0.screws[k].y];
+        var p0 = rng.pick(plates), taken = {}, free = [], a, b, q, k;
+        for (q = 0; q < plates.length; q++) for (k = 0; k < plates[q].screws.length; k++) {
+          taken[plates[q].screws[k].x + ',' + plates[q].screws[k].y] = 1;
+        }
         for (a = 0; a < p0.w; a++) for (b = 0; b < p0.h; b++) {
-          if (used[(p0.x + a) + ',' + (p0.y + b)]) free.push([p0.x + a, p0.y + b]);
+          if (!taken[(p0.x + a) + ',' + (p0.y + b)]) free.push([p0.x + a, p0.y + b]);
         }
         if (free.length) {
           var c = rng.pick(free);
@@ -372,7 +373,18 @@
       var all = [];
       for (a = 0; a < w; a++) for (b = 0; b < h; b++) all.push([x + a, y + b]);
       rng.shuffle(all);
-      for (var t = 0; t < k; t++) plates[plates.length - 1].screws.push({ x: all[t][0], y: all[t][1], color: 'red' });
+      var taken2 = {}, qq, kk;
+      for (qq = 0; qq < plates.length; qq++) for (kk = 0; kk < plates[qq].screws.length; kk++) {
+        taken2[plates[qq].screws[kk].x + ',' + plates[qq].screws[kk].y] = 1;
+      }
+      for (var t = 0; t < all.length; t++) {
+        if (plates[plates.length - 1].screws.length >= k) break;
+        var key2 = all[t][0] + ',' + all[t][1];
+        if (taken2[key2]) continue;
+        plates[plates.length - 1].screws.push({ x: all[t][0], y: all[t][1], color: 'red' });
+        taken2[key2] = 1;
+      }
+      if (!plates[plates.length - 1].screws.length) plates.pop();
     }
     if (plates.length < 3) return null;
     fixMultiple3(plates, rng, 27);

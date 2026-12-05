@@ -69,6 +69,7 @@
   };
 
   var board = $('board'), boxes = $('boxes'), tray = $('tray');
+  var plateLayer = null, screwLayer = null;
 
   /* ---------------------------------------------------------------- 소리 */
   var AC = null;
@@ -227,6 +228,12 @@
 
   function resetBoardDOM() {
     board.innerHTML = '';
+    plateLayer = document.createElement('div');
+    plateLayer.className = 'plates';
+    screwLayer = document.createElement('div');
+    screwLayer.className = 'screws';
+    board.appendChild(plateLayer);
+    board.appendChild(screwLayer);
     G.plateEls = [];
     G.screwEls = {};
     G.boxSig = ''; G.traySig = '';
@@ -259,7 +266,6 @@
 
   function createScrew(i) {
     var p = G.P.screws[i];
-    var plate = G.P.plates[p.p];
     var b = document.createElement('button');
     b.type = 'button';
     b.className = 'screw';
@@ -268,8 +274,9 @@
     b.style.setProperty('--c', 'var(--' + p.color + ')');
     b.style.setProperty('--l', 'var(--' + p.color + '-l)');
     b.style.setProperty('--d', 'var(--' + p.color + '-d)');
-    b.style.left = (((p.x - plate.x + 0.5) / plate.w) * 100) + '%';
-    b.style.top = (((p.y - plate.y + 0.5) / plate.h) * 100) + '%';
+    b.style.left = 'calc(' + (p.x + 0.5) + ' * var(--cell))';
+    b.style.top = 'calc(' + (p.y + 0.5) + ' * var(--cell))';
+    b.style.setProperty('--pz', p.p);
     b.innerHTML = '<span class="slot"></span>';
     b.addEventListener('click', function (ev) {
       ev.stopPropagation();
@@ -283,13 +290,19 @@
     for (pi = 0; pi < P.plates.length; pi++) {
       var alive = (mask & P.pmask[pi]) !== 0;
       var el = G.plateEls[pi];
-      if (!alive && el && el.parentNode && !el.classList.contains('falling')) {
-        el.classList.add('falling');
-        (function (e) {
-          setTimeout(function () { if (e.parentNode) e.parentNode.removeChild(e); }, 720);
-        })(el);
+      if (!alive) {
+        if (el && el.parentNode && !el.classList.contains('falling')) {
+          el.classList.add('falling');
+          (function (e) {
+            setTimeout(function () { if (e.parentNode) e.parentNode.removeChild(e); }, 720);
+          })(el);
+        }
+        G.plateEls[pi] = null;
+      } else if (!el || !el.parentNode) {
+        el = createPlate(pi);
+        plateLayer.appendChild(el);
+        G.plateEls[pi] = el;
       }
-      if (!alive) G.plateEls[pi] = null;
       var list = P.plates[pi].screws;
       for (k = 0; k < list.length; k++) {
         i = list[k];
@@ -301,15 +314,9 @@
           }
           continue;
         }
-        if (!alive) continue;
-        if (!el || !el.parentNode) {
-          el = createPlate(pi);
-          board.appendChild(el);
-          G.plateEls[pi] = el;
-        }
         if (!se || !se.parentNode) {
           se = createScrew(i);
-          el.appendChild(se);
+          screwLayer.appendChild(se);
           G.screwEls[i] = se;
         }
         var cov = S.covered(P, mask, i);

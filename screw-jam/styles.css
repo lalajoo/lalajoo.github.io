@@ -413,6 +413,11 @@ body:not(.muted) .snd-x { display: none; }
   overflow: visible;
 }
 
+.plates, .screws { position: absolute; inset: 0; }
+.plates { z-index: 0; }
+.screws { z-index: 300; pointer-events: none; }
+.screws .screw { pointer-events: auto; }
+
 .plate {
   position: absolute;
   border-radius: calc(var(--cell) * .26);
@@ -472,12 +477,23 @@ body:not(.muted) .snd-x { display: none; }
 .screw .slot::before { left: 22%; right: 22%; top: 50%; height: 15%; transform: translateY(-50%); }
 .screw .slot::after { top: 22%; bottom: 22%; left: 50%; width: 15%; transform: translateX(-50%); }
 .screw:active { transform: translate(-50%, -50%) scale(.86); }
-.screw.locked { opacity: .5; cursor: default; pointer-events: none; filter: saturate(.55) brightness(.95); }
+.screw.locked {
+  opacity: .82;
+  cursor: default;
+  pointer-events: none;
+  background: radial-gradient(circle at 34% 28%, #fffdf7, #f2e9d9 56%, #ded2bd);
+  border: 2.5px solid var(--c);
+  box-shadow: 0 2px 4px rgba(70, 45, 20, .22), inset 0 1.5px 1px rgba(255, 255, 255, .9);
+}
+.screw.locked .slot::before, .screw.locked .slot::after {
+  background: rgba(126, 106, 84, .38);
+  box-shadow: none;
+}
 .screw.locked::after {
   content: "";
-  position: absolute; inset: -3px;
+  position: absolute; inset: -4px;
   border-radius: 50%;
-  border: 1.5px dashed rgba(90, 65, 40, .5);
+  border: 2px dashed rgba(90, 65, 40, .62);
 }
 .screw.pop { animation: screwIn .26s cubic-bezier(.2, 1.6, .4, 1); }
 @keyframes screwIn { from { transform: translate(-50%, -50%) scale(.3); opacity: .2; } to { transform: translate(-50%, -50%) scale(1); } }
