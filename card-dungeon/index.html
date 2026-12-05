@@ -3,63 +3,76 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#15100d">
+<meta name="theme-color" content="#3a2414">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="description" content="한 손 카드 던전 — 카드를 탭해 몬스터를 쓰러뜨리는 덱빌딩 로그라이크. 10층 보스와 무한 심연.">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="한 손 카드 던전 — 카드를 탭해 몬스터를 쓰러뜨리는 한 손 세로 화면 덱빌딩 로그라이크. 15층 던전과 무한 심연, 3직업, 30장 카드, 19종 유물.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>한 손 카드 던전 · CARD DUNGEON</title>
-<link rel="stylesheet" href="styles.css?v=2">
+<title>한 손 카드 던전 · ONE-HAND CARD DUNGEON</title>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <div id="app">
 
   <!-- =============================== 홈 =============================== -->
   <section id="screen-home" class="screen is-on">
-    <div class="home-bg" aria-hidden="true"></div>
+    <div class="paper-grain" aria-hidden="true"></div>
     <div class="home-inner">
       <div class="home-top">
         <span class="brand">청솔제이</span>
-        <button id="btn-sound" class="icon-btn" type="button" aria-label="효과음 켜기/끄기">♪</button>
+        <div class="top-actions">
+          <button id="btn-sound" class="icon-btn" type="button" aria-label="효과음 켜기/끄기">♪</button>
+          <button id="btn-records" class="icon-btn" type="button" aria-label="기록">🏆</button>
+        </div>
       </div>
 
       <div class="title-wrap">
-        <div class="title-kicker">덱빌딩 · 로그라이크 · 카드</div>
+        <div class="title-kicker">덱빌딩 · 로그라이크 · 한 손</div>
         <h1 class="title">한 손<br>카드 던전</h1>
-        <div class="title-sub">CARD&nbsp;DUNGEON</div>
+        <div class="title-sub">ONE-HAND CARD DUNGEON</div>
       </div>
 
       <div class="hero-card" aria-hidden="true">
-        <div class="hero-halo"></div>
-        <div class="hero-frame" id="hero-frame">
-          <span class="hero-corner tl"></span>
-          <span class="hero-corner tr"></span>
-          <span class="hero-corner bl"></span>
-          <span class="hero-corner br"></span>
-        </div>
+        <div class="hero-frame" id="hero-frame"><span class="hero-corner tl"></span><span class="hero-corner tr"></span><span class="hero-corner bl"></span><span class="hero-corner br"></span></div>
       </div>
 
+      <div class="home-tags"><span>15층 던전</span><span>3직업</span><span>32장 카드</span><span>19유물</span></div>
+      <div class="wallet" id="home-wallet">금화 0 · 최고 1층</div>
+
       <div class="home-btns">
-        <button id="btn-start" class="btn btn-primary" type="button"><span>원정 시작</span></button>
-        <button id="btn-continue" class="btn btn-ghost" type="button">이어하기</button>
+        <button id="btn-start" class="btn btn-primary" type="button">원정 시작</button>
+        <button id="btn-continue" class="btn btn-ghost" type="button" hidden>이어하기</button>
         <div class="home-row">
+          <button id="btn-codex" class="btn btn-small" type="button">도감</button>
+          <button id="btn-upgrade" class="btn btn-small" type="button">모험가 강화</button>
           <button id="btn-help" class="btn btn-small" type="button">도움말</button>
-          <button id="btn-records" class="btn btn-small" type="button">기록</button>
         </div>
       </div>
-      <div id="home-stats" class="home-stats">최고 1층 · 승리 0회</div>
+      <div id="home-stats" class="home-stats">아직 기록이 없습니다 · 첫 원정을 떠나 보세요</div>
+    </div>
+  </section>
+
+  <!-- =============================== 직업 선택 =============================== -->
+  <section id="screen-classes" class="screen">
+    <header class="topbar">
+      <button class="icon-btn" data-act="home" type="button" aria-label="뒤로">←</button>
+      <div class="tb-title">모험가 선택</div>
+      <div class="gold-text" id="cls-gold">0 G</div>
+    </header>
+    <div class="scroll-body">
+      <p class="lead">누구로 던전에 들어갈까요?</p>
+      <div id="class-list" class="class-list"></div>
+      <p class="fine">잠긴 직업은 원정에서 모은 <b>금화</b>로 영구 해금됩니다.</p>
     </div>
   </section>
 
   <!-- =============================== 지도 =============================== -->
   <section id="screen-map" class="screen">
-    <header class="topbar">
-      <div class="tb-left">
-        <div class="hp-wrap">
-          <span class="hp-heart" aria-hidden="true">♥</span>
-          <span id="map-hp" class="hp-text">75/75</span>
-        </div>
-        <div class="hp-bar"><i id="map-hpbar" style="width:100%"></i></div>
+    <header class="topbar map-bar">
+      <div class="hp-wrap">
+        <span class="hp-heart">♥</span>
+        <span id="map-hp" class="hp-text">78/78</span>
+        <div class="hp-mini"><i id="map-hpbar" style="width:100%"></i></div>
       </div>
       <div class="tb-right">
         <span id="map-floor" class="chip">1층</span>
@@ -67,81 +80,199 @@
         <button id="btn-map-deck" class="icon-btn" type="button" aria-label="덱 보기">▤</button>
       </div>
     </header>
+    <div class="map-progress"><div id="map-dots" class="dots"></div></div>
 
     <div class="map-body">
       <div class="map-head">
-        <h2 class="map-title">던전 지도</h2>
-        <p class="map-sub">다음 방을 골라 내려가세요</p>
+        <h2 class="map-title">던전의 갈림길</h2>
+        <p class="map-sub">세 장의 카드 중 한 장을 탭하세요</p>
       </div>
-      <ol id="map-list" class="map-list"></ol>
+      <div id="map-cards" class="dungeon-cards"></div>
     </div>
 
-    <div class="map-foot">
-      <div id="room-choice" class="room-choice"></div>
-      <div class="map-foot-row">
-        <button id="btn-map-help" class="btn btn-mini" type="button">?</button>
-        <button id="btn-map-home" class="btn btn-mini" type="button">홈</button>
-      </div>
-    </div>
+    <footer class="map-foot">
+      <button id="btn-map-relics" class="foot-btn" type="button">유물 <b id="map-relic-count">0</b></button>
+      <button id="btn-map-help" class="foot-btn" type="button">도움말</button>
+      <button id="btn-map-home" class="foot-btn" type="button">홈</button>
+    </footer>
   </section>
 
   <!-- =============================== 전투 =============================== -->
   <section id="screen-battle" class="screen">
-    <header class="topbar battle-top">
-      <div class="tb-left">
-        <div class="hp-wrap">
-          <span class="hp-heart" aria-hidden="true">♥</span>
-          <span id="battle-hp" class="hp-text">75/75</span>
-        </div>
-        <div class="hp-bar"><i id="battle-hpbar" style="width:100%"></i></div>
+    <header class="topbar battle-bar">
+      <div class="hp-wrap">
+        <span class="hp-heart">♥</span>
+        <span id="btl-hp" class="hp-text">78/78</span>
+        <div class="hp-mini"><i id="btl-hpbar" style="width:100%"></i></div>
       </div>
       <div class="tb-right">
-        <span id="battle-floor" class="chip">1층</span>
-        <span id="battle-gold" class="gold-text">0 G</span>
-        <button id="btn-battle-help" class="icon-btn" type="button" aria-label="도움말">?</button>
+        <span id="btl-floor" class="chip">1층</span>
+        <span id="btl-level" class="chip">Lv.1</span>
+        <span id="btl-gold" class="gold-text">0 G</span>
       </div>
     </header>
 
-    <div class="battle-stage">
-      <div class="brazier bl" aria-hidden="true"><svg viewBox="0 0 40 90">
-        <path d="M20 6c5 12 12 15 12 27a12 12 0 0 1-24 0c0-7 5-10 7-15 0 6 3 8 5 7-1-8 0-12 0-19z" fill="#ffab3d" opacity=".92"/>
-        <path d="M20 18c3 7 7 9 7 16a7 7 0 0 1-14 0c0-5 3-7 5-10 0 3 1 5 2 4 0-5 0-7 0-10z" fill="#ffe9b0"/>
-        <path d="M7 52h26l-4 9H11z" fill="#4c3523" stroke="#2a1b10" stroke-width="1.4"/>
-        <path d="M20 61v18" stroke="#3a2718" stroke-width="4"/>
-      </svg></div>
-      <div class="brazier br" aria-hidden="true"><svg viewBox="0 0 40 90">
-        <path d="M20 6c5 12 12 15 12 27a12 12 0 0 1-24 0c0-7 5-10 7-15 0 6 3 8 5 7-1-8 0-12 0-19z" fill="#ffab3d" opacity=".92"/>
-        <path d="M20 18c3 7 7 9 7 16a7 7 0 0 1-14 0c0-5 3-7 5-10 0 3 1 5 2 4 0-5 0-7 0-10z" fill="#ffe9b0"/>
-        <path d="M7 52h26l-4 9H11z" fill="#4c3523" stroke="#2a1b10" stroke-width="1.4"/>
-        <path d="M20 61v18" stroke="#3a2718" stroke-width="4"/>
-      </svg></div>
-      <div id="enemies" class="enemies"></div>
-      <div id="battle-log" class="battle-log">던전에 입장했다</div>
+    <div id="enemy-zone" class="enemy-zone"></div>
+    <div id="battle-log" class="battle-log"></div>
+    <div id="player-status" class="player-status"></div>
+
+    <div class="hand-zone">
+      <div class="hand-top">
+        <div id="energy" class="energy"></div>
+        <div class="pile-info">
+          <span>▲<b id="pile-draw">0</b></span>
+          <span>▼<b id="pile-discard">0</b></span>
+        </div>
+      </div>
+      <div id="hand" class="hand"></div>
+      <div class="battle-foot">
+        <span id="target-label" class="target-label">대상 ▸</span>
+        <button id="btn-end" class="btn btn-end" type="button">턴 종료</button>
+      </div>
     </div>
+  </section>
 
-    <div class="battle-status">
-      <div id="energy" class="energy" aria-label="에너지"></div>
-      <div id="statuses" class="statuses"></div>
-      <div id="piles" class="piles"><span id="pile-draw">▤ 0</span><span id="pile-discard">▥ 0</span></div>
+  <!-- =============================== 보상 =============================== -->
+  <section id="screen-reward" class="screen">
+    <div class="scroll-body reward-body center-body">
+      <div id="reward-title" class="result-kicker">전투 승리</div>
+      <h2 class="screen-title">카드 한 장을 고르세요</h2>
+      <div id="reward-gold" class="gold-line">+0 G</div>
+      <div id="reward-cards" class="reward-row"></div>
+      <button id="btn-skip" class="btn btn-ghost" type="button">건너뛰기</button>
+      <p class="fine">카드는 덱에 영구히 들어갑니다. 덱이 얇을수록 좋은 카드가 자주 나옵니다.</p>
     </div>
+  </section>
 
-    <div id="hand" class="hand"></div>
+  <!-- =============================== 캠프파이어 =============================== -->
+  <section id="screen-campfire" class="screen">
+    <div class="scroll-body center-body">
+      <div id="camp-art" class="camp-art"></div>
+      <h2 class="screen-title">캠프파이어</h2>
+      <p class="lead">불을 피우고 잠시 숨을 고릅니다.</p>
+      <div class="choice-stack">
+        <button id="btn-camp-heal" class="choice-btn" type="button"><b>휴식</b><span>최대 체력의 30% 회복</span></button>
+        <button id="btn-camp-up" class="choice-btn" type="button"><b>단련</b><span>카드 1장 강화 (+)</span></button>
+        <button id="btn-camp-leave" class="choice-btn subtle" type="button"><b>떠난다</b><span>아무것도 하지 않음</span></button>
+      </div>
+    </div>
+  </section>
 
-    <div class="battle-actions">
-      <div id="target-hint" class="target-hint">대상</div>
-      <button id="btn-end" class="btn btn-end" type="button">턴 종료</button>
+  <!-- =============================== 보물 =============================== -->
+  <section id="screen-treasure" class="screen">
+    <div class="scroll-body center-body">
+      <div id="treasure-title" class="result-kicker">보물상자</div>
+      <h2 class="screen-title">유물 하나를 가져가세요</h2>
+      <p id="treasure-sub" class="lead">유물은 이번 원정 내내 효과를 냅니다.</p>
+      <div id="treasure-relics" class="relic-row"></div>
+      <button id="btn-treasure-leave" class="btn btn-ghost" type="button">골드만 챙기고 떠나기</button>
+    </div>
+  </section>
+
+  <!-- =============================== 상점 =============================== -->
+  <section id="screen-shop" class="screen">
+    <header class="topbar">
+      <div class="tb-title">떠돌이 상인</div>
+      <div class="tb-right"><span id="shop-gold" class="gold-text">0 G</span></div>
+    </header>
+    <div class="scroll-body">
+      <p class="lead">값을 잘 보고 고르세요. 한 번 사면 끝입니다.</p>
+      <h3 class="sec-title">카드</h3>
+      <div id="shop-cards" class="shop-cards"></div>
+      <h3 class="sec-title">유물</h3>
+      <div id="shop-relic" class="shop-relic"></div>
+      <h3 class="sec-title">서비스</h3>
+      <div id="shop-services" class="shop-services"></div>
+      <button id="btn-shop-leave" class="btn btn-ghost" type="button">가게를 나선다</button>
+    </div>
+  </section>
+
+  <!-- =============================== 이벤트 =============================== -->
+  <section id="screen-event" class="screen">
+    <div class="scroll-body center-body">
+      <div id="event-art" class="event-art"></div>
+      <div class="result-kicker">이벤트</div>
+      <h2 id="event-title" class="screen-title">이벤트</h2>
+      <p id="event-text" class="lead event-text"></p>
+      <div id="event-choices" class="choice-stack"></div>
+      <p id="event-result" class="event-result" hidden></p>
+      <button id="btn-event-leave" class="btn btn-primary" type="button" hidden>계속</button>
+    </div>
+  </section>
+
+  <!-- =============================== 결과 =============================== -->
+  <section id="screen-result" class="screen">
+    <div class="scroll-body center-body">
+      <div id="result-art" class="result-art"></div>
+      <div id="result-kicker" class="result-kicker">원정 종료</div>
+      <h2 id="result-title" class="screen-title">쓰러졌습니다</h2>
+      <p id="result-sub" class="lead"></p>
+      <div id="result-stats" class="result-stats"></div>
+      <div id="result-reward" class="result-reward"></div>
+      <div class="choice-stack">
+        <button id="btn-result-abyss" class="btn btn-primary" type="button" hidden>무한 심연으로</button>
+        <button id="btn-result-home" class="btn btn-primary" type="button">홈으로</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================== 도감 =============================== -->
+  <section id="screen-codex" class="screen">
+    <header class="topbar">
+      <button class="icon-btn" data-act="home" type="button" aria-label="뒤로">←</button>
+      <div class="tb-title">도감</div>
+      <div id="codex-count" class="gold-text"></div>
+    </header>
+    <div class="tabs" id="codex-tabs">
+      <button class="tab is-on" data-tab="cards" type="button">카드</button>
+      <button class="tab" data-tab="relics" type="button">유물</button>
+      <button class="tab" data-tab="enemies" type="button">몬스터</button>
+    </div>
+    <div class="scroll-body"><div id="codex-body" class="codex-body"></div></div>
+  </section>
+
+  <!-- =============================== 기록 =============================== -->
+  <section id="screen-records" class="screen">
+    <header class="topbar">
+      <button class="icon-btn" data-act="home" type="button" aria-label="뒤로">←</button>
+      <div class="tb-title">기록</div>
+      <div class="tb-right"></div>
+    </header>
+    <div class="scroll-body">
+      <div id="records-body" class="records-body"></div>
+      <button id="btn-reset" class="btn btn-ghost danger" type="button">기록 초기화</button>
+      <p class="fine">기록은 이 기기에만 저장됩니다.</p>
+    </div>
+  </section>
+
+  <!-- =============================== 영구 강화 =============================== -->
+  <section id="screen-upgrade" class="screen">
+    <header class="topbar">
+      <button class="icon-btn" data-act="home" type="button" aria-label="뒤로">←</button>
+      <div class="tb-title">모험가 강화</div>
+      <div id="up-gold" class="gold-text">0 G</div>
+    </header>
+    <div class="scroll-body">
+      <p class="lead">원정에서 모은 금화로 다음 원정을 더 강하게 시작합니다.</p>
+      <div id="upgrade-list" class="upgrade-list"></div>
+      <p class="fine">금화는 원정이 끝날 때마다 (도달 층 × 15)만큼 쌓입니다. 승리하면 +300.</p>
     </div>
   </section>
 
   <!-- =============================== 오버레이 =============================== -->
   <div id="overlay" class="overlay" hidden>
-    <div id="panel" class="panel" role="dialog" aria-modal="true"></div>
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3 id="sheet-title">제목</h3>
+        <button class="icon-btn" data-act="close" type="button" aria-label="닫기">✕</button>
+      </div>
+      <div id="sheet-body" class="sheet-body"></div>
+    </div>
   </div>
-
-  <div id="floaters" class="floaters" aria-hidden="true"></div>
+  <div id="toast" class="toast" hidden></div>
 </div>
-
-<script src="core.js?v=2"></script>
-<script src="game.js?v=2"></script>
+<script src="core.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
 </body>
 </html>

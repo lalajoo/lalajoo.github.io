@@ -1,325 +1,76 @@
 /* =========================================================================
-   한 손 카드 던전 · CARD DUNGEON — 화면 · 일러스트 · 사운드 · 저장
-   규칙은 core.js, 여기서는 그리기와 입력만 담당한다.
+   한 손 카드 던전 · ONE-HAND CARD DUNGEON — 화면 · 입력 · 사운드 · 저장
+   규칙은 core.js, 그림은 art.js. 여기서는 그리기와 입력만 담당한다.
    ========================================================================= */
 (function () {
   'use strict';
 
   var C = window.CORE;
-  var LS_KEY = 'carddungeon.v1';
+  var A = window.ART;
   var $ = function (id) { return document.getElementById(id); };
+  var LS_KEY = 'onehandcarddungeon.v1';
 
+  /* =====================================================================
+     0. 상태
+     ===================================================================== */
   var S = {
     run: null,
-    home: true,
+    meta: null,
     screen: 'home',
-    modal: null,
-    save: { v: 1, best: 0, wins: 0, asc: 0, muted: false, run: null }
+    codexTab: 'cards',
+    busy: false,
+    drag: null,
+    suppressClick: false,
+    toastTimer: 0
   };
 
-  /* =====================================================================
-     1. 아이콘 · 일러스트
-     ===================================================================== */
-  var I = {
-    sword: '<path d="M6 3h2v11H6z"/><path d="M4 14h6"/><path d="M7 17v4"/><path d="M12 3l6 6-3 3-6-6z" fill="currentColor" opacity=".25"/>',
-    shield: '<path d="M12 2.5 20 5.5v6c0 5-3.6 8.6-8 10-4.4-1.4-8-5-8-10v-6z"/><path d="M12 7v8M8.5 10.5h7"/>',
-    venom: '<path d="M12 2.5c3 4 5.5 6.8 5.5 10a5.5 5.5 0 0 1-11 0c0-3.2 2.5-6 5.5-10z"/><circle cx="10" cy="13" r="1.2" fill="currentColor"/><circle cx="14" cy="15" r=".9" fill="currentColor"/>',
-    twin: '<path d="M5 4l4 4-1.5 1.5L3.5 5.5z"/><path d="M19 4l-4 4 1.5 1.5 3.5-3.5z"/><path d="M4.5 16.5 16 5"/><path d="M19.5 16.5 8 5"/><path d="M10 19h4"/>',
-    axe: '<path d="M14 3c3 1 5 3 6 6l-4 1.5-3.5-4z"/><path d="M13 8 5 20"/><path d="M11 10l4 1.5"/>',
-    riposte: '<path d="M9 2.5 15 4v4.5c0 3.2-2.4 5.6-6 7-3.6-1.4-6-4.8-6-8V4z"/><path d="M20 3v12"/><path d="M17 15h6"/><path d="M20 18v3"/>',
-    dagger: '<path d="M12 2.5 15 6l-2 8h-2L9 6z"/><path d="M9.5 14h5"/><path d="M12 16v5"/>',
-    whirl: '<path d="M4 12a8 8 0 0 1 8-8"/><path d="M20 12a8 8 0 0 1-8 8"/><path d="M20 6v4h-4"/><path d="M4 18v-4h4"/>',
-    fangs: '<path d="M5 4c2 0 4 1 7 1s5-1 7-1c-1 6-3 9-7 9S6 10 5 4z"/><path d="M9 13v5"/><path d="M15 13v5"/>',
-    judge: '<path d="M12 3v16"/><path d="M6 19h12"/><path d="M4 8h16"/><path d="M4 8l-2 4h4z"/><path d="M20 8l-2 4h4z"/>',
-    wall: '<path d="M3 5h18v14H3z"/><path d="M3 9h18M3 14h18"/><path d="M8 5v4M16 5v4M6 9v5M12 9v5M18 9v5M9 14v5M15 14v5"/>',
-    guard: '<path d="M12 2.5 19 5v6c0 4.4-3.1 7.7-7 9-3.9-1.3-7-4.6-7-9V5z"/><circle cx="12" cy="10.5" r="2.6"/><path d="M12 13.1v3"/>',
-    fist: '<path d="M5 10V7a1.5 1.5 0 0 1 3 0v2"/><path d="M8 9V5.5a1.5 1.5 0 0 1 3 0V9"/><path d="M11 9V6a1.5 1.5 0 0 1 3 0v3"/><path d="M14 9V7a1.5 1.5 0 0 1 3 0v6c0 4-2.6 7-6.5 7S5 17 5 13v-3a1.5 1.5 0 0 1 3 0"/>',
-    eye: '<path d="M2 12s4-6.5 10-6.5S22 12 22 12s-4 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M12 2v2M12 20v2M2.5 12h2M19.5 12h2"/>',
-    pray: '<path d="M12 2.5 14 8l5.5 2-5.5 2-2 5.5-2-5.5L4.5 10 10 8z"/><path d="M12 16v5"/>',
-    curse: '<path d="M12 2.5a7 7 0 0 1 7 7v2.5l-2 2V17h-2v2.5H9V17H7v-3l-2-2V9.5a7 7 0 0 1 7-7z"/><circle cx="9.5" cy="10" r="1.3" fill="currentColor"/><circle cx="14.5" cy="10" r="1.3" fill="currentColor"/><path d="M10.5 16.5h3"/>',
-    mist: '<path d="M4 10c0-2.5 2-4.5 4.5-4.5S13 7 13 9"/><path d="M9 15c0-2 1.6-3.5 3.5-3.5S16 13 16 15"/><path d="M3 19h10M15 19h6"/><path d="M17 8h4"/>',
-    heal: '<path d="M12 3v18M3 12h18"/><path d="M12 3l2.5 3H9.5z"/>',
-    smoke: '<path d="M5 16c-2 0-3-1.5-3-3.2C2 11 3.5 9.6 5.2 9.6c.3-2.3 2.2-4 4.6-4 2.1 0 3.9 1.4 4.5 3.3.5-.2 1-.3 1.7-.3 2.4 0 4.3 1.9 4.3 4.2 0 2.3-1.9 4.2-4.3 4.2z"/><path d="M4 19h12"/>',
-    book: '<path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v13c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6v13"/>',
-    hex: '<path d="M12 2 15 6l5 1-1 5 1 5-5 1-3 4-3-4-5-1 1-5-1-5 5-1z"/><path d="M9 10h.01M15 10h.01"/><path d="M9.5 15c1.4-1 3.6-1 5 0"/>',
-    /* 유물 */
-    rune: '<path d="M12 3l7 5v8l-7 5-7-5V8z"/><path d="M12 7v10M9 10h6M9 14h6"/>',
-    chalice: '<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M12 14v5M8 20h8"/><path d="M9 7h6"/>',
-    fang: '<path d="M8 3c2 1 6 1 8 0-1 7-2 12-4 18-2-6-3-11-4-18z"/><path d="M8 3l-2 3M16 3l2 3"/>',
-    pouch: '<path d="M8 6h8l3 5v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7z"/><path d="M8 6l4-3 4 3"/><path d="M9 13h6"/>',
-    heart: '<path d="M12 20S4 15 4 9.5A4.5 4.5 0 0 1 12 6a4.5 4.5 0 0 1 8 3.5C20 15 12 20 12 20z"/>',
-    glove: '<path d="M7 9V6a1.6 1.6 0 0 1 3.2 0v3M10.2 9V5a1.6 1.6 0 0 1 3.2 0v4M13.4 9V6.2a1.6 1.6 0 0 1 3.2 0V14c0 4-2.7 7-6.3 7S6 18 6 14v-3a1.6 1.6 0 0 1 3.2 0"/>',
-    crystal: '<path d="M12 2l6 6-6 14L6 8z"/><path d="M6 8h12M12 2v20"/>',
-    banner: '<path d="M6 3h12v10l-6 4-6-4z"/><path d="M6 21V3"/>',
-    lantern: '<path d="M9 4h6v2H9z"/><path d="M7 6h10v10a4 4 0 0 1-4 4h-2a4 4 0 0 1-4-4z"/><path d="M10 21h4"/><path d="M12 10v4"/>',
-    mirror: '<path d="M12 3a6 6 0 0 1 6 6c0 3-2 5-3 7h-6c-1-2-3-4-3-7a6 6 0 0 1 6-6z"/><path d="M9 19h6M10 21h4"/>',
-    key: '<circle cx="8" cy="8" r="4"/><path d="M11 11l9 9M17 17l2-2M14 14l2-2"/>',
-    ring: '<circle cx="12" cy="14" r="6"/><path d="M9 8l3-5 3 5"/>',
-    hourglass: '<path d="M6 3h12M6 21h12"/><path d="M7 3v4l5 5 5-5V3M7 21v-4l5-5 5 5v4"/>',
-    /* 방 */
-    fire: '<path d="M12 2c1 4 6 5 6 10a6 6 0 0 1-12 0c0-3 2-5 3-6 0 3 2 4 3 3-1-3 0-5 0-7z"/><path d="M12 20v1"/>',
-    chest: '<path d="M3 9h18v11H3z"/><path d="M3 9l2-4h14l2 4"/><path d="M3 13h18"/><path d="M10 13h4v4h-4z"/><path d="M12 13v4"/>',
-    skull: '<path d="M12 2a7 7 0 0 1 7 7v3l-2 2v4h-2v3h-6v-3H7v-4l-2-2V9a7 7 0 0 1 7-7z"/><circle cx="9" cy="10" r="1.3" fill="currentColor"/><circle cx="15" cy="10" r="1.3" fill="currentColor"/><path d="M10 17h4"/>',
-    dragon: '<path d="M4 6l5 3 3-3 3 3 5-3-2 6 2 4-4 1-2 4-2-4-4-1 2-4z"/><circle cx="9.5" cy="11" r="1" fill="currentColor"/><circle cx="14.5" cy="11" r="1" fill="currentColor"/>',
-    /* 상태 */
-    atk: '<path d="M4 20 18 6l2-2-1 4-12 12z"/><path d="M3 21l3-1"/>',
-    block: '<path d="M12 3 19 5v5c0 4.4-3 7.6-7 9-4-1.4-7-4.6-7-9V5z"/>',
-    poison: '<path d="M12 3c2.5 3.6 5 6 5 8.5a5 5 0 0 1-10 0C7 9 9.5 6.6 12 3z"/>',
-    buff: '<path d="M12 20V5"/><path d="M6 11l6-6 6 6"/>',
-    debuff: '<path d="M12 4v15"/><path d="M6 13l6 6 6-6"/>',
-    energy: '<path d="M13 2 5 14h5l-1 8 8-12h-5z"/>',
-    hp: '<path d="M12 20S4 15 4 9.5A4.5 4.5 0 0 1 12 6a4.5 4.5 0 0 1 8 3.5C20 15 12 20 12 20z"/>',
-    turn: '<path d="M4 12a8 8 0 1 1 3 6.2"/><path d="M4 6v6h6"/>'
-  };
-
-  function icon(name, extra) {
-    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" ' +
-      'stroke-linecap="round" stroke-linejoin="round" ' + (extra || '') + '>' + (I[name] || '') + '</svg>';
+  function freshMeta() {
+    return {
+      v: 1,
+      gold: 0,
+      muted: false,
+      unlocked: { adventurer: true, rogue: false, mage: false },
+      up: { hp: 0, gold: 0, relic: 0 },
+      best: 0,
+      bestAbyss: 0,
+      victories: 0,
+      runs: 0,
+      kills: 0,
+      played: 0,
+      seen: { cards: [], relics: [], enemies: [] },
+      run: null
+    };
   }
 
-  /* ---------------------------------------------------------------- 몬스터 */
-  function monsterArt(kind) {
-    var open = '<svg viewBox="0 0 120 130" xmlns="http://www.w3.org/2000/svg">';
-    var close = '</svg>';
-    var shadow = '<ellipse cx="60" cy="118" rx="34" ry="7" fill="#000" opacity="0.45"/>';
-
-    if (kind === 'slime') {
-      return open + '<defs><radialGradient id="g-sl" cx=".34" cy=".22" r=".85">' +
-        '<stop offset="0" stop-color="#a8e29a"/><stop offset=".5" stop-color="#4f9c5c"/><stop offset="1" stop-color="#1d452c"/>' +
-        '</radialGradient></defs>' + shadow +
-        '<path d="M16 94C16 62 33 42 60 42s44 20 44 52c0 12-16 18-44 18s-44-6-44-18z" fill="url(#g-sl)" stroke="#14361f" stroke-width="2"/>' +
-        '<path d="M32 64c6-12 18-16 28-15" stroke="#d8f7c4" stroke-width="5" fill="none" opacity=".45" stroke-linecap="round"/>' +
-        '<ellipse cx="45" cy="80" rx="7.5" ry="9.5" fill="#10240f"/><ellipse cx="75" cy="80" rx="7.5" ry="9.5" fill="#10240f"/>' +
-        '<circle cx="43" cy="77" r="2.4" fill="#eaf8d6" opacity=".9"/><circle cx="73" cy="77" r="2.4" fill="#eaf8d6" opacity=".9"/>' +
-        '<path d="M50 95q10 8 20 0" stroke="#10240f" stroke-width="3" fill="none" stroke-linecap="round"/>' +
-        '<path d="M28 100q-2 10 3 14" stroke="#4f9c5c" stroke-width="4" fill="none" stroke-linecap="round" opacity=".9"/>' +
-        '<path d="M92 98q3 8 0 12" stroke="#4f9c5c" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>' +
-        close;
-    }
-
-    if (kind === 'bat') {
-      return open + '<defs><linearGradient id="g-bat" x1="0" y1="0" x2="0" y2="1">' +
-        '<stop offset="0" stop-color="#5d4a68"/><stop offset="1" stop-color="#241a2c"/></linearGradient></defs>' + shadow +
-        '<path d="M58 62C46 46 20 38 8 48c12 6 14 20 10 32 12-5 25-3 34 6z" fill="url(#g-bat)" stroke="#160f1c" stroke-width="2"/>' +
-        '<path d="M62 62c12-16 38-24 50-14-12 6-14 20-10 32-12-5-25-3-34 6z" fill="url(#g-bat)" stroke="#160f1c" stroke-width="2"/>' +
-        '<path d="M46 44 40 30l12 6zM74 44l6-14-12 6z" fill="#3a2c44" stroke="#160f1c" stroke-width="1.5"/>' +
-        '<ellipse cx="60" cy="72" rx="14" ry="18" fill="#3a2c44" stroke="#160f1c" stroke-width="2"/>' +
-        '<ellipse cx="54" cy="68" rx="3" ry="3.4" fill="#ff7a5c"/><ellipse cx="66" cy="68" rx="3" ry="3.4" fill="#ff7a5c"/>' +
-        '<path d="M54 84l3 6 3-6 3 6 3-6" stroke="#e8dcc8" stroke-width="2" fill="none" stroke-linejoin="round"/>' +
-        close;
-    }
-
-    if (kind === 'goblin') {
-      return open + '<defs><radialGradient id="g-gb" cx=".38" cy=".28" r=".8">' +
-        '<stop offset="0" stop-color="#8fae5c"/><stop offset=".6" stop-color="#5d7d3c"/><stop offset="1" stop-color="#334a22"/>' +
-        '</radialGradient></defs>' + shadow +
-        '<path d="M34 58 12 46c-2 12 6 22 16 24zM86 58l22-12c2 12-6 22-16 24z" fill="#6f8f48" stroke="#2a3d1c" stroke-width="2"/>' +
-        '<path d="M36 52c4-18 16-28 24-28s20 10 24 28c3 16-8 32-24 32S33 68 36 52z" fill="url(#g-gb)" stroke="#2a3d1c" stroke-width="2"/>' +
-        '<path d="M38 46c6-14 12-20 22-20s16 6 22 20c-4-2-10-4-22-4s-18 2-22 4z" fill="#3c2a1a" opacity=".85"/>' +
-        '<path d="M42 60c4-4 12-4 15 1-5 3-11 3-15-1zM78 60c-4-4-12-4-15 1 5 3 11 3 15-1z" fill="#f3d569"/>' +
-        '<ellipse cx="49" cy="61" rx="2.4" ry="3.6" fill="#1d2a10"/><ellipse cx="71" cy="61" rx="2.4" ry="3.6" fill="#1d2a10"/>' +
-        '<path d="M60 62v10l-6 3h12z" fill="#4f6a32" stroke="#2a3d1c" stroke-width="1.2"/>' +
-        '<path d="M46 82c8 5 20 5 28 0-4 8-10 11-14 11s-10-3-14-11z" fill="#26170f"/>' +
-        '<path d="M48 83l3 8 3-8zM72 83l-3 8-3-8z" fill="#efe6c8"/>' +
-        '<circle cx="38" cy="70" r="4" fill="#a83232" opacity=".5"/><circle cx="82" cy="70" r="4" fill="#a83232" opacity=".5"/>' +
-        close;
-    }
-
-    if (kind === 'skeleton') {
-      return open + '<defs><linearGradient id="g-sk" x1="0" y1="0" x2="0" y2="1">' +
-        '<stop offset="0" stop-color="#f2e7c9"/><stop offset=".6" stop-color="#c9b894"/><stop offset="1" stop-color="#8e7c5c"/>' +
-        '</linearGradient><linearGradient id="g-st" x1="0" y1="0" x2="0" y2="1">' +
-        '<stop offset="0" stop-color="#7d838b"/><stop offset="1" stop-color="#33383e"/></linearGradient></defs>' + shadow +
-        /* 검 */
-        '<path d="M96 44l6-24 4 24-4 66h-6z" fill="#b8bcc2" stroke="#4a4f55" stroke-width="1.5"/>' +
-        '<path d="M88 108h36" stroke="#8a6f2e" stroke-width="5" stroke-linecap="round"/>' +
-        /* 어깨 갑옷 · 몸통 */
-        '<path d="M34 108c2-12 10-18 20-18 8 0 14 4 18 10 4-6 10-10 18-10 10 0 18 6 20 18l4 12H30z" fill="url(#g-st)" stroke="#1f2327" stroke-width="2"/>' +
-        '<path d="M46 118v8M74 118v8" stroke="#5a6068" stroke-width="4" stroke-linecap="round"/>' +
-        /* 투구 */
-        '<path d="M32 50c6-12 16-18 28-18s22 6 28 18l2 8H30z" fill="#6b7178" stroke="#22262a" stroke-width="2"/>' +
-        '<path d="M60 32v34" stroke="#2a2f34" stroke-width="4"/>' +
-        '<path d="M34 52h52" stroke="#2a2f34" stroke-width="3"/>' +
-        '<path d="M60 24l0-10" stroke="#8a2f27" stroke-width="4" stroke-linecap="round"/>' +
-        /* 해골 */
-        '<path d="M60 44c16 0 26 11 26 25 0 9-3 15-7 20v12c0 6-8 9-19 9s-19-3-19-9V89c-4-5-7-11-7-20 0-14 10-25 26-25z" fill="url(#g-sk)" stroke="#4c4130" stroke-width="2"/>' +
-        '<ellipse cx="48" cy="66" rx="8" ry="9" fill="#16110b"/><ellipse cx="72" cy="66" rx="8" ry="9" fill="#16110b"/>' +
-        '<circle cx="48" cy="66" r="3" fill="#e2523a"/><circle cx="72" cy="66" r="3" fill="#e2523a"/>' +
-        '<path d="M60 74l-4 10h8z" fill="#3a3126"/>' +
-        '<path d="M48 96c8-3 16-3 24 0" stroke="#4c4130" stroke-width="2.2" fill="none"/>' +
-        '<path d="M50 96v7M56 96v7M60 96v8M64 96v7M70 96v7" stroke="#4c4130" stroke-width="1.8"/>' +
-        close;
-    }
-
-    if (kind === 'wraith') {
-      return open + '<defs><linearGradient id="g-wr" x1="0" y1="0" x2="0" y2="1">' +
-        '<stop offset="0" stop-color="#8a6fb4"/><stop offset=".45" stop-color="#4a3470"/><stop offset="1" stop-color="#1c1230" stop-opacity=".15"/>' +
-        '</linearGradient><radialGradient id="g-wr2" cx=".5" cy=".5" r=".5">' +
-        '<stop offset="0" stop-color="#c9a6ff" stop-opacity=".9"/><stop offset="1" stop-color="#7a55a8" stop-opacity="0"/></radialGradient></defs>' +
-        '<ellipse cx="60" cy="60" rx="46" ry="50" fill="url(#g-wr2)" opacity=".55"/>' +
-        '<path d="M60 10c20 0 32 16 32 38 0 20-6 38-10 54-4 12-8 22-10 22-3 0-6-14-6-24 0-6-2-8-6-8s-6 2-6 8c0 10-3 24-6 24-2 0-6-10-10-22-4-16-10-34-10-54 0-22 12-38 32-38z" fill="url(#g-wr)" stroke="#2a1a44" stroke-width="1.6"/>' +
-        '<path d="M60 20c13 0 22 12 22 28 0 6-1 12-3 17-8-8-11-18-19-18s-11 10-19 18c-2-5-3-11-3-17 0-16 9-28 22-28z" fill="#150d26"/>' +
-        '<ellipse cx="51" cy="48" rx="4.4" ry="3" fill="#c9a6ff"/><ellipse cx="69" cy="48" rx="4.4" ry="3" fill="#c9a6ff"/>' +
-        '<circle cx="51" cy="48" r="2" fill="#fff2ff"/><circle cx="69" cy="48" r="2" fill="#fff2ff"/>' +
-        close;
-    }
-
-    if (kind === 'gargoyle') {
-      return open + '<defs><linearGradient id="g-gg" x1="0" y1="0" x2="0" y2="1">' +
-        '<stop offset="0" stop-color="#96938c"/><stop offset=".55" stop-color="#5c5953"/><stop offset="1" stop-color="#2b2926"/>' +
-        '</linearGradient></defs>' + shadow +
-        /* 날개 */
-        '<path d="M48 74C36 52 14 40-4 44c16 12 22 30 20 52 10-10 22-14 34-8z" fill="#3c3935" stroke="#1c1b19" stroke-width="2"/>' +
-        '<path d="M72 74c12-22 34-34 52-30-16 12-22 30-20 52-10-10-22-14-34-8z" fill="#3c3935" stroke="#1c1b19" stroke-width="2"/>' +
-        '<path d="M44 78C36 62 22 50 8 48c12 12 16 26 14 42 8-8 14-10 22-6zM76 78c8-16 22-28 36-30-12 12-16 26-14 42-8-8-14-10-22-6z" fill="#57534d" opacity=".8"/>' +
-        /* 몸통 */
-        '<path d="M60 56c15 0 24 11 24 26 0 12-4 20-9 27l3 9H42l3-9c-5-7-9-15-9-27 0-15 9-26 24-26z" fill="url(#g-gg)" stroke="#1c1b19" stroke-width="2"/>' +
-        /* 팔 · 발톱 */
-        '<path d="M40 84c-7 9-10 19-8 30 5-1 9-5 11-11z" fill="#4a4743" stroke="#1c1b19" stroke-width="1.6"/>' +
-        '<path d="M80 84c7 9 10 19 8 30-5-1-9-5-11-11z" fill="#4a4743" stroke="#1c1b19" stroke-width="1.6"/>' +
-        '<path d="M42 112l-4 8M50 112l-1 8M70 112l1 8M78 112l4 8" stroke="#c9c2b2" stroke-width="2.4" stroke-linecap="round"/>' +
-        /* 뿔 */
-        '<path d="M44 58 34 34l16 12zM76 58 86 34 70 46z" fill="#8d887f" stroke="#1c1b19" stroke-width="1.4"/>' +
-        /* 얼굴 */
-        '<path d="M42 66c4-6 10-10 18-10s14 4 18 10c-4 3-9 4-18 4s-14-1-18-4z" fill="#35322e"/>' +
-        '<path d="M46 68l7-3v5zM74 68l-7-3v5z" fill="#ffb347"/>' +
-        '<path d="M60 74v9l-6 4h12z" fill="#35322e"/>' +
-        '<path d="M46 90c9 5 19 5 28 0-3 7-8 12-14 12s-11-5-14-12z" fill="#171513"/>' +
-        '<path d="M46 90l4 8 4-8zM74 90l-4 8-4-8z" fill="#d8d0be"/>' +
-        /* 돌 균열 */
-        '<path d="M48 78l6 8-4 6M72 82l-5 7" stroke="#1c1b19" stroke-width="1.4" fill="none" opacity=".55"/>' +
-        close;
-    }
-
-    if (kind === 'knight') {
-      return open + '<defs><linearGradient id="g-kn" x1="0" y1="0" x2="0" y2="1">' +
-        '<stop offset="0" stop-color="#9aa0a8"/><stop offset=".5" stop-color="#5a6068"/><stop offset="1" stop-color="#2c3036"/>' +
-        '</linearGradient></defs>' + shadow +
-        '<path d="M34 120c0-18 10-28 26-28s26 10 26 28z" fill="#3b4048"/>' +
-        '<path d="M60 30c14 0 23 10 23 24v14l-6 10c-5 5-10 7-17 7s-12-2-17-7l-6-10V54c0-14 9-24 23-24z" fill="url(#g-kn)" stroke="#1c2024" stroke-width="2"/>' +
-        '<path d="M60 34c6 0 11 2 15 6-8 3-22 3-30 0 4-4 9-6 15-6z" fill="#c8ccd2" opacity=".6"/>' +
-        '<path d="M40 52h40v10H40z" fill="#15181c"/>' +
-        '<path d="M46 52h10v10H46zM64 52h10v10H64z" fill="#ffb347" opacity=".85"/>' +
-        '<path d="M60 62v16M52 78h16" stroke="#1c2024" stroke-width="2.4"/>' +
-        '<path d="M60 30v-16l8 4-8 4" fill="#8d2b2b" stroke="#5a1919" stroke-width="1.4"/>' +
-        '<path d="M30 96c4-10 10-16 16-18M90 96c-4-10-10-16-16-18" stroke="#7d858f" stroke-width="6" stroke-linecap="round"/>' +
-        '<path d="M14 70v58M10 128h12M14 118h8" stroke="#9aa0a8" stroke-width="3" stroke-linecap="round"/>' +
-        close;
-    }
-
-    /* dragon (boss) */
-    return '<svg viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg">' + dragonInner() + '</svg>';
+  function loadMeta() {
+    var m = freshMeta();
+    try {
+      var raw = localStorage.getItem(LS_KEY);
+      if (raw) {
+        var s = JSON.parse(raw);
+        if (s && s.v === 1) {
+          m = Object.assign(m, s);
+          m.unlocked = Object.assign({ adventurer: true, rogue: false, mage: false }, s.unlocked || {});
+          m.up = Object.assign({ hp: 0, gold: 0, relic: 0 }, s.up || {});
+          m.seen = Object.assign({ cards: [], relics: [], enemies: [] }, s.seen || {});
+        }
+      }
+    } catch (e) { /* 저장 없이 시작 */ }
+    S.meta = m;
+    Snd.on = !m.muted;
   }
 
-  /* 고대 드래곤 — 3/4 측면 두상 (히어로 카드와 보스가 함께 사용) */
-  function dragonInner() {
-    return '<defs>' +
-      '<linearGradient id="dSkin" x1=".1" y1="0" x2=".9" y2="1">' +
-      '<stop offset="0" stop-color="#a9573c"/><stop offset=".45" stop-color="#6a2a1e"/><stop offset="1" stop-color="#2c100c"/></linearGradient>' +
-      '<linearGradient id="dJaw" x1="0" y1="0" x2="0" y2="1">' +
-      '<stop offset="0" stop-color="#54221a"/><stop offset="1" stop-color="#1e0907"/></linearGradient>' +
-      '<linearGradient id="dHorn" x1="0" y1="0" x2="1" y2="1">' +
-      '<stop offset="0" stop-color="#f4e2ba"/><stop offset=".55" stop-color="#c3a478"/><stop offset="1" stop-color="#6d5634"/></linearGradient>' +
-      '<radialGradient id="dEye" cx=".5" cy=".5" r=".5">' +
-      '<stop offset="0" stop-color="#fff6d4"/><stop offset=".35" stop-color="#ffc052"/><stop offset=".78" stop-color="#c05a0c"/><stop offset="1" stop-color="#7a2c00" stop-opacity="0"/></radialGradient>' +
-      '<filter id="dGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="8"/></filter>' +
-      '</defs>' +
-      '<ellipse cx="128" cy="126" rx="96" ry="92" fill="#ff8a30" opacity=".08" filter="url(#dGlow)"/>' +
-      /* 어깨 · 목 */
-      '<path d="M80 240c-6-30 0-54 20-72 20 14 50 20 76 16 6 18 12 38 14 56z" fill="url(#dSkin)"/>' +
-      '<path d="M80 240c-6-30 0-54 20-72 6 20 10 44 10 72z" fill="#7a3324" opacity=".5"/>' +
-      '<g fill="#220c09" opacity=".5">' +
-      '<path d="M94 202c18-8 44-6 64 0-12 10-50 10-64 0z"/>' +
-      '<path d="M90 220c20-8 48-6 70 0-14 10-54 10-70 0z"/>' +
-      '<path d="M88 236c20-8 48-6 72 0-14 9-56 9-72 0z"/>' +
-      '</g>' +
-      /* 등 날개 그림자 */
-      '<path d="M104 158C84 132 54 116 20 118c22 12 36 32 42 56 6-14 12-22 20-24 4 12 10 22 18 28 2-14 4-24 8-30 6 8 10 16 12 26z" fill="#1e0a07" opacity=".92"/>' +
-      '<path d="M100 158C84 140 62 130 40 130c16 14 26 30 30 48 6-10 14-16 22-16 2 10 6 18 12 22 0-12 2-20 6-26z" fill="#3c1710" opacity=".5"/>' +
-      /* 머리 */
-      '<path d="M88 138c-10-28 4-54 32-64 26-9 52-1 64 20l30 20c9 6 10 14 1 20l-22 8 3 10c3 14-8 26-28 30l-46 6c-22-2-38-18-34-50z" fill="url(#dSkin)" stroke="#250d09" stroke-width="2.4"/>' +
-      /* 콧등 하이라이트 · 콧구멍 */
-      '<path d="M186 96c14 8 26 16 34 22" stroke="#d89a6a" stroke-width="2" opacity=".35" fill="none"/>' +
-      '<path d="M200 120c6-3 12-2 14 2-4 4-12 4-16 0z" fill="#190604"/>' +
-      /* 볼 비늘 */
-      '<g stroke="#2a0f0b" stroke-width="1.6" opacity=".55" fill="none">' +
-      '<path d="M118 128c10 6 22 8 34 6"/><path d="M116 142c12 6 26 8 40 4"/><path d="M120 156c12 6 26 7 38 3"/>' +
-      '</g>' +
-      /* 눈두덩 · 눈 */
-      '<path d="M142 98c12-10 34-10 46 2l-4 6c-12-8-26-8-38 0z" fill="#1e0907"/>' +
-      '<ellipse cx="168" cy="108" rx="20" ry="13" fill="#ff9f2e" opacity=".45" filter="url(#dGlow)"/>' +
-      '<path d="M150 108c8-9 26-9 34 0-8 9-26 9-34 0z" fill="url(#dEye)"/>' +
-      '<path d="M166 99l3.4 9-3.4 9-3.4-9z" fill="#1a0503"/>' +
-      /* 이마 뿔 · 뺨 뿔 */
-      '<path d="M112 78C98 62 78 52 54 52c18 10 30 24 34 40z" fill="url(#dHorn)" opacity=".75"/>' +
-      '<path d="M110 98C94 82 72 74 46 78c20 8 34 20 42 36z" fill="url(#dHorn)"/>' +
-      '<path d="M104 92c-14-12-30-18-46-18 14 8 24 18 30 28z" fill="#c9b083" opacity=".4"/>' +
-      '<path d="M97 152l-21 7 18 9z" fill="#5a241b"/>' +
-      '<path d="M107 168l-19 11 20 5z" fill="#4a1c15"/>' +
-      '<path d="M104 94C112 76 130 66 150 70" stroke="#e0a172" stroke-width="1.8" fill="none" opacity=".4"/>' +
-      /* 입 · 아래턱 */
-      '<path d="M138 168c24-2 48-10 68-22-2 18-14 32-34 38l-30 4z" fill="url(#dJaw)"/>' +
-      '<path d="M150 166c20-2 40-8 56-18" stroke="#120403" stroke-width="2.4" fill="none"/>' +
-      '<g fill="#f2e4c4">' +
-      '<path d="M156 162l3 12 5-13z"/><path d="M170 159l3 12 5-14z"/><path d="M184 155l2 12 6-14z"/><path d="M198 149l1 12 7-16z"/>' +
-      '<path d="M162 178l4-10 5 9z"/><path d="M178 174l4-10 5 8z"/><path d="M192 168l5-10 4 8z"/>' +
-      '</g>' +
-      '<path d="M196 172c6 4 8 10 6 16" stroke="#7a1a10" stroke-width="2.4" fill="none" stroke-linecap="round"/>' +
-      /* 목덜미 가시 */
-      '<g fill="#3a1410">' +
-      '<path d="M104 112l-12-18 4 22z"/><path d="M96 132l-14-14 2 22z"/><path d="M94 156l-14-10 0 20z"/>' +
-      '</g>';
+  function saveMeta() {
+    try { localStorage.setItem(LS_KEY, JSON.stringify(S.meta)); } catch (e) { /* 용량 초과 무시 */ }
   }
 
-  function campfireSVG() {
-    return '<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">' +
-      '<ellipse cx="60" cy="112" rx="40" ry="7" fill="#000" opacity=".45"/>' +
-      '<ellipse cx="60" cy="84" rx="46" ry="30" fill="#ff9636" opacity=".16" filter="blur(6px)"/>' +
-      '<path d="M30 96l60-12" stroke="#4a3320" stroke-width="10" stroke-linecap="round"/>' +
-      '<path d="M34 84l56 14" stroke="#5c4027" stroke-width="9" stroke-linecap="round"/>' +
-      '<path d="M60 26c7 16 20 20 20 38a20 20 0 0 1-40 0c0-10 7-14 10-22 0 8 4 11 7 10-2-12-1-18 3-26z" fill="#e8701f"/>' +
-      '<path d="M60 42c4 10 12 13 12 24a12 12 0 0 1-24 0c0-7 4-9 6-14 0 5 2 7 4 6-1-7 0-11 2-16z" fill="#ffb43a"/>' +
-      '<path d="M60 58c2 5 6 7 6 12a6 6 0 0 1-12 0c0-4 2-5 3-8 0 3 1 4 2 3 0-3 0-5 1-7z" fill="#ffe6ae"/>' +
-      '<g fill="#ffcf6a"><circle cx="40" cy="46" r="2" opacity=".8"/><circle cx="82" cy="38" r="1.6" opacity=".7"/><circle cx="74" cy="60" r="1.3" opacity=".6"/></g>' +
-      '</svg>';
-  }
-
-  function heroCardSVG() {
-    return '<svg viewBox="0 0 300 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="고대 드래곤 타로 카드">' +
-      '<defs>' +
-      '<linearGradient id="hBg" x1="0" y1="0" x2="0" y2="1">' +
-      '<stop offset="0" stop-color="#2b1d15"/><stop offset=".55" stop-color="#18100e"/><stop offset="1" stop-color="#0b0706"/></linearGradient>' +
-      '<radialGradient id="hGlow" cx=".5" cy=".62" r=".55">' +
-      '<stop offset="0" stop-color="#e0a03c" stop-opacity=".30"/><stop offset=".6" stop-color="#7a3c18" stop-opacity=".14"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>' +
-      '</defs>' +
-      '<rect width="300" height="430" fill="url(#hBg)"/>' +
-      '<rect width="300" height="430" fill="url(#hGlow)"/>' +
-      '<g fill="#e8d5a8" opacity=".7">' +
-      '<circle cx="42" cy="58" r="1.4"/><circle cx="78" cy="34" r="1"/><circle cx="256" cy="50" r="1.5"/>' +
-      '<circle cx="226" cy="28" r=".9"/><circle cx="30" cy="150" r="1.1"/><circle cx="272" cy="172" r="1.2"/>' +
-      '<circle cx="56" cy="330" r="1"/><circle cx="250" cy="348" r="1.3"/><circle cx="150" cy="24" r="1.1"/>' +
-      '</g>' +
-      '<circle cx="150" cy="112" r="46" fill="#e8d3a3" opacity=".07"/>' +
-      '<circle cx="150" cy="112" r="34" fill="none" stroke="#c9a227" stroke-width="1" opacity=".45"/>' +
-      '<path d="M150 80a32 32 0 1 0 0 64 26 26 0 1 1 0-64z" fill="#e8d3a3" opacity=".5"/>' +
-      '<path d="M50 430V250a100 100 0 0 1 200 0v180" fill="none" stroke="#5c4524" stroke-width="2" opacity=".75"/>' +
-      '<path d="M62 430V254a88 88 0 0 1 176 0v176" fill="none" stroke="#33210f" stroke-width="9" opacity=".8"/>' +
-      '<circle cx="150" cy="244" r="96" fill="none" stroke="#8a6a2c" stroke-width=".8" opacity=".35"/>' +
-      '<circle cx="150" cy="244" r="84" fill="none" stroke="#8a6a2c" stroke-width=".6" opacity=".25"/>' +
-      '<g stroke="#c9a227" stroke-width="1.4" opacity=".5" fill="none">' +
-      '<path d="M74 226l7-14 7 14M81 218v20"/><path d="M226 226l-7-14-7 14M219 218v20"/>' +
-      '<path d="M76 330h14M83 323v14"/><path d="M224 330h-14M217 323v14"/>' +
-      '</g>' +
-      '<svg x="16" y="112" width="268" height="268" viewBox="0 0 240 240">' + dragonInner() + '</svg>' +
-      '<text x="150" y="38" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#c9a227" opacity=".95" letter-spacing="4">XIII</text>' +
-      '<rect x="72" y="382" width="156" height="30" fill="#0b0706" opacity=".82"/>' +
-      '<path d="M112 388h76" stroke="#6b4f2a" stroke-width="1"/>' +
-      '<text x="150" y="407" text-anchor="middle" font-family="Georgia,serif" font-size="11" fill="#c9a227" opacity=".85" letter-spacing="6">DUNGEON</text>' +
-      '</svg>';
+  function markSeen(kind, id) {
+    var arr = S.meta.seen[kind];
+    if (arr && arr.indexOf(id) < 0) { arr.push(id); saveMeta(); }
   }
 
   /* =====================================================================
-     2. 사운드
+     1. 사운드 (Web Audio 합성 · 외부 파일 없음)
      ===================================================================== */
   var Snd = {
     ctx: null,
@@ -332,822 +83,1120 @@
       } catch (e) { this.ctx = null; }
       return this.ctx;
     },
-    blip: function (freq, dur, type, vol, to) {
+    blip: function (freq, dur, type, vol, to, delay) {
       if (!this.on) return;
       var ctx = this.ensure();
       if (!ctx) return;
       if (ctx.state === 'suspended') { try { ctx.resume(); } catch (e) {} }
       try {
+        var t0 = ctx.currentTime + (delay || 0);
         var o = ctx.createOscillator(), g = ctx.createGain();
         o.type = type || 'sine';
-        o.frequency.setValueAtTime(freq, ctx.currentTime);
-        if (to) o.frequency.exponentialRampToValueAtTime(Math.max(40, to), ctx.currentTime + dur);
-        g.gain.setValueAtTime(0.0001, ctx.currentTime);
-        g.gain.exponentialRampToValueAtTime(vol || 0.09, ctx.currentTime + 0.012);
-        g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + dur);
+        o.frequency.setValueAtTime(freq, t0);
+        if (to) o.frequency.exponentialRampToValueAtTime(Math.max(40, to), t0 + dur);
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(vol || 0.07, t0 + 0.012);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
         o.connect(g); g.connect(ctx.destination);
-        o.start(); o.stop(ctx.currentTime + dur + 0.03);
+        o.start(t0); o.stop(t0 + dur + 0.04);
+      } catch (e) { /* 오디오 실패는 게임에 영향 없음 */ }
+    },
+    noise: function (dur, vol, filterFreq) {
+      if (!this.on) return;
+      var ctx = this.ensure();
+      if (!ctx) return;
+      try {
+        var len = Math.floor(ctx.sampleRate * dur);
+        var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        var data = buf.getChannelData(0);
+        for (var i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+        var src = ctx.createBufferSource(); src.buffer = buf;
+        var f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = filterFreq || 900;
+        var g = ctx.createGain(); g.gain.value = vol || 0.06;
+        src.connect(f); f.connect(g); g.connect(ctx.destination);
+        src.start();
       } catch (e) {}
     },
+    click: function () { this.blip(520, 0.05, 'triangle', 0.035, 420); },
     card: function (type) {
-      if (type === 'attack') this.blip(300, 0.1, 'sawtooth', 0.05, 140);
-      else if (type === 'defense') this.blip(420, 0.16, 'triangle', 0.06, 620);
-      else this.blip(680, 0.18, 'sine', 0.05, 940);
+      if (type === 'attack') this.blip(300, 0.09, 'sawtooth', 0.04, 150);
+      else if (type === 'defense') this.blip(430, 0.13, 'triangle', 0.05, 640);
+      else this.blip(680, 0.14, 'sine', 0.045, 980);
+      this.noise(0.05, 0.02, 2400);
     },
-    hit: function () { this.blip(160, 0.13, 'square', 0.06, 70); },
-    block: function () { this.blip(720, 0.1, 'triangle', 0.05, 980); },
-    poison: function () { this.blip(340, 0.2, 'sine', 0.05, 220); },
-    heal: function () { this.blip(520, 0.25, 'sine', 0.07, 880); },
-    coin: function () { this.blip(980, 0.08, 'square', 0.05, 1320); },
-    deny: function () { this.blip(150, 0.14, 'square', 0.05, 90); },
-    turn: function () { this.blip(240, 0.12, 'triangle', 0.05, 200); },
+    hit: function () { this.blip(150, 0.12, 'square', 0.05, 66); this.noise(0.09, 0.05, 700); },
+    block: function () { this.blip(760, 0.09, 'triangle', 0.045, 1040); },
+    poison: function () { this.blip(330, 0.18, 'sine', 0.045, 210); },
+    heal: function () { var self = this; this.blip(520, 0.16, 'sine', 0.05, 780); setTimeout(function () { self.blip(780, 0.2, 'sine', 0.04, 1040); }, 90); },
+    coin: function () { this.blip(980, 0.06, 'square', 0.04, 1280); },
+    draw: function () { this.noise(0.06, 0.035, 3000); this.blip(900, 0.04, 'triangle', 0.02, 1100); },
+    relic: function () {
+      var self = this;
+      [660, 880, 1100].forEach(function (f, i) { self.blip(f, 0.2, 'triangle', 0.05, f * 1.2, i * 0.09); });
+    },
+    levelup: function () {
+      var self = this;
+      [523, 659, 784, 1046].forEach(function (f, i) { self.blip(f, 0.18, 'triangle', 0.055, f, i * 0.09); });
+    },
+    turn: function () { this.blip(240, 0.1, 'triangle', 0.04, 190); },
     win: function () {
       var self = this;
-      [523, 659, 784, 1046].forEach(function (f, i) {
-        setTimeout(function () { self.blip(f, 0.24, 'triangle', 0.07); }, i * 110);
-      });
+      [523, 659, 784, 1046, 1318].forEach(function (f, i) { self.blip(f, 0.24, 'triangle', 0.06, null, i * 0.1); });
     },
     lose: function () {
       var self = this;
-      [392, 330, 262, 196].forEach(function (f, i) {
-        setTimeout(function () { self.blip(f, 0.32, 'sine', 0.07); }, i * 150);
-      });
-    }
+      [392, 330, 262, 196].forEach(function (f, i) { self.blip(f, 0.34, 'sine', 0.06, null, i * 0.16); });
+    },
+    deny: function () { this.blip(150, 0.12, 'square', 0.045, 88); }
   };
 
   /* =====================================================================
-     3. 저장
+     2. 화면 전환
      ===================================================================== */
-  function readSave() {
-    try {
-      var raw = localStorage.getItem(LS_KEY);
-      if (!raw) return;
-      var s = JSON.parse(raw);
-      if (!s || s.v !== 1) return;
-      S.save.best = s.best | 0;
-      S.save.wins = s.wins | 0;
-      S.save.asc = s.asc | 0;
-      S.save.muted = !!s.muted;
-      S.save.run = s.run || null;
-      Snd.on = !S.save.muted;
-    } catch (e) {}
-  }
+  var SCREENS = ['home', 'classes', 'map', 'battle', 'reward', 'campfire', 'treasure', 'shop', 'event', 'result', 'codex', 'records', 'upgrade'];
 
-  function writeSave() {
-    try {
-      var run = S.run && (S.run.phase !== 'dead' && S.run.phase !== 'victory') ? S.run : null;
-      S.save.run = run;
-      localStorage.setItem(LS_KEY, JSON.stringify({
-        v: 1, best: S.save.best, wins: S.save.wins, asc: S.save.asc,
-        muted: S.save.muted, run: run
-      }));
-    } catch (e) {}
-  }
-
-  /* =====================================================================
-     4. 화면 전환
-     ===================================================================== */
-  function showScreen(name) {
+  function show(name) {
     S.screen = name;
-    ['home', 'map', 'battle'].forEach(function (n) {
-      var el = $('screen-' + n);
-      if (el) el.classList.toggle('is-on', n === name);
-    });
-  }
-
-  function renderHome() {
-    showScreen('home');
-    var st = $('home-stats');
-    if (st) {
-      st.textContent = '최고 ' + (S.save.best || 0) + '층 · 보스 격파 ' + (S.save.wins || 0) + '회' +
-        (S.save.asc ? ' · 승천 ' + S.save.asc + '단계' : '');
+    for (var i = 0; i < SCREENS.length; i++) {
+      var el = $('screen-' + SCREENS[i]);
+      if (el) el.classList.toggle('is-on', SCREENS[i] === name);
     }
-    var cont = $('btn-continue');
-    if (cont) cont.hidden = !(S.save.run && S.save.run.phase);
-    var snd = $('btn-sound');
-    if (snd) { snd.classList.toggle('is-off', !Snd.on); snd.textContent = Snd.on ? '♪' : '×'; }
+    closeSheet();
   }
 
-  function goHome() {
-    S.home = true;
-    S.modal = null;
-    closePanel();
-    renderHome();
-    writeSave();
-  }
-
-  function startNewRun() {
-    var seed = ((Date.now() & 0xffffffff) ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0;
-    S.run = C.newRun(seed, S.save.asc || 0);
-    S.home = false;
-    S.modal = null;
-    Snd.turn();
-    sync();
-  }
-
-  function continueRun() {
-    if (!S.run) {
-      if (!S.save.run) return;
-      S.run = S.save.run;
-      if (!S.run.stats) S.run.stats = { battles: 0, kills: 0, played: 0, dmg: 0, turns: 0 };
+  function screenForPhase(run) {
+    switch (run.phase) {
+      case 'battle': return 'battle';
+      case 'reward': return 'reward';
+      case 'campfire': return 'campfire';
+      case 'treasure': return 'treasure';
+      case 'shop': return 'shop';
+      case 'event': return 'event';
+      case 'victory':
+      case 'dead': return 'result';
+      default: return 'map';
     }
-    S.home = false;
-    S.modal = null;
-    sync();
+  }
+
+  function sync() {
+    if (!S.run) { renderHome(); show('home'); return; }
+    var name = screenForPhase(S.run);
+    if (name === 'map') renderMap();
+    else if (name === 'battle') renderBattle();
+    else if (name === 'reward') renderReward();
+    else if (name === 'campfire') renderCampfire();
+    else if (name === 'treasure') renderTreasure();
+    else if (name === 'shop') renderShop();
+    else if (name === 'event') renderEvent();
+    else if (name === 'result') renderResult();
+    if (S.screen !== name) show(name);
+    persistRun();
+  }
+
+  function persistRun() {
+    if (!S.run) { S.meta.run = null; saveMeta(); return; }
+    if (S.run.phase === 'dead' || S.run.phase === 'victory') { S.meta.run = null; }
+    else { S.meta.run = S.run; }
+    saveMeta();
   }
 
   /* =====================================================================
-     5. 지도
+     3. 공통 조각
      ===================================================================== */
-  function mapRows() {
-    var run = S.run;
-    var out = [];
-    var from = 1, to = C.T.floors;
-    if (run.endless) { from = Math.max(1, run.floor - 2); to = run.floor + 4; }
-    for (var f = from; f <= to; f++) {
-      var types = f > C.T.floors ? (f % 10 === 0 ? ['boss'] : ['battle']) : (C.PLAN[f] || ['battle']);
-      var main = types[0];
-      var info = C.ROOM_INFO[main];
-      var cls = f < run.floor ? 'done' : (f === run.floor ? 'now' : 'future');
-      var tag = f < run.floor ? '완료' : (f === run.floor ? '지금' : '—');
-      var nm = info.name;
-      if (types.length > 1 && f === run.floor) nm = types.map(function (t) { return C.ROOM_INFO[t].name; }).join(' · ');
-      out.push('<li class="map-row ' + cls + '">' +
-        '<span class="map-num">' + f + '층</span>' +
-        '<span class="map-ic">' + icon(info.art) + '</span>' +
-        '<span class="map-name">' + nm + (f === C.T.floors ? ' — 고대 드래곤' : '') + '</span>' +
-        '<span class="map-tag">' + tag + '</span></li>');
-    }
-    return out.join('');
-  }
-
-  function renderMap() {
-    showScreen('map');
-    var run = S.run;
-    $('map-hp').textContent = run.hp + '/' + run.maxHp;
-    $('map-hpbar').style.width = Math.max(0, Math.round(run.hp / run.maxHp * 100)) + '%';
-    $('map-floor').textContent = run.floor + '층';
-    $('map-gold').textContent = run.gold + ' G';
-    $('map-list').innerHTML = mapRows();
-    var now = $('map-list').querySelector('.now');
-    if (now && now.scrollIntoView) {
-      try { now.scrollIntoView({ block: 'center' }); } catch (e) {}
-    }
-    var box = $('room-choice');
-    var html = '';
-    (run.rooms || []).forEach(function (t) {
-      var info = C.ROOM_INFO[t];
-      html += '<button type="button" class="room-btn' + (t === 'boss' ? ' is-boss' : t === 'elite' ? ' is-elite' : '') +
-        '" data-room="' + t + '"><span class="r-ic">' + icon(info.art) + '</span>' +
-        '<span class="r-name">' + info.name + '</span><span class="r-sub">' + info.sub + '</span></button>';
-    });
-    box.innerHTML = html;
-  }
-
-  /* =====================================================================
-     6. 전투
-     ===================================================================== */
-  function normalizeTarget() {
-    var b = S.run.battle;
-    if (!b) return;
-    var cur = C.enemyByUid(b, b.target);
-    if (!cur || cur.hp <= 0) {
-      var alive = C.aliveEnemies(b);
-      b.target = alive.length ? alive[0].uid : 0;
-    }
-  }
-
-  function enemyHTML(e, idx) {
-    var parts = C.intentParts(e.intent);
-    var chips = parts.map(function (p) {
-      var cls = 'it-' + (p.k === 'atk' ? 'atk' : p.k);
-      var ic = p.k === 'atk' ? 'atk' : p.k;
-      var label = p.k === 'atk' ? (p.hits ? p.v + '×' + p.hits : p.v) : p.v;
-      return '<span class="it-chip ' + cls + '">' + icon(ic) + '<b>' + label + '</b></span>';
-    }).join('');
-    var stats = '';
-    if (e.block > 0) stats += '<span class="estat s-block">' + icon('block') + e.block + '</span>';
-    if (e.poison > 0) stats += '<span class="estat s-poison">' + icon('poison') + e.poison + '</span>';
-    if (e.weak > 0) stats += '<span class="estat s-weak">' + icon('debuff') + e.weak + '</span>';
-    if (e.vuln > 0) stats += '<span class="estat s-vuln">' + icon('debuff') + e.vuln + '</span>';
-    if (e.strength > 0) stats += '<span class="estat">' + icon('buff') + e.strength + '</span>';
-    var hpPct = Math.max(0, Math.round(e.hp / e.maxHp * 100));
-    return '<div class="enemy size-' + e.size + (e.hp <= 0 ? ' is-dead' : '') + (e.uid === S.run.battle.target ? ' is-target' : '') +
-      '" data-uid="' + e.uid + '" id="enemy-' + idx + '">' +
-      '<div class="intent">' + chips + '</div>' +
-      '<div class="enemy-art">' + monsterArt(e.art) + '</div>' +
-      '<div class="enemy-hpbar"><i style="width:' + hpPct + '%"></i></div>' +
-      '<div class="enemy-hptext">' + e.hp + ' / ' + e.maxHp + '</div>' +
-      '<div class="enemy-name">' + e.name + '</div>' +
-      '<div class="enemy-stats">' + stats + '</div></div>';
-  }
+  function icon(name) { return A.icon(name); }
 
   function cardHTML(id, opts) {
     opts = opts || {};
     var d = C.cardDef(id);
     if (!d) return '';
-    var dim = opts.dim ? ' is-dim' : '';
-    return '<button type="button" class="card t-' + d.type + dim + '" ' + (opts.attrs || '') +
-      (opts.dim ? ' aria-disabled="true"' : '') + '>' +
+    var cls = 'card t-' + d.type + (d.plus ? ' plus' : '') + (opts.cls ? ' ' + opts.cls : '');
+    var attrs = opts.attrs || '';
+    var price = opts.price != null ? '<span class="price-tag">' + opts.price + ' G</span>' : '';
+    var rar = opts.rarity ? '<span class="c-rarity">' + d.rarityLabel + '</span>' : '';
+    return '<button class="' + cls + '" ' + attrs + ' type="button" aria-label="' + d.name + ' · ' + C.effectText(d.fx, d.exhaust) + '">' +
       '<span class="cost">' + d.cost + '</span>' +
-      (d.plus ? '<span class="up-mark">+</span>' : '') +
-      '<span class="cname">' + d.name + '</span>' +
-      '<span class="cart">' + icon(d.art) + '</span>' +
-      '<span class="ctext">' + C.cardText(id) + '</span></button>';
+      '<span class="c-name">' + d.name + '</span>' +
+      '<span class="c-art">' + icon(d.art) + '</span>' +
+      '<span class="c-text">' + C.effectText(d.fx, d.exhaust) + '</span>' + rar + price +
+      '</button>';
+  }
+
+  function relicHTML(id, opts) {
+    opts = opts || {};
+    var r = C.RELICS[id];
+    if (!r) return '';
+    var tag = opts.button ? 'button' : 'div';
+    return '<' + tag + ' class="relic' + (opts.cls ? ' ' + opts.cls : '') + '" ' + (opts.attrs || '') + (opts.button ? ' type="button"' : '') + '>' +
+      '<span class="relic-ic">' + icon(r.art) + '</span>' +
+      '<span class="relic-txt"><span class="relic-name">' + r.name + '</span><span class="relic-desc">' + r.desc + '</span></span>' +
+      (opts.price != null ? '<span class="price-tag">' + opts.price + ' G</span>' : '') +
+      '</' + tag + '>';
+  }
+
+  function hpBar(el, run) {
+    if (!el) return;
+    el.style.width = Math.max(0, Math.min(100, (run.hp / run.maxHp) * 100)) + '%';
+  }
+
+  function levelBar(run) {
+    var need = C.xpNeed(run.level);
+    return '<span class="chip">Lv.' + run.level + '</span>';
+  }
+
+  function toast(text) {
+    var t = $('toast');
+    t.textContent = text;
+    t.hidden = false;
+    clearTimeout(S.toastTimer);
+    S.toastTimer = setTimeout(function () { t.hidden = true; }, 1800);
+  }
+
+  /* =====================================================================
+     4. 홈
+     ===================================================================== */
+  function renderHome() {
+    var m = S.meta;
+    $('home-wallet').innerHTML = '금화 <b>' + m.gold.toLocaleString('ko-KR') + '</b> · 최고 <b>' + (m.best || 0) + '층</b>' +
+      (m.bestAbyss ? ' · 심연 <b>' + m.bestAbyss + '</b>층' : '');
+    $('home-stats').textContent = m.runs ? ('원정 ' + m.runs + '회 · 승리 ' + m.victories + '회 · 쓰러뜨린 몬스터 ' + m.kills + '마리') : '아직 기록이 없습니다 · 첫 원정을 떠날 준비가 되셨나요?';
+    $('btn-continue').hidden = !m.run;
+    $('btn-sound').textContent = m.muted ? '🔇' : '♪';
+    $('btn-sound').setAttribute('aria-pressed', m.muted ? 'true' : 'false');
+  }
+
+  function backHome() {
+    if (S.run && S.run.phase !== 'dead' && S.run.phase !== 'victory') persistRun();
+    S.run = null;
+    renderHome();
+    show('home');
+  }
+
+  /* =====================================================================
+     5. 직업 선택
+     ===================================================================== */
+  function showClasses() {
+    $('cls-gold').textContent = S.meta.gold.toLocaleString('ko-KR') + ' G';
+    var html = '';
+    C.CLASS_IDS.forEach(function (id) {
+      var cl = C.CLASSES[id];
+      var unlocked = !!S.meta.unlocked[id];
+      var art = id === 'adventurer' ? 'shield' : id === 'rogue' ? 'dagger' : 'orb';
+      var deckCount = {};
+      cl.deck.forEach(function (c) { deckCount[c] = (deckCount[c] || 0) + 1; });
+      var chips = Object.keys(deckCount).map(function (c) {
+        return '<span class="deck-chip">' + C.cardName(c) + (deckCount[c] > 1 ? ' ×' + deckCount[c] : '') + '</span>';
+      }).join('');
+      html += '<div class="cls-card' + (unlocked ? '' : ' locked') + '">' +
+        '<div class="cls-head"><span class="cls-icon">' + icon(art) + '</span>' +
+        '<span><span class="cls-name">' + cl.name + '</span><br><span class="cls-tag">' + cl.sub + ' · ' + cl.tag + '</span></span></div>' +
+        '<p class="cls-desc">' + cl.desc + '</p>' +
+        '<div class="cls-passive">✦ ' + cl.passive + '</div>' +
+        '<div class="cls-deck">' + chips + '</div>' +
+        (unlocked
+          ? '<button class="btn btn-primary cls-btn" data-class="' + id + '" type="button">이 모험가로 시작</button>'
+          : '<button class="btn cls-btn lock" data-unlock="' + id + '" type="button">🔒 금화 ' + cl.unlock + ' G로 해금</button>') +
+        '</div>';
+    });
+    $('class-list').innerHTML = html;
+    show('classes');
+  }
+
+  function tryUnlock(id) {
+    var cl = C.CLASSES[id];
+    if (S.meta.gold < cl.unlock) { Snd.deny(); toast('금화가 부족합니다 · ' + cl.unlock + ' G 필요'); return; }
+    S.meta.gold -= cl.unlock;
+    S.meta.unlocked[id] = true;
+    Snd.relic();
+    saveMeta();
+    showClasses();
+    toast(cl.name + ' 해금!');
+  }
+
+  function startRun(cls) {
+    S.meta.runs++;
+    S.run = C.newRun({ cls: cls, seed: (Date.now() ^ (Math.random() * 0xffffffff)) >>> 0, meta: S.meta });
+    S.run.deck.forEach(function (id) { markSeen('cards', C.baseId(id)); });
+    Snd.click();
+    saveMeta();
+    sync();
+  }
+
+  function continueRun() {
+    if (!S.meta.run) return;
+    try { S.run = JSON.parse(JSON.stringify(S.meta.run)); } catch (e) { S.run = null; }
+    if (!S.run) { renderHome(); return; }
+    if (!S.run.battle && S.run.phase === 'battle') S.run.phase = 'map';
+    sync();
+  }
+
+  /* =====================================================================
+     6. 지도
+     ===================================================================== */
+  function renderMap() {
+    var run = S.run;
+    $('map-hp').textContent = run.hp + '/' + run.maxHp;
+    hpBar($('map-hpbar'), run);
+    $('map-floor').textContent = run.floor + '층';
+    $('map-gold').textContent = run.gold + ' G';
+    $('map-relic-count').textContent = run.relics.length;
+
+    var dots = '';
+    var top = Math.min(run.floor, C.T.floors);
+    for (var f = 1; f <= C.T.floors; f++) {
+      var cls = f < run.floor ? 'done' : f === run.floor ? 'now' : '';
+      if (f === 5 || f === 10 || f === 15) cls += ' boss';
+      dots += '<span class="dot ' + cls + '"></span>';
+    }
+    if (run.endless) dots += '<span class="dot now"></span><span class="dot"></span><span class="dot"></span>';
+    $('map-dots').innerHTML = dots;
+
+    var roman = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+    var html = '';
+    run.rooms.forEach(function (type, i) {
+      var info = C.ROOM_INFO[type];
+      var art;
+      if (type === 'battle' || type === 'elite' || type === 'boss') {
+        var mk = type === 'boss' ? C.bossForFloor(run.floor)
+          : type === 'elite' ? (run.floor <= 8 ? 'gargoyle' : 'knight')
+          : (run.floor <= 2 ? 'slime' : run.floor <= 5 ? 'goblin' : run.floor <= 9 ? 'skeleton' : 'wraith');
+        art = '<span class="dcard-art mon">' + A.monster(mk) + '</span>';
+      } else {
+        art = '<span class="dcard-art">' + icon(info.art) + '</span>';
+      }
+      var sub = info.sub;
+      if (type === 'campfire') sub = run.hp < run.maxHp * 0.5 ? '지금 회복이 좋아요' : '회복 또는 강화';
+      if (type === 'treasure') sub = run.relics.length >= 6 ? '유물 ' + run.relics.length + '개 보유' : '유물 3종 중 1';
+      if (type === 'shop') sub = '골드 ' + run.gold + ' G';
+      if (type === 'boss') sub = '보스 · 큰 보상';
+      if (type === 'event') sub = '알 수 없는 일';
+      var tips = {
+        battle: '카드 보상 · 골드', elite: '희귀 카드 확률 UP', boss: '유물 3종 중 1',
+        treasure: '유물 3종 중 1', campfire: '회복 33% / 카드 강화',
+        shop: '카드 · 유물 · 카드 제거', event: '선택지 3 · 뜻밖의 변수'
+      };
+      html += '<button class="dcard" data-room="' + type + '" type="button">' +
+        '<span class="dcard-num">' + roman[i] + '</span>' + art +
+        '<span class="dcard-name">' + info.name + '</span>' +
+        '<span class="dcard-sub">' + sub + '</span>' +
+        '<span class="dcard-rule"></span>' +
+        '<span class="dcard-tip">' + (tips[type] || '') + '</span>' +
+        '<span class="dcard-band" style="background:' + info.color + '"></span></button>';
+    });
+    $('map-cards').innerHTML = html;
+  }
+
+  function enterRoom(type) {
+    if (S.busy) return;
+    var ok = C.enterRoom(S.run, type);
+    if (!ok) return;
+    Snd.click();
+    if (S.run.phase === 'battle') {
+      var b = S.run.battle;
+      b.enemies.forEach(function (e) { markSeen('enemies', e.kind); });
+      Snd.turn();
+      setTimeout(function () { Snd.draw(); }, 120);
+    }
+    sync();
+  }
+
+  /* =====================================================================
+     7. 전투
+     ===================================================================== */
+  function intentHTML(e) {
+    var parts = C.intentParts(e.intent);
+    var html = '';
+    parts.forEach(function (p) {
+      var cls = 'it-chip it-' + p.k;
+      var val = p.v;
+      if (p.k === 'atk') html += '<span class="' + cls + '">' + icon('atk') + val + (p.hits ? '×' + p.hits : '') + '</span>';
+      else if (p.k === 'block') html += '<span class="' + cls + '">' + icon('block') + val + '</span>';
+      else if (p.k === 'poison') html += '<span class="' + cls + '">' + icon('poison') + val + '</span>';
+      else if (p.k === 'buff') html += '<span class="' + cls + '">' + icon('buff') + val + '</span>';
+      else if (p.k === 'debuff') html += '<span class="' + cls + '">' + icon('debuff') + val + '</span>';
+    });
+    return html;
+  }
+
+  function enemyHTML(e) {
+    var b = S.run.battle;
+    var targeted = e.uid === b.target;
+    var hpPct = Math.max(0, (e.hp / e.maxHp) * 100);
+    return '<div class="enemy' + (targeted ? ' is-target' : '') + '" data-enemy="' + e.uid + '" role="button" aria-label="' + e.name + ' 대상 선택">' +
+      '<div class="intent">' + intentHTML(e) + '</div>' +
+      '<div class="enemy-art">' + A.monster(e.art) + '</div>' +
+      (e.block > 0 ? '<span class="e-block">🛡 ' + e.block + '</span>' : '') +
+      '<div class="e-name">' + e.name + '</div>' +
+      '<div class="e-hpbar"><i style="width:' + hpPct + '%"></i></div>' +
+      '<div class="e-hp">' + e.hp + ' / ' + e.maxHp + '</div>' +
+      '</div>';
+  }
+
+  function statusHTML() {
+    var b = S.run.battle;
+    var out = '';
+    if (b.block > 0) out += '<span class="st-chip st-block">🛡 방어 ' + b.block + '</span>';
+    if (b.strength > 0) out += '<span class="st-chip st-strength">힘 +' + b.strength + '</span>';
+    if (b.weak > 0) out += '<span class="st-chip st-weak">약화 ' + b.weak + '</span>';
+    if (b.vuln > 0) out += '<span class="st-chip st-vuln">취약 ' + b.vuln + '</span>';
+    if (b.thorns > 0) out += '<span class="st-chip st-thorns">가시 ' + b.thorns + '</span>';
+    if (b.poison > 0) out += '<span class="st-chip st-poison">독 ' + b.poison + '</span>';
+    return out;
   }
 
   function renderBattle() {
-    showScreen('battle');
-    var run = S.run, b = run.battle;
-    if (!b) return;
-    normalizeTarget();
-    $('battle-hp').textContent = run.hp + '/' + run.maxHp;
-    $('battle-hpbar').style.width = Math.max(0, Math.round(run.hp / run.maxHp * 100)) + '%';
-    $('battle-floor').textContent = run.floor + '층';
-    $('battle-gold').textContent = run.gold + ' G';
+    var run = S.run;
+    var b = run.battle;
+    if (!b) { sync(); return; }
+    $('btl-hp').textContent = run.hp + '/' + run.maxHp;
+    hpBar($('btl-hpbar'), run);
+    $('btl-floor').textContent = run.floor + '층';
+    $('btl-level').textContent = 'Lv.' + run.level;
+    $('btl-gold').textContent = run.gold + ' G';
 
-    $('enemies').innerHTML = b.enemies.map(enemyHTML).join('');
+    var zone = $('enemy-zone');
+    zone.className = 'enemy-zone' + (b.enemies.length === 1 ? ' solo' : '') + (b.enemies.length === 3 ? ' trio' : '');
+    zone.innerHTML = b.enemies.map(enemyHTML).join('');
 
     var log = b.log.length ? b.log[b.log.length - 1] : '';
     $('battle-log').textContent = log;
+    $('player-status').innerHTML = statusHTML();
 
     var orbs = '';
-    for (var i = 0; i < run.maxEnergy; i++) orbs += '<span class="orb' + (i < b.energy ? ' on' : '') + '"></span>';
+    var total = Math.max(b.maxEnergy, b.energy);
+    for (var i = 0; i < total; i++) {
+      orbs += '<span class="orb ' + (i < b.energy ? (i >= b.maxEnergy ? 'extra' : 'on') : '') + '"></span>';
+    }
     $('energy').innerHTML = orbs;
-
-    var st = '';
-    if (b.block > 0) st += '<span class="estat s-block">' + icon('block') + b.block + '</span>';
-    if (b.strength > 0) st += '<span class="estat">' + icon('buff') + b.strength + '</span>';
-    if (b.weak > 0) st += '<span class="estat s-weak">' + icon('debuff') + '약화 ' + b.weak + '</span>';
-    if (b.poison > 0) st += '<span class="estat s-poison">' + icon('poison') + b.poison + '</span>';
-    $('statuses').innerHTML = st;
-    $('pile-draw').textContent = '▤ ' + b.drawPile.length;
-    $('pile-discard').textContent = '▥ ' + b.discard.length;
+    $('pile-draw').textContent = b.drawPile.length;
+    $('pile-discard').textContent = b.discard.length;
 
     $('hand').innerHTML = b.hand.map(function (c, idx) {
-      var d = C.cardDef(c.id);
-      return cardHTML(c.id, { dim: d.cost > b.energy, attrs: 'data-i="' + idx + '" id="card-' + idx + '"' });
+      return cardHTML(c.id, { attrs: 'data-hand="' + idx + '"' });
     }).join('');
 
-    var tgt = C.enemyByUid(b, b.target);
-    $('target-hint').textContent = tgt ? '대상 ▸ ' + tgt.name + (b.enemies.length > 1 ? ' (적을 탭해 변경)' : '') : '';
-    var end = $('btn-end');
-    end.disabled = !!b.over;
-    end.style.opacity = b.over ? '.5' : '1';
+    var target = C.enemyByUid(b, b.target);
+    $('target-label').textContent = target && target.hp > 0 ? ('대상 ▸ ' + target.name) : '대상 ▸ 없음';
+    $('btn-end').disabled = false;
   }
 
-  /* =====================================================================
-     7. 오버레이 · 패널
-     ===================================================================== */
-  function openPanel(html, modal) {
-    $('panel').innerHTML = html;
-    $('overlay').hidden = false;
-    S.modal = modal || 'phase';
-  }
-  function closePanel() {
-    $('overlay').hidden = true;
-    $('panel').innerHTML = '';
-    S.modal = null;
-  }
-
-  function rewardPanel() {
+  function playHandIndex(idx) {
     var run = S.run;
-    var cards = (run.reward || []).map(function (id) {
-      return cardHTML(id, { attrs: 'data-act="pick" data-id="' + id + '"' });
-    }).join('');
-    openPanel(
-      '<div class="panel-head"><div class="panel-kicker">CARD REWARD</div>' +
-      '<h3 class="panel-title">카드 보상</h3>' +
-      '<p class="panel-sub">한 장을 골라 덱에 넣으세요 · +' + (run.battle ? run.battle.gold : 0) + ' 골드 획득</p></div>' +
-      '<div class="reward-row">' + cards + '</div>' +
-      '<div class="btn-row"><button type="button" class="btn btn-ghost" data-act="skip">건너뛰기</button></div>'
-    );
-  }
-
-  function campfirePanel() {
-    var run = S.run;
-    var heal = Math.round(run.maxHp * C.T.campHeal * (C.hasRelic(run, 'lantern') ? 1.5 : 1));
-    openPanel(
-      '<div class="panel-head"><div class="panel-kicker">CAMPFIRE</div>' +
-      '<h3 class="panel-title">모닥불</h3>' +
-      '<p class="panel-sub">불꽃이 지글거린다. 잠시 쉬거나, 카드를 단련하자.</p></div>' +
-      '<div class="camp-art">' + campfireSVG() + '</div>' +
-      '<div class="camp-btns">' +
-      '<button type="button" class="btn btn-primary" data-act="camp-heal">쉬어가기 · 체력 +' + heal + '</button>' +
-      '<button type="button" class="btn" data-act="camp-up">카드 강화하기</button>' +
-      '<button type="button" class="btn btn-ghost" data-act="camp-leave">그냥 떠나기</button>' +
-      '</div>'
-    );
-  }
-
-  function upgradePanel() {
-    var run = S.run;
-    var items = run.deck.map(function (id, i) {
-      var d = C.cardDef(id);
-      var cant = C.isPlus(id);
-      return '<button type="button" class="deck-item t-' + d.type + '" data-act="upgrade" data-i="' + i + '"' +
-        (cant ? ' disabled' : '') + '>' +
-        '<span class="di-cost">' + d.cost + '</span>' +
-        '<span class="di-name">' + d.name + '</span>' +
-        '<span class="di-text">' + (cant ? '완료' : C.cardText(id + '+')) + '</span></button>';
-    }).join('');
-    openPanel(
-      '<div class="panel-head"><div class="panel-kicker">UPGRADE</div>' +
-      '<h3 class="panel-title">카드 강화</h3>' +
-      '<p class="panel-sub">한 장을 골라 더 강하게 만듭니다.</p></div>' +
-      '<div class="deck-grid">' + items + '</div>' +
-      '<div class="btn-row"><button type="button" class="btn btn-ghost" data-act="campfire">돌아가기</button></div>'
-    );
-  }
-
-  function relicButton(id, idx) {
-    var r = C.RELICS[id];
-    return '<button type="button" class="relic" data-act="relic" data-i="' + idx + '">' +
-      '<span class="r-art">' + icon(r.art) + '</span>' +
-      '<span><span class="r-name">' + r.name + '</span><span class="r-desc">' + r.desc + '</span></span></button>';
-  }
-
-  function treasurePanel() {
-    var run = S.run;
-    var list = (run.treasure || []).map(relicButton).join('');
-    var extra = (40 + (run.treasureGold || 0));
-    openPanel(
-      '<div class="panel-head"><div class="panel-kicker">TREASURE</div>' +
-      '<h3 class="panel-title">보물상자</h3>' +
-      '<p class="panel-sub">유물 하나를 가질 수 있다. 유물은 이번 원정 내내 힘을 준다.</p></div>' +
-      (list ? '<div class="relic-row">' + list + '</div>'
-        : '<p class="panel-sub" style="text-align:center">남은 유물이 없다.</p>') +
-      '<div class="btn-row"><button type="button" class="btn btn-ghost" data-act="treasure-gold">골드만 챙기기 +' + extra + '</button></div>'
-    );
-  }
-
-  function victoryPanel() {
-    var run = S.run;
-    openPanel(
-      '<div class="panel-head"><div class="panel-kicker">THE DRAGON FALLS</div></div>' +
-      '<div class="result-big">승 리</div>' +
-      '<p class="panel-sub" style="text-align:center">10층의 고대 드래곤이 쓰러졌다.<br>던전의 심연이 열린다.</p>' +
-      '<div class="result-rows">' +
-      '<div class="result-row"><span>도달 층</span><b>' + run.floor + '층</b></div>' +
-      '<div class="result-row"><span>골드</span><b>' + run.gold + ' G</b></div>' +
-      '<div class="result-row"><span>처치한 몬스터</span><b>' + run.stats.kills + '</b></div>' +
-      '<div class="result-row"><span>사용한 카드</span><b>' + run.stats.played + '</b></div>' +
-      '<div class="result-row"><span>승천</span><b>' + (run.asc + 1) + '단계 해금</b></div>' +
-      '</div>' +
-      '<div class="camp-btns">' +
-      '<button type="button" class="btn btn-primary" data-act="abyss">무한 심연으로</button>' +
-      '<button type="button" class="btn btn-ghost" data-act="home">홈으로</button>' +
-      '</div>'
-    );
-  }
-
-  function defeatPanel() {
-    var run = S.run;
-    openPanel(
-      '<div class="panel-head"><div class="panel-kicker">THE DUNGEON CLAIMS YOU</div></div>' +
-      '<div class="result-big is-dead">쓰러졌다</div>' +
-      '<p class="panel-sub" style="text-align:center">' + run.floor + '층에서 원정이 끝났다.<br>카드를 바꾸면 더 깊이 갈 수 있다.</p>' +
-      '<div class="result-rows">' +
-      '<div class="result-row"><span>도달 층</span><b>' + run.floor + '층</b></div>' +
-      '<div class="result-row"><span>골드</span><b>' + run.gold + ' G</b></div>' +
-      '<div class="result-row"><span>처치한 몬스터</span><b>' + run.stats.kills + '</b></div>' +
-      '<div class="result-row"><span>최고 기록</span><b>' + S.save.best + '층</b></div>' +
-      '</div>' +
-      '<div class="camp-btns">' +
-      '<button type="button" class="btn btn-primary" data-act="restart">다시 도전</button>' +
-      '<button type="button" class="btn btn-ghost" data-act="home">홈으로</button>' +
-      '</div>'
-    );
-  }
-
-  function helpPanel() {
-    openPanel(
-      '<div class="panel-head"><div class="panel-kicker">HOW TO PLAY</div>' +
-      '<h3 class="panel-title">한 손 카드 던전</h3></div>' +
-      '<ul class="help-list">' +
-      '<li>몬스터 위의 <b>의도</b>를 먼저 보세요. ⚔ 공격 수치만큼 다음 턴에 피해가 옵니다.</li>' +
-      '<li>아래 손패의 카드를 <b>탭하면 즉시 발동</b>. 숫자는 필요한 에너지입니다.</li>' +
-      '<li>매 턴 에너지 <b>3</b>과 카드 <b>5장</b>을 받습니다. 남은 에너지는 사라져요.</li>' +
-      '<li>방어도는 <b>다음 턴 시작</b>까지 피해를 막아 줍니다. 공격 예고를 보고 쌓으세요.</li>' +
-      '<li>적 여럿이면 <b>적을 탭해 대상</b>을 바꿀 수 있습니다.</li>' +
-      '<li>턴 종료를 누르면 적이 행동합니다. 처치하면 <b>카드 3장 중 1장</b>을 고릅니다.</li>' +
-      '<li>10층 고대 드래곤을 잡으면 <b>승천</b>과 <b>무한 심연</b>이 열립니다.</li>' +
-      '</ul>' +
-      '<div class="help-legend">' +
-      '<span class="legend-chip"><i style="background:#a83232"></i>공격 카드</span>' +
-      '<span class="legend-chip"><i style="background:#3f6f9e"></i>방어 카드</span>' +
-      '<span class="legend-chip"><i style="background:#7a55a8"></i>스킬 카드</span>' +
-      '<span class="legend-chip">독 = 턴마다 체력 감소</span>' +
-      '<span class="legend-chip">약화 = 주는 피해 −25%</span>' +
-      '<span class="legend-chip">힘 = 공격마다 +피해</span>' +
-      '</div>' +
-      '<div class="btn-row"><button type="button" class="btn" data-act="close">알겠어요</button></div>',
-      'help'
-    );
-  }
-
-  function deckPanel() {
-    var run = S.run || S.save.run;
-    if (!run) return;
-    var groups = { attack: '공격', defense: '방어', skill: '스킬' };
-    var html = '<div class="panel-head"><div class="panel-kicker">DECK</div>' +
-      '<h3 class="panel-title">덱 ' + run.deck.length + '장</h3>' +
-      '<p class="panel-sub">' + run.hp + '/' + run.maxHp + ' 체력 · ' + run.gold + ' G</p></div>';
-    ['attack', 'defense', 'skill'].forEach(function (t) {
-      var ids = run.deck.filter(function (id) { return C.cardDef(id).type === t; });
-      if (!ids.length) return;
-      html += '<div class="panel-kicker" style="margin:8px 0 4px">' + groups[t] + ' · ' + ids.length + '</div><div class="deck-grid">';
-      ids.forEach(function (id) {
-        var d = C.cardDef(id);
-        html += '<span class="deck-item t-' + d.type + '"><span class="di-cost">' + d.cost + '</span>' +
-          '<span class="di-name">' + d.name + '</span><span class="di-text">' + C.cardText(id) + '</span></span>';
-      });
-      html += '</div>';
-    });
-    if (run.relics.length) {
-      html += '<div class="panel-kicker" style="margin:8px 0 4px">유물 · ' + run.relics.length + '</div><div class="relic-row">';
-      run.relics.forEach(function (id) {
-        var r = C.RELICS[id];
-        html += '<span class="relic"><span class="r-art">' + icon(r.art) + '</span>' +
-          '<span><span class="r-name">' + r.name + '</span><span class="r-desc">' + r.desc + '</span></span></span>';
-      });
-      html += '</div>';
-    }
-    html += '<div class="btn-row"><button type="button" class="btn" data-act="close">닫기</button></div>';
-    openPanel(html, 'deck');
-  }
-
-  function recordsPanel() {
-    var hasRun = !!(S.run && S.run.phase !== 'dead' && S.run.phase !== 'victory');
-    openPanel(
-      '<div class="panel-head"><div class="panel-kicker">RECORDS</div>' +
-      '<h3 class="panel-title">기록</h3>' +
-      '<p class="panel-sub">이 기기에 저장된 원정 기록입니다.</p></div>' +
-      '<div class="result-rows">' +
-      '<div class="result-row"><span>최고 도달 층</span><b>' + (S.save.best || 0) + '층</b></div>' +
-      '<div class="result-row"><span>보스 격파</span><b>' + (S.save.wins || 0) + '회</b></div>' +
-      '<div class="result-row"><span>승천 단계</span><b>' + (S.save.asc || 0) + '</b></div>' +
-      '<div class="result-row"><span>진행 중인 원정</span><b>' + (hasRun ? S.run.floor + '층' : '없음') + '</b></div>' +
-      '</div>' +
-      '<div class="btn-row">' +
-      (hasRun ? '<button type="button" class="btn" data-act="deck">덱 보기</button>' : '') +
-      '<button type="button" class="btn btn-ghost" data-act="close">닫기</button></div>',
-      'records'
-    );
-  }
-
-  function confirmPanel() {
-    openPanel(
-      '<div class="panel-head"><div class="panel-kicker">NEW EXPEDITION</div>' +
-      '<h3 class="panel-title">새 원정</h3>' +
-      '<p class="panel-sub">진행 중인 원정을 버리고 처음부터 시작합니다.</p></div>' +
-      '<div class="result-rows">' +
-      '<div class="result-row"><span>현재</span><b>' + (S.run ? S.run.floor + '층' : '기록 없음') + '</b></div>' +
-      '<div class="result-row"><span>승천 단계</span><b>' + (S.save.asc || 0) + '</b></div>' +
-      '</div>' +
-      '<div class="btn-row"><button type="button" class="btn btn-ghost" data-act="close">돌아가기</button>' +
-      '<button type="button" class="btn btn-primary" data-act="new">시작</button></div>',
-      'confirm'
-    );
-  }
-
-  /* =====================================================================
-     8. 상태 동기화
-     ===================================================================== */
-  function sync(force) {
-    if (!S.run || S.home) { renderHome(); writeSave(); return; }
-    var run = S.run;
-    var ph = run.phase;
-
-    /* 기록 */
-    if (ph === 'dead') {
-      S.save.best = Math.max(S.save.best, run.floor);
-    }
-    if (ph === 'victory' && !run.counted) {
-      run.counted = true;
-      S.save.best = Math.max(S.save.best, run.floor);
-      S.save.wins += 1;
-      S.save.asc = Math.max(S.save.asc, run.asc + 1);
-      Snd.win();
-    }
-    if (ph === 'dead' && !run.counted) { run.counted = true; Snd.lose(); }
-
-    if (ph === 'battle') {
-      if (!S.modal || force) { closePanel(); }
-      renderBattle();
-    } else {
-      renderMap();
-      if (!S.modal || force) closePanel();
-      if (ph === 'reward') rewardPanel();
-      else if (ph === 'campfire') campfirePanel();
-      else if (ph === 'treasure') treasurePanel();
-      else if (ph === 'victory') victoryPanel();
-      else if (ph === 'dead') defeatPanel();
-    }
-    writeSave();
-  }
-
-  /* =====================================================================
-     9. 연출
-     ===================================================================== */
-  function floatAt(el, text, cls) {
-    if (!el) return;
-    var app = $('app').getBoundingClientRect();
-    var r = el.getBoundingClientRect();
-    var d = document.createElement('div');
-    d.className = 'floater' + (cls ? ' ' + cls : '');
-    d.textContent = text;
-    d.style.left = (r.left - app.left + r.width / 2) + 'px';
-    d.style.top = (r.top - app.top + r.height * 0.35) + 'px';
-    $('floaters').appendChild(d);
-    setTimeout(function () { d.remove(); }, 1000);
-  }
-
-  function flash() {
-    var f = document.createElement('div');
-    f.className = 'hitflash';
-    $('app').appendChild(f);
-    setTimeout(function () { f.remove(); }, 450);
-  }
-
-  function snapshot() {
-    var run = S.run, b = run && run.battle;
-    if (!b) return null;
-    return {
-      hp: run.hp, block: b.block,
-      hps: b.enemies.map(function (e) { return e.hp; }),
-      eblock: b.enemies.map(function (e) { return e.block; })
-    };
-  }
-
-  function showDiff(before) {
-    var run = S.run, b = run && run.battle;
-    if (!before || !b) return;
-    if (run.hp < before.hp) { floatAt($('battle-hp'), '-' + (before.hp - run.hp), ''); flash(); Snd.hit(); }
-    if (b.block > before.block) { floatAt($('energy'), '+' + (b.block - before.block) + ' 방어', 'is-block'); Snd.block(); }
-    b.enemies.forEach(function (e, i) {
-      if (before.hps[i] != null && e.hp < before.hps[i]) {
-        floatAt($('enemy-' + i), '-' + (before.hps[i] - e.hp), '');
-      }
-      if (before.eblock[i] != null && e.block > before.eblock[i]) {
-        floatAt($('enemy-' + i), '+' + (e.block - before.eblock[i]), 'is-block');
-      }
-    });
-  }
-
-  /* =====================================================================
-     10. 입력
-     ===================================================================== */
-  function onHandClick(ev) {
-    var el = ev.target.closest ? ev.target.closest('.card') : null;
-    if (!el) return;
-    var idx = parseInt(el.dataset.i, 10);
-    var run = S.run, b = run && run.battle;
-    if (!b || run.phase !== 'battle' || b.over) return;
+    var b = run.battle;
+    if (!b || run.phase !== 'battle' || S.busy) return;
     var card = b.hand[idx];
     if (!card) return;
     var def = C.cardDef(card.id);
+    if (!def) return;
     if (def.cost > b.energy) {
-      el.classList.add('is-deny');
       Snd.deny();
-      setTimeout(function () { el.classList.remove('is-deny'); }, 340);
+      var el = document.querySelector('#hand .card[data-hand="' + idx + '"]');
+      if (el) { el.classList.add('is-deny'); setTimeout(function () { el.classList.remove('is-deny'); }, 330); }
       return;
     }
-    var before = snapshot();
-    el.classList.add('is-playing');
+
+    var before = { hp: run.hp, enemies: b.enemies.map(function (e) { return e.hp; }) };
+    var levelBefore = run.level;
+    var res = C.playCard(run, idx, b.target);
+    if (!res.ok) { Snd.deny(); return; }
     Snd.card(def.type);
+    if (def.fx.some(function (f) { return f.k === 'block'; })) Snd.block();
+    if (def.fx.some(function (f) { return f.k === 'heal'; })) Snd.heal();
+    if (def.fx.some(function (f) { return f.k === 'poison' || f.k === 'poisonAll'; })) Snd.poison();
+    if (def.fx.some(function (f) { return f.k === 'gold'; })) Snd.coin();
+    if (run.level > levelBefore) { setTimeout(function () { Snd.levelup(); toast('레벨 업! Lv.' + run.level + ' · 최대 체력 +6'); }, 160); }
+
+    var after = { hp: run.hp, enemies: b.enemies.map(function (e) { return e.hp; }) };
+    var hand = $('hand');
+    if (hand) {
+      var el = hand.querySelector('.card[data-hand="' + idx + '"]');
+      if (el) el.classList.add('is-play');
+    }
+    S.hitFlash = true;
+    if (before.hp !== after.hp || after.enemies.some(function (v, i) { return v < before.enemies[i]; })) {
+      setTimeout(function () { Snd.hit(); }, 70);
+    }
+
     setTimeout(function () {
-      var res = C.playCard(run, idx, b.target);
-      if (!res.ok) { renderBattle(); return; }
-      renderBattle();
-      showDiff(before);
-      if (run.phase !== 'battle') {
-        setTimeout(function () { sync(); }, 260);
-      } else {
-        writeSave();
-      }
-    }, 110);
+      if (run.phase !== 'battle') { sync(); }
+      else renderBattle();
+      persistRun();
+    }, 170);
   }
 
-  function onEnemyClick(ev) {
-    var el = ev.target.closest ? ev.target.closest('.enemy') : null;
-    if (!el) return;
-    var b = S.run && S.run.battle;
-    if (!b) return;
-    var uid = parseInt(el.dataset.uid, 10);
-    var e = C.enemyByUid(b, uid);
-    if (!e || e.hp <= 0) return;
-    b.target = uid;
-    renderBattle();
-    Snd.blip(560, 0.06, 'triangle', 0.03);
-  }
-
-  function endTurn() {
-    var run = S.run, b = run && run.battle;
-    if (!b || run.phase !== 'battle' || b.over) return;
-    var btn = $('btn-end');
-    btn.disabled = true;
+  function endBattleTurn() {
+    var run = S.run;
+    if (!run.battle || S.busy) return;
+    S.busy = true;
     Snd.turn();
-    var before = snapshot();
+    var levelBefore = run.level;
+    C.endTurn(run);
+    if (run.level > levelBefore) { Snd.levelup(); toast('레벨 업! Lv.' + run.level + ' · 최대 체력 +6'); }
     setTimeout(function () {
-      C.endTurn(run);
-      showDiff(before);
-      if (run.phase === 'battle') {
-        renderBattle();
-        writeSave();
-      } else {
-        setTimeout(function () { sync(); }, 380);
-      }
-    }, 140);
+      S.busy = false;
+      sync();
+      if (run.phase === 'battle') { renderBattle(); Snd.draw(); }
+    }, 380);
   }
 
-  /* 패널 · 지도 클릭 위임 */
+  /* =====================================================================
+     8. 보상
+     ===================================================================== */
+  function renderReward() {
+    var run = S.run;
+    var r = run.reward;
+    if (!r) { sync(); return; }
+    $('reward-title').textContent = r.kind === 'elite' ? '정예 격파!' : '전투 승리!';
+    $('reward-gold').textContent = '보유 골드 ' + run.gold + ' G';
+    $('reward-cards').innerHTML = r.cards.map(function (id) {
+      markSeen('cards', id);
+      return cardHTML(id, { cls: 'big', rarity: true, attrs: 'data-reward="' + id + '"' });
+    }).join('');
+    $('btn-skip').hidden = false;
+  }
+
+  function takeReward(id) {
+    if (!S.run.reward || S.run.reward.cards.indexOf(id) < 0) return;
+    var name = C.cardName(id);
+    C.pickReward(S.run, id);
+    Snd.relic();
+    toast('«' + name + '» 덱에 추가');
+    sync();
+  }
+
+  /* =====================================================================
+     9. 캠프파이어 · 보물
+     ===================================================================== */
+  function renderCampfire() {
+    var run = S.run;
+    $('camp-art').innerHTML = A.campfire();
+    var heal = Math.round(run.maxHp * C.T.campHeal * (C.hasRelic(run, 'lantern') ? 1.5 : 1));
+    $('btn-camp-heal').innerHTML = '<b>휴식</b><span>최대 체력의 33% 회복 · +' + heal + ' (현재 ' + run.hp + '/' + run.maxHp + ')</span>';
+    $('btn-camp-up').innerHTML = '<b>단련</b><span>카드 1장을 강화합니다 (+)</span>';
+    var has = run.deck.some(function (id) { return !C.isPlus(id); });
+    $('btn-camp-up').disabled = !has;
+  }
+
+  function campUpgradeSheet() {
+    var run = S.run;
+    var html = '<p class="fine">강화할 카드를 고르세요. 카드마다 한 번만 강화할 수 있습니다.</p><div class="sheet-cards">';
+    var any = false;
+    run.deck.forEach(function (id, idx) {
+      if (C.isPlus(id)) return;
+      any = true;
+      html += cardHTML(id, { attrs: 'data-up="' + idx + '"', rarity: true });
+    });
+    html += '</div>';
+    if (!any) html = '<p class="fine">강화할 카드가 없습니다.</p>';
+    openSheet('카드 단련', html);
+  }
+
+  function renderTreasure() {
+    var run = S.run;
+    if (!run.treasure) { sync(); return; }
+    $('treasure-title').textContent = run.bossReward ? '보스 전리품' : '보물상자';
+    $('treasure-sub').textContent = run.bossReward ? '보스를 쓰러뜨리고 전리품을 골라 챙깁니다.' : '유물은 이번 원정 내내 효과를 냅니다.';
+    $('treasure-relics').innerHTML = run.treasure.map(function (id, idx) {
+      markSeen('relics', id);
+      return relicHTML(id, { button: true, attrs: 'data-relic="' + idx + '"' });
+    }).join('');
+    $('btn-treasure-leave').textContent = '골드 ' + (40 + (run.treasureGold || 0)) + ' G만 챙기고 떠나기';
+  }
+
+  function takeRelic(idx) {
+    var run = S.run;
+    var id = run.treasure && run.treasure[idx];
+    if (!id) return;
+    var name = C.RELICS[id].name;
+    C.takeRelic(run, idx);
+    Snd.relic();
+    toast('«' + name + '» 획득');
+    sync();
+  }
+
+  /* =====================================================================
+     10. 상점
+     ===================================================================== */
+  function renderShop() {
+    var run = S.run;
+    var shop = run.shop;
+    if (!shop) { sync(); return; }
+    $('shop-gold').textContent = run.gold + ' G';
+
+    $('shop-cards').innerHTML = shop.cards.map(function (c, idx) {
+      markSeen('cards', c.id);
+      var sold = c.sold;
+      var afford = run.gold >= c.price;
+      if (!sold) markSeen('cards', c.id);
+      return '<div class="shop-item' + (sold ? ' sold' : '') + '" style="flex:1 1 0;min-width:0;display:flex;flex-direction:column">' +
+        cardHTML(c.id, { cls: 'big', attrs: 'data-buy-card="' + idx + '"' + (!sold && !afford ? ' disabled' : '') }) +
+        '<div class="price-tag">' + (sold ? '판매됨' : c.price + ' G') + '</div></div>';
+    }).join('');
+
+    if (shop.relic) {
+      markSeen('relics', shop.relic.id);
+      $('shop-relic').innerHTML = relicHTML(shop.relic.id, {
+        button: true, price: shop.relic.price,
+        cls: (shop.relic.sold ? 'sold' : '') + (run.gold < shop.relic.price && !shop.relic.sold ? ' locked' : ''),
+        attrs: 'data-buy-relic="1"'
+      });
+    } else {
+      $('shop-relic').innerHTML = '<p class="fine">유물이 모두 팔렸습니다.</p>';
+    }
+
+    var svc = '';
+    svc += '<div class="svc-row"><b>회복 물약</b><span>최대 체력 30% 회복</span>' +
+      '<button class="btn btn-ghost" data-buy-heal="1" type="button"' + (shop.heal.sold || run.gold < shop.heal.price ? ' disabled' : '') + '>' +
+      (shop.heal.sold ? '판매됨' : shop.heal.price + ' G') + '</button></div>';
+    svc += '<div class="svc-row"><b>카드 제거</b><span>덱에서 1장 제거</span>' +
+      '<button class="btn btn-ghost" data-buy-remove="1" type="button"' + (shop.remove.sold || run.gold < shop.remove.price ? ' disabled' : '') + '>' +
+      (shop.remove.sold ? '판매됨' : shop.remove.price + ' G') + '</button></div>';
+    $('shop-services').innerHTML = svc;
+  }
+
+  function buyCard(idx) {
+    var res = C.shopBuy(S.run, 'card', idx);
+    if (!res.ok) { Snd.deny(); toast(res.reason === 'gold' ? '골드가 부족합니다' : '살 수 없습니다'); return; }
+    Snd.coin();
+    toast('«' + res.got + '» 구매');
+    renderShop();
+    persistRun();
+  }
+
+  function buyRelic() {
+    var res = C.shopBuy(S.run, 'relic');
+    if (!res.ok) { Snd.deny(); toast(res.reason === 'gold' ? '골드가 부족합니다' : '살 수 없습니다'); return; }
+    Snd.relic();
+    toast('«' + res.got + '» 구매');
+    renderShop();
+    persistRun();
+  }
+
+  function buyHeal() {
+    var res = C.shopBuy(S.run, 'heal');
+    if (!res.ok) { Snd.deny(); toast(res.reason === 'gold' ? '골드가 부족합니다' : '살 수 없습니다'); return; }
+    Snd.heal();
+    toast('체력 회복');
+    renderShop();
+    persistRun();
+  }
+
+  function removeSheet() {
+    var run = S.run;
+    var html = '<p class="fine">제거할 카드를 고르세요 · ' + run.shop.remove.price + ' G</p><div class="sheet-cards">';
+    run.deck.forEach(function (id, idx) {
+      html += cardHTML(id, { attrs: 'data-remove="' + idx + '"' });
+    });
+    html += '</div>';
+    openSheet('카드 제거', html);
+  }
+
+  /* =====================================================================
+     11. 이벤트
+     ===================================================================== */
+  function renderEvent() {
+    var run = S.run;
+    var ev = C.currentEvent(run);
+    if (!ev) { sync(); return; }
+    $('event-art').innerHTML = '<span class="medal pale">' + icon(ev.art) + '</span>';
+    $('event-title').textContent = ev.title;
+    $('event-text').textContent = ev.text;
+    var done = run.event && run.event.done;
+    $('event-choices').innerHTML = ev.choices.map(function (ch, idx) {
+      return '<button class="choice-btn" data-choice="' + idx + '" type="button"' + (done ? ' disabled' : '') + '>' +
+        '<b>' + ch.label + '</b>' + (ch.sub ? '<span>' + ch.sub + '</span>' : '') + '</button>';
+    }).join('');
+    var res = $('event-result');
+    res.hidden = !done;
+    res.textContent = run.event.result || '';
+    $('btn-event-leave').hidden = !done;
+    $('event-choices').style.opacity = done ? '.45' : '1';
+  }
+
+  function chooseEvent(idx) {
+    var res = C.eventChoice(S.run, idx);
+    if (!res) return;
+    Snd.click();
+    if (res.dead) {
+      Snd.lose();
+      setTimeout(function () { sync(); }, 600);
+      return;
+    }
+    if (res.lines.some(function (l) { return l.indexOf('유물') >= 0; })) Snd.relic();
+    else if (res.lines.some(function (l) { return l.indexOf('골드') >= 0; })) Snd.coin();
+    else Snd.heal();
+    renderEvent();
+    persistRun();
+  }
+
+  /* =====================================================================
+     12. 결과
+     ===================================================================== */
+  function finalize(kind) {
+    var run = S.run;
+    if (!run || run._finalized) return;
+    run._finalized = true;
+    var gained = run.floor * 15 + (kind === 'victory' ? 300 : 0);
+    S.meta.gold += gained;
+    S.meta.kills += run.stats.kills || 0;
+    S.meta.played += run.stats.played || 0;
+    S.meta.best = Math.max(S.meta.best || 0, Math.min(run.floor, C.T.floors));
+    if (run.endless) S.meta.bestAbyss = Math.max(S.meta.bestAbyss || 0, run.floor);
+    if (kind === 'victory') S.meta.victories++;
+    run.rewardGold = gained;
+    S.meta.run = null;
+    saveMeta();
+  }
+
+  function renderResult() {
+    var run = S.run;
+    var victory = run.phase === 'victory';
+    finalize(victory ? 'victory' : 'dead');
+    $('result-kicker').textContent = victory ? '던전 정복' : '원정 종료';
+    $('result-title').textContent = victory ? '고대 드래곤을 쓰러뜨렸다!' : '쓰러졌습니다';
+    $('result-sub').textContent = victory
+      ? '15층의 주인이 무너졌습니다. 이제 끝없이 이어지는 심연이 열립니다.'
+      : '어둠이 짙어집니다. 모은 금화로 모험가를 강화하고 다시 도전하세요.';
+    $('result-art').innerHTML = victory
+      ? '<span class="medal">' + A.monster('dragon') + '</span>'
+      : '<span class="medal">' + icon('skull') + '</span>';
+    $('result-stats').innerHTML =
+      '<span>도달 층 <b>' + run.floor + '층</b></span>' +
+      '<span>레벨 <b>Lv.' + run.level + '</b></span>' +
+      '<span>처치 <b>' + (run.stats.kills || 0) + '마리</b></span>' +
+      '<span>사용 카드 <b>' + (run.stats.played || 0) + '장</b></span>' +
+      '<span>덱 <b>' + run.deck.length + '장</b></span>' +
+      '<span>유물 <b>' + run.relics.length + '개</b></span>';
+    $('result-reward').textContent = '금화 +' + run.rewardGold + ' G 획득 (보유 ' + S.meta.gold + ' G)';
+    $('btn-result-abyss').hidden = !victory;
+    $('btn-result-home').textContent = victory ? '홈으로' : '홈으로';
+    if (victory) Snd.win(); else Snd.lose();
+  }
+
+  function goAbyss() {
+    if (!S.run) { backHome(); return; }
+    C.enterAbyss(S.run);
+    markSeen('enemies', 'troll');
+    toast('무한 심연 · 16층');
+    sync();
+  }
+
+  /* =====================================================================
+     13. 도감
+     ===================================================================== */
+  function renderCodex() {
+    var seen = S.meta.seen;
+    var body = $('codex-body');
+    var count = '';
+    if (S.codexTab === 'cards') {
+      var ids = C.CARD_IDS.slice().sort(function (a, b) {
+        var order = { attack: 0, defense: 1, skill: 2 };
+        return (order[C.CARDS[a].type] - order[C.CARDS[b].type]) || (C.CARDS[a].cost - C.CARDS[b].cost);
+      });
+      count = seen.cards.length + '/' + C.CARD_IDS.length;
+      var html = '';
+      var lastType = '';
+      ids.forEach(function (id) {
+        var d = C.cardDef(id);
+        var got = seen.cards.indexOf(id) >= 0;
+        if (d.type !== lastType) {
+          if (lastType) html += '</div>';
+          lastType = d.type;
+          html += '<div class="type-head">' + C.TYPE_LABEL[d.type] + '</div><div class="codex-body">';
+        }
+        html += '<div class="codex-item' + (got ? '' : ' locked') + '">' +
+          '<span class="cx-art">' + icon(got ? d.art : 'lock') + '</span>' +
+          '<span class="cx-name">' + (got ? d.name : '???') + '</span>' +
+          '<span class="cx-sub">' + (got ? d.cost + '코 · ' + C.effectText(d.fx, d.exhaust) : d.cost + '코 · 미발견') + '</span></div>';
+      });
+      if (lastType) html += '</div>';
+      body.className = 'codex-wrap';
+      body.innerHTML = html;
+    } else if (S.codexTab === 'relics') {
+      count = seen.relics.length + '/' + C.RELIC_IDS.length;
+      body.className = 'codex-body';
+      body.innerHTML = C.RELIC_IDS.map(function (id) {
+        var got = seen.relics.indexOf(id) >= 0;
+        var r = C.RELICS[id];
+        return '<div class="codex-item codex-relic' + (got ? '' : ' locked') + '">' +
+          '<span class="cx-art">' + icon(got ? r.art : 'lock') + '</span>' +
+          '<span class="cx-name">' + (got ? r.name : '???') + '</span>' +
+          '<span class="cx-sub">' + (got ? r.desc : '미발견') + '</span></div>';
+      }).join('');
+    } else {
+      count = seen.enemies.length + '/' + C.ENEMY_IDS.length;
+      body.className = 'codex-body';
+      body.innerHTML = C.ENEMY_IDS.map(function (id) {
+        var got = seen.enemies.indexOf(id) >= 0;
+        var e = C.ENEMIES[id];
+        return '<div class="codex-item' + (got ? '' : ' locked') + '">' +
+          '<span class="cx-art">' + icon(got ? 'skull' : 'lock') + '</span>' +
+          '<span class="cx-name">' + (got ? e.name : '???') + '</span>' +
+          '<span class="cx-sub">' + (got ? '체력 ' + e.hp + (e.boss ? ' · 보스' : e.elite ? ' · 정예' : '') : '미발견') + '</span></div>';
+      }).join('');
+    }
+    $('codex-count').textContent = count;
+  }
+
+  /* =====================================================================
+     14. 기록
+     ===================================================================== */
+  function renderRecords() {
+    var m = S.meta;
+    var rows = [
+      ['최고 도달 층', (m.best || 0) + '층'],
+      ['무한 심연 최고', m.bestAbyss ? m.bestAbyss + '층' : '—'],
+      ['보스 격파(클리어)', (m.victories || 0) + '회'],
+      ['총 원정', (m.runs || 0) + '회'],
+      ['처치한 몬스터', (m.kills || 0) + '마리'],
+      ['사용한 카드', (m.played || 0) + '장'],
+      ['보유 금화', (m.gold || 0) + ' G'],
+      ['해금한 직업', C.CLASS_IDS.filter(function (id) { return m.unlocked[id]; }).length + ' / 3']
+    ];
+    $('records-body').innerHTML = rows.map(function (r) {
+      return '<div class="rec-row"><span>' + r[0] + '</span><b>' + r[1] + '</b></div>';
+    }).join('');
+  }
+
+  /* =====================================================================
+     15. 모험가 강화
+     ===================================================================== */
+  function renderUpgrade() {
+    $('up-gold').textContent = S.meta.gold.toLocaleString('ko-KR') + ' G';
+    var html = '';
+    Object.keys(C.META_UPGRADES).forEach(function (key) {
+      var u = C.META_UPGRADES[key];
+      var lv = S.meta.up[key] || 0;
+      var cost = C.upgradeCost(key, lv);
+      var max = lv >= u.max;
+      var afford = !max && S.meta.gold >= cost;
+      var pips = '';
+      for (var i = 0; i < u.max; i++) pips += (i < lv ? '●' : '○');
+      html += '<div class="up-row">' +
+        '<div class="up-head"><b>' + u.name + '</b><span class="up-lv">' + pips + '</span></div>' +
+        '<div class="up-desc">' + u.desc + ' · 현재 ' + (key === 'relic' ? (lv ? '1개' : '없음') : '+' + (key === 'hp' ? lv * 5 : lv * 40)) + '</div>' +
+        (max
+          ? '<button class="btn max" type="button" disabled>최대 레벨</button>'
+          : '<button class="btn ' + (afford ? 'btn-primary' : 'btn-ghost') + '" data-upgrade="' + key + '" type="button"' + (afford ? '' : ' disabled') + '>금화 ' + cost + ' G로 강화</button>') +
+        '</div>';
+    });
+    $('upgrade-list').innerHTML = html;
+  }
+
+  function buyUpgrade(key) {
+    var u = C.META_UPGRADES[key];
+    var lv = S.meta.up[key] || 0;
+    var cost = C.upgradeCost(key, lv);
+    if (cost == null) return;
+    if (S.meta.gold < cost) { Snd.deny(); toast('금화가 부족합니다'); return; }
+    S.meta.gold -= cost;
+    S.meta.up[key] = lv + 1;
+    Snd.levelup();
+    saveMeta();
+    renderUpgrade();
+    toast(u.name + ' 강화!');
+  }
+
+  /* =====================================================================
+     16. 오버레이
+     ===================================================================== */
+  function openSheet(title, html) {
+    $('sheet-title').textContent = title;
+    $('sheet-body').innerHTML = html;
+    $('overlay').hidden = false;
+  }
+
+  function closeSheet() {
+    $('overlay').hidden = true;
+  }
+
+  function deckSheet() {
+    var run = S.run;
+    if (!run) return;
+    var counts = {};
+    run.deck.forEach(function (id) { counts[id] = (counts[id] || 0) + 1; });
+    var order = ['attack', 'defense', 'skill'];
+    var html = '';
+    order.forEach(function (t) {
+      var ids = Object.keys(counts).filter(function (id) { return C.cardDef(id).type === t; });
+      if (!ids.length) return;
+      html += '<div class="type-head">' + C.TYPE_LABEL[t] + '</div><div class="sheet-cards">';
+      ids.forEach(function (id) {
+        html += cardHTML(id, { rarity: true, attrs: 'data-noop="1"' });
+      });
+      html += '</div>';
+    });
+    html += '<p class="fine">덱 ' + run.deck.length + '장 · 카드를 탭해도 사용되지 않습니다.</p>';
+    openSheet('덱 (' + run.deck.length + '장)', html);
+  }
+
+  function relicsSheet() {
+    var run = S.run;
+    if (!run) return;
+    var html = '<div class="sheet-relic">';
+    if (!run.relics.length) html += '<p class="fine">아직 유물이 없습니다. 보물상자나 상점에서 얻을 수 있습니다.</p>';
+    run.relics.forEach(function (id) { html += relicHTML(id); });
+    html += '</div>';
+    openSheet('유물 (' + run.relics.length + ')', html);
+  }
+
+  function helpSheet() {
+    openSheet('도움말', '<div class="help-list">' +
+      '<b>1. 갈림길</b> — 매 층 세 장의 던전 카드 중 한 장을 탭해 들어갑니다.<br>' +
+      '<b>2. 전투</b> — 아래 손패 카드를 탭하면 바로 발동. 위로 살짝 밀어도 됩니다.<br>' +
+      '<b>3. 에너지</b> — 매 턴 <span class="hl">3</span>. 카드 왼쪽 위 숫자만큼 소모하고 남으면 사라집니다.<br>' +
+      '<b>4. 적 의도</b> — 몬스터 머리 위 칩이 다음 행동입니다. ⚔피해 · 🛡방어 · ☠독 · ▲강화 · ▼약화.<br>' +
+      '<b>5. 대상</b> — 적을 탭해 대상을 바꿉니다.<br>' +
+      '<b>6. 방어도</b> — 내 턴이 시작되면 사라집니다. 턴 종료 전에 미리 쌓으세요.<br>' +
+      '<b>7. 성장</b> — 카드 보상·유물·캠프 강화로 덱을 만듭니다. 5·10층 중간보스, 15층 고대 드래곤.<br>' +
+      '<b>8. 심연</b> — 15층을 깨면 끝없이 이어지는 무한 심연이 열립니다.' +
+      '</div>');
+  }
+
+  /* =====================================================================
+     17. 입력 연결
+     ===================================================================== */
   function bind() {
-    $('btn-start').addEventListener('click', function () {
-      Snd.ensure();
-      if (S.run && S.run.phase !== 'dead' && S.run.phase !== 'victory') confirmPanel();
-      else startNewRun();
-    });
-    $('btn-continue').addEventListener('click', function () { Snd.ensure(); continueRun(); });
-    $('btn-help').addEventListener('click', helpPanel);
-    $('btn-records').addEventListener('click', recordsPanel);
+    $('btn-start').addEventListener('click', function () { Snd.click(); showClasses(); });
+    $('btn-continue').addEventListener('click', function () { Snd.click(); continueRun(); });
+    $('btn-codex').addEventListener('click', function () { Snd.click(); renderCodex(); show('codex'); });
+    $('btn-upgrade').addEventListener('click', function () { Snd.click(); renderUpgrade(); show('upgrade'); });
+    $('btn-help').addEventListener('click', function () { Snd.click(); helpSheet(); });
+    $('btn-records').addEventListener('click', function () { Snd.click(); renderRecords(); show('records'); });
     $('btn-sound').addEventListener('click', function () {
-      Snd.on = !Snd.on;
-      S.save.muted = !Snd.on;
-      $('btn-sound').classList.toggle('is-off', !Snd.on);
-      $('btn-sound').textContent = Snd.on ? '♪' : '×';
-      if (Snd.on) Snd.blip(760, 0.1, 'triangle', 0.06);
-      writeSave();
+      S.meta.muted = !S.meta.muted;
+      Snd.on = !S.meta.muted;
+      saveMeta();
+      renderHome();
+      if (!S.meta.muted) Snd.click();
     });
 
-    $('btn-map-help').addEventListener('click', helpPanel);
-    $('btn-map-home').addEventListener('click', goHome);
-    $('btn-map-deck').addEventListener('click', deckPanel);
-    $('btn-battle-help').addEventListener('click', helpPanel);
-
-    $('room-choice').addEventListener('click', function (ev) {
-      var el = ev.target.closest ? ev.target.closest('[data-room]') : null;
-      if (!el) return;
-      var t = el.dataset.room;
-      Snd.ensure();
-      Snd.turn();
-      if (C.enterRoom(S.run, t)) sync();
+    document.querySelectorAll('[data-act="home"]').forEach(function (b) {
+      b.addEventListener('click', function () { Snd.click(); backHome(); });
+    });
+    document.querySelectorAll('[data-act="close"]').forEach(function (b) {
+      b.addEventListener('click', function () { Snd.click(); closeSheet(); });
+    });
+    $('overlay').addEventListener('click', function (e) {
+      if (e.target === $('overlay')) closeSheet();
     });
 
-    $('hand').addEventListener('click', onHandClick);
-    $('enemies').addEventListener('click', onEnemyClick);
-    $('btn-end').addEventListener('click', endTurn);
+    $('class-list').addEventListener('click', function (e) {
+      var start = e.target.closest('[data-class]');
+      var unlock = e.target.closest('[data-unlock]');
+      if (start) { startRun(start.getAttribute('data-class')); }
+      else if (unlock) { tryUnlock(unlock.getAttribute('data-unlock')); }
+    });
 
-    $('panel').addEventListener('click', function (ev) {
-      var el = ev.target.closest ? ev.target.closest('[data-act]') : null;
+    $('map-cards').addEventListener('click', function (e) {
+      var card = e.target.closest('[data-room]');
+      if (card) enterRoom(card.getAttribute('data-room'));
+    });
+    $('btn-map-deck').addEventListener('click', function () { Snd.click(); deckSheet(); });
+    $('btn-map-relics').addEventListener('click', function () { Snd.click(); relicsSheet(); });
+    $('btn-map-help').addEventListener('click', function () { Snd.click(); helpSheet(); });
+    $('btn-map-home').addEventListener('click', function () { Snd.click(); backHome(); });
+
+    /* 전투 손패: 탭 + 위로 드래그 */
+    var hand = $('hand');
+    hand.addEventListener('pointerdown', function (e) {
+      var el = e.target.closest('.card');
       if (!el) return;
-      var act = el.dataset.act;
+      S.drag = { x: e.clientX, y: e.clientY, idx: parseInt(el.getAttribute('data-hand'), 10) };
+    });
+    hand.addEventListener('pointerup', function (e) {
+      if (!S.drag) return;
+      var d = S.drag;
+      S.drag = null;
+      if (d.y - e.clientY > 26) {
+        S.suppressClick = true;
+        playHandIndex(d.idx);
+      }
+    });
+    hand.addEventListener('pointercancel', function () { S.drag = null; });
+    hand.addEventListener('click', function (e) {
+      if (S.suppressClick) { S.suppressClick = false; return; }
+      var el = e.target.closest('.card');
+      if (!el) return;
+      playHandIndex(parseInt(el.getAttribute('data-hand'), 10));
+    });
+    $('enemy-zone').addEventListener('click', function (e) {
+      var el = e.target.closest('[data-enemy]');
+      if (!el || !S.run || !S.run.battle) return;
+      S.run.battle.target = parseInt(el.getAttribute('data-enemy'), 10);
+      Snd.click();
+      renderBattle();
+    });
+    $('btn-end').addEventListener('click', endBattleTurn);
+
+    $('reward-cards').addEventListener('click', function (e) {
+      var el = e.target.closest('[data-reward]');
+      if (el) takeReward(el.getAttribute('data-reward'));
+    });
+    $('btn-skip').addEventListener('click', function () { Snd.click(); C.skipReward(S.run); sync(); });
+
+    $('btn-camp-heal').addEventListener('click', function () {
       var run = S.run;
-      Snd.ensure();
-      if (act === 'close') { closePanel(); if (!S.modal) sync(true); return; }
-      if (act === 'help') { helpPanel(); return; }
-      if (act === 'deck') { deckPanel(); return; }
-      if (act === 'new') { startNewRun(); return; }
-      if (act === 'home') { goHome(); return; }
-      if (!run) return;
+      var amt = Math.round(run.maxHp * C.T.campHeal * (C.hasRelic(run, 'lantern') ? 1.5 : 1));
+      C.campHeal(run); Snd.heal(); toast('체력 +' + amt); sync();
+    });
+    $('btn-camp-up').addEventListener('click', function () { Snd.click(); campUpgradeSheet(); });
+    $('btn-camp-leave').addEventListener('click', function () { Snd.click(); C.campLeave(S.run); sync(); });
 
-      if (act === 'pick') { C.pickReward(run, el.dataset.id); Snd.coin(); closePanel(); sync(); }
-      else if (act === 'skip') { C.skipReward(run); closePanel(); sync(); }
-      else if (act === 'camp-heal') { C.campHeal(run); Snd.heal(); closePanel(); sync(); }
-      else if (act === 'camp-up') { upgradePanel(); }
-      else if (act === 'campfire') { campfirePanel(); }
-      else if (act === 'camp-leave') { C.campLeave(run); closePanel(); sync(); }
-      else if (act === 'upgrade') {
-        if (C.campUpgrade(run, parseInt(el.dataset.i, 10))) { Snd.blip(880, 0.2, 'triangle', 0.06, 1200); closePanel(); sync(); }
+    $('sheet-body').addEventListener('click', function (e) {
+      var up = e.target.closest('[data-up]');
+      if (up) {
+        var idx = parseInt(up.getAttribute('data-up'), 10);
+        var run = S.run;
+        var name = C.cardName(run.deck[idx]);
+        C.campUpgrade(run, idx);
+        Snd.relic();
+        closeSheet();
+        toast('«' + name + '» 강화');
+        sync();
+        return;
       }
-      else if (act === 'relic') {
-        if (C.takeRelic(run, parseInt(el.dataset.i, 10))) { Snd.coin(); closePanel(); sync(); }
+      var resetYes = e.target.closest('[data-reset-yes]');
+      if (resetYes) {
+        S.meta = freshMeta();
+        S.run = null;
+        saveMeta();
+        closeSheet();
+        renderHome();
+        show('home');
+        toast('기록을 초기화했습니다');
+        return;
       }
-      else if (act === 'treasure-gold') { C.leaveTreasure(run); Snd.coin(); closePanel(); sync(); }
-      else if (act === 'abyss') { C.enterAbyss(run); closePanel(); Snd.turn(); sync(); }
-      else if (act === 'restart') { startNewRun(); }
+      var rm = e.target.closest('[data-remove]');
+      if (rm) {
+        var idx2 = parseInt(rm.getAttribute('data-remove'), 10);
+        var res = C.shopBuy(S.run, 'remove', idx2);
+        if (!res.ok) { Snd.deny(); toast('제거할 수 없습니다'); return; }
+        Snd.coin();
+        closeSheet();
+        toast(res.got);
+        renderShop();
+        persistRun();
+      }
     });
 
-    document.addEventListener('pointerdown', function () { Snd.ensure(); }, { once: true });
+    $('treasure-relics').addEventListener('click', function (e) {
+      var el = e.target.closest('[data-relic]');
+      if (el) takeRelic(parseInt(el.getAttribute('data-relic'), 10));
+    });
+    $('btn-treasure-leave').addEventListener('click', function () { Snd.coin(); C.leaveTreasure(S.run); sync(); });
+
+    $('shop-cards').addEventListener('click', function (e) {
+      var el = e.target.closest('[data-buy-card]');
+      if (el) buyCard(parseInt(el.getAttribute('data-buy-card'), 10));
+    });
+    $('shop-relic').addEventListener('click', function (e) {
+      if (e.target.closest('[data-buy-relic]')) buyRelic();
+    });
+    $('shop-services').addEventListener('click', function (e) {
+      if (e.target.closest('[data-buy-heal]')) buyHeal();
+      else if (e.target.closest('[data-buy-remove]')) { Snd.click(); removeSheet(); }
+    });
+    $('btn-shop-leave').addEventListener('click', function () { Snd.click(); C.shopLeave(S.run); sync(); });
+
+    $('event-choices').addEventListener('click', function (e) {
+      var el = e.target.closest('[data-choice]');
+      if (el) chooseEvent(parseInt(el.getAttribute('data-choice'), 10));
+    });
+    $('btn-event-leave').addEventListener('click', function () { Snd.click(); C.eventLeave(S.run); sync(); });
+
+    $('btn-result-abyss').addEventListener('click', goAbyss);
+    $('btn-result-home').addEventListener('click', backHome);
+
+    $('codex-tabs').addEventListener('click', function (e) {
+      var tab = e.target.closest('[data-tab]');
+      if (!tab) return;
+      S.codexTab = tab.getAttribute('data-tab');
+      document.querySelectorAll('#codex-tabs .tab').forEach(function (t) {
+        t.classList.toggle('is-on', t === tab);
+      });
+      Snd.click();
+      renderCodex();
+    });
+    $('btn-reset').addEventListener('click', function () {
+      openSheet('기록 초기화', '<p class="help-list">모든 기록과 해금, 금화가 사라집니다. 되돌릴 수 없습니다.</p>' +
+        '<button class="btn danger" data-reset-yes="1" type="button" style="margin-top:10px">정말 초기화합니다</button>');
+    });
+
+    $('upgrade-list').addEventListener('click', function (e) {
+      var el = e.target.closest('[data-upgrade]');
+      if (el) buyUpgrade(el.getAttribute('data-upgrade'));
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeSheet();
+    });
   }
 
   /* =====================================================================
-     11. 시작
+     18. 부팅 · 테스트 훅
      ===================================================================== */
-  readSave();
-  var heroFrame = $('hero-frame');
-  if (heroFrame) heroFrame.insertAdjacentHTML('afterbegin', heroCardSVG());
-  if (S.save.run && S.save.run.phase && S.save.run.phase !== 'dead' && S.save.run.phase !== 'victory') {
-    S.run = S.save.run;
-    if (!S.run.stats) S.run.stats = { battles: 0, kills: 0, played: 0, dmg: 0, turns: 0 };
+  function boot() {
+    loadMeta();
+    $('hero-frame').innerHTML = '<span class="hero-corner tl"></span><span class="hero-corner tr"></span><span class="hero-corner bl"></span><span class="hero-corner br"></span>' + A.heroCard();
+    bind();
+    renderHome();
+    show('home');
+    if (S.meta.muted) Snd.on = false;
   }
-  bind();
-  renderHome();
 
-  /* =====================================================================
-     12. 테스트 훅 (자동 검증용 · UI에는 영향 없음)
-     ===================================================================== */
-  window.CARD_DUNGEON_TEST = {
-    start: function (seed, asc) {
-      S.run = C.newRun(seed == null ? 12345 : seed, asc || 0);
-      S.home = false;
-      S.modal = null;
-      closePanel();
-      sync();
-      return S.run;
-    },
-    startBattle: function (kind, floor) {
-      if (!S.run) this.start(12345, 0);
-      S.run.floor = floor || 1;
-      S.run.phase = 'map';
-      S.run.rooms = [kind];
-      S.home = false;
-      S.modal = null;
-      C.enterRoom(S.run, kind);
-      sync();
-      return S.run.battle;
-    },
-    setRun: function (run) { S.run = run; S.home = false; S.modal = null; sync(); },
-    run: function () { return S.run; },
+  window.CD_TEST = {
     state: function () {
-      var r = S.run;
-      if (!r) return null;
-      var b = r.battle;
+      if (!S.run) return null;
+      var b = S.run.battle;
       return {
-        phase: r.phase, floor: r.floor, hp: r.hp, maxHp: r.maxHp, gold: r.gold,
-        deck: r.deck.slice(), relics: r.relics.slice(), rooms: (r.rooms || []).slice(),
-        endless: r.endless, asc: r.asc,
+        phase: S.run.phase, floor: S.run.floor, hp: S.run.hp, maxHp: S.run.maxHp,
+        gold: S.run.gold, level: S.run.level, xp: S.run.xp, cls: S.run.cls,
+        relics: S.run.relics.slice(), deck: S.run.deck.slice(), endless: S.run.endless,
+        rooms: (S.run.rooms || []).slice(),
         battle: b ? {
-          turn: b.turn, energy: b.energy, block: b.block, strength: b.strength,
-          weak: b.weak, poison: b.poison, over: b.over, won: b.won, gold: b.gold,
+          turn: b.turn, energy: b.energy, maxEnergy: b.maxEnergy, block: b.block,
           hand: b.hand.map(function (c) { return c.id; }),
-          drawPile: b.drawPile.slice(), discard: b.discard.slice(),
-          enemies: b.enemies.map(function (e) {
-            return { uid: e.uid, name: e.name, hp: e.hp, maxHp: e.maxHp, block: e.block,
-              poison: e.poison, weak: e.weak, vuln: e.vuln, intent: e.intent, art: e.art };
-          })
+          draw: b.drawPile.length, discard: b.discard.length,
+          over: b.over, won: b.won, target: b.target,
+          enemies: b.enemies.map(function (e) { return { kind: e.kind, name: e.name, hp: e.hp, maxHp: e.maxHp, block: e.block, intent: e.intent, poison: e.poison, boss: e.boss }; })
         } : null
       };
     },
-    play: function (i, uid) {
-      var before = snapshot();
-      var res = C.playCard(S.run, i, uid);
-      if (S.run.phase === 'battle') renderBattle(); else sync();
-      showDiff(before);
-      return res;
-    },
-    endTurn: function (force) {
-      var before = snapshot();
-      C.endTurn(S.run);
-      if (S.run.phase === 'battle') renderBattle(); else sync();
-      showDiff(before);
-      return true;
-    },
-    enter: function (type) {
-      var ok = C.enterRoom(S.run, type);
-      sync();
-      return ok;
-    },
     screen: function () { return S.screen; },
-    panelOpen: function () { return !$('overlay').hidden; },
-    panelText: function () { return $('panel').innerText || ''; },
-    cardRects: function () {
-      var out = [];
-      document.querySelectorAll('#hand .card').forEach(function (el) {
-        var r = el.getBoundingClientRect();
-        out.push({ x: r.x, y: r.y, w: r.width, h: r.height, id: el.id });
-      });
-      return out;
-    },
-    enemyRects: function () {
-      var out = [];
-      document.querySelectorAll('.enemy').forEach(function (el) {
-        var r = el.getBoundingClientRect();
-        out.push({ x: r.x, y: r.y, w: r.width, h: r.height, uid: el.dataset.uid });
-      });
-      return out;
-    },
-    win: function () {
-      if (S.run && S.run.battle) C.winBattle(S.run, S.run.battle);
+    meta: function () { return S.meta; },
+    start: function (cls, seed) { S.run = C.newRun({ cls: cls || 'adventurer', seed: seed || 7, meta: S.meta }); sync(); return S.run; },
+    enter: function (type) { enterRoom(type); },
+    battle: function (kind, floor, seed) {
+      if (!S.run) S.run = C.newRun({ cls: 'adventurer', seed: seed || 7, meta: S.meta });
+      if (floor) { S.run.floor = floor; S.run.rooms = C.roomsFor(S.run, floor); }
+      C.startBattle(S.run, kind || 'battle');
+      S.run.battle.enemies.forEach(function (e) { markSeen('enemies', e.kind); });
       sync();
-      return S.run.phase;
+      return S.run.battle;
     },
-    room: function (type, floor) {
-      if (!S.run) this.start(12345, 0);
-      S.run.floor = floor || 3;
-      S.run.phase = 'map';
-      S.run.rooms = [type];
-      S.home = false;
-      S.modal = null;
-      C.enterRoom(S.run, type);
-      sync();
-      return S.run.phase;
-    },
-    forceWin: function () {
-      var b = S.run.battle;
-      b.enemies.forEach(function (e) { e.hp = 0; });
-      b.over = true;
-      return true;
-    }
+    play: function (idx) { playHandIndex(idx); },
+    endTurn: function () { endBattleTurn(); },
+    give: function (id) { if (S.run) { S.run.deck.push(id); } },
+    damage: function (hp) { if (S.run && S.run.battle) { S.run.battle.enemies.forEach(function (e) { e.hp = Math.min(e.hp, hp); if (e.hp <= 0) { e.hp = 1; } }); } },
+    setHp: function (hp) { if (S.run) S.run.hp = Math.min(S.run.maxHp, hp); },
+    openSheet: openSheet,
+    closeSheet: closeSheet,
+    sheetOpen: function () { return !$('overlay').hidden; },
+    panelText: function () { return $('sheet-body').textContent || ''; },
+    save: function () { saveMeta(); },
+    fresh: function () { S.meta = freshMeta(); saveMeta(); },
+    render: function () { sync(); },
+    home: function () { backHome(); },
+    showCodex: function (tab) { S.codexTab = tab || 'cards'; renderCodex(); show('codex'); },
+    showRecords: function () { renderRecords(); show('records'); },
+    showUpgrade: function () { renderUpgrade(); show('upgrade'); },
+    showClasses: function () { showClasses(); },
+    continueRun: function () { continueRun(); },
+    run: function () { return S.run; },
+    show: function (name) { show(name); },
+    CORE: C
   };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
 })();
