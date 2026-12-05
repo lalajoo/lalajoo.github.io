@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#fffdf7"/>
+      <stop offset="1" stop-color="#f3ebdc"/>
+    </linearGradient>
+    <clipPath id="round">
+      <rect width="1024" height="1024" rx="230"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#round)">
+    <rect width="1024" height="1024" fill="url(#bg)"/>
+    <circle cx="850" cy="200" r="140" fill="#eaf1df"/>
+    <circle cx="140" cy="880" r="110" fill="#eaf1df"/>
+
+    <!-- 스카이 블루 노선 -->
+    <path d="M470 600 H 790" fill="none" stroke="#fffdf8" stroke-width="96" stroke-linecap="round"/>
+    <path d="M470 600 H 790" fill="none" stroke="#5aa9dd" stroke-width="60" stroke-linecap="round"/>
+
+    <!-- 코랄 노선 -->
+    <path d="M250 790 V 585 H 470 V 330 H 790" fill="none" stroke="#fffdf8" stroke-width="110"
+          stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M250 790 V 585 H 470 V 330 H 790" fill="none" stroke="#e8755f" stroke-width="72"
+          stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- 열차 -->
+    <g transform="translate(250 690) rotate(90)">
+      <rect x="-60" y="-33" width="120" height="66" rx="24" fill="#fffdf8" stroke="#e8755f" stroke-width="12"/>
+      <rect x="-60" y="-33" width="120" height="23" rx="11" fill="#e8755f"/>
+      <rect x="-34" y="-3" width="21" height="25" rx="8" fill="#d8d1c1"/>
+      <rect x="-5" y="-3" width="21" height="25" rx="8" fill="#d8d1c1"/>
+      <rect x="24" y="-3" width="21" height="25" rx="8" fill="#d8d1c1"/>
+    </g>
+
+    <!-- 역 -->
+    <circle cx="250" cy="790" r="60" fill="#fffdf8" stroke="#3f4348" stroke-width="18"/>
+    <path d="M470 266 L 536 378 L 404 378 Z" fill="#fffdf8" stroke="#3f4348" stroke-width="18" stroke-linejoin="round"/>
+    <rect x="730" y="270" width="120" height="120" rx="18" fill="#fffdf8" stroke="#3f4348" stroke-width="18"/>
+    <path d="M790 522 L 856 600 L 790 678 L 724 600 Z" fill="#fffdf8" stroke="#3f4348" stroke-width="16" stroke-linejoin="round"/>
+    <circle cx="470" cy="600" r="46" fill="#fffdf8" stroke="#3f4348" stroke-width="16"/>
+  </g>
+</svg>
