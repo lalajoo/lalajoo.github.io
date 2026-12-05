@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#fdf6e8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="싹둑 50:50">
+<meta name="description" content="싹둑 50:50 — 도형을 한 번 그어 정확히 반으로 나누는 크래프트 감성 미니게임">
+<title>싹둑 50:50 · 도형을 반으로 자르는 게임</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ============================ 홈 ============================ -->
+  <section id="screen-home" class="screen is-active">
+    <div class="home-top">
+      <span class="brand">청솔제이</span>
+      <button id="btn-sound" class="icon-btn" aria-label="소리 켜기/끄기"><span id="btn-sound-icon">🔊</span></button>
+    </div>
+
+    <div class="home-art" aria-hidden="true">
+      <svg viewBox="0 0 200 200" class="art-svg">
+        <defs>
+          <linearGradient id="artG1" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#bfe8cf"/><stop offset="1" stop-color="#8fd7b0"/>
+          </linearGradient>
+          <linearGradient id="artG2" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ffd9c2"/><stop offset="1" stop-color="#ffb894"/>
+          </linearGradient>
+        </defs>
+        <rect x="14" y="16" width="172" height="168" rx="20" fill="#fffdf6" stroke="#e7d8bd" stroke-width="2" stroke-dasharray="8 7"/>
+        <path d="M32 98 L96 92 L96 168 L32 168 Z" fill="url(#artG1)" stroke="#5f9f7d" stroke-width="3.4" stroke-linejoin="round"/>
+        <path d="M104 92 L168 98 L168 168 L104 168 Z" fill="url(#artG2)" stroke="#d08767" stroke-width="3.4" stroke-linejoin="round"/>
+        <text x="64" y="142" text-anchor="middle" font-size="23" font-weight="800" fill="#3f7a5e">50%</text>
+        <text x="136" y="142" text-anchor="middle" font-size="23" font-weight="800" fill="#ab6649">50%</text>
+        <path d="M100 40 L100 178" stroke="#ff8f6b" stroke-width="3" stroke-dasharray="9 8" stroke-linecap="round"/>
+        <g transform="translate(100,44) rotate(-16)">
+          <text x="0" y="0" text-anchor="middle" font-size="30">✂️</text>
+        </g>
+        <g fill="#ffcf4d" opacity="0.95">
+          <circle cx="52" cy="66" r="3.2"/>
+          <circle cx="148" cy="58" r="2.6"/>
+          <circle cx="152" cy="126" r="2.8"/>
+          <circle cx="46" cy="152" r="2.2"/>
+        </g>
+      </svg>
+    </div>
+
+    <h1 class="title">싹둑 <span class="title-num">50:50</span></h1>
+    <p class="tagline">한 번 그어, 딱 반으로</p>
+
+    <div class="home-btns">
+      <button id="btn-play" class="btn btn-main">스테이지 시작</button>
+      <div class="home-row">
+        <button id="btn-stages" class="btn btn-sub">스테이지 선택</button>
+        <button id="btn-challenge" class="btn btn-sub btn-accent">무한 챌린지</button>
+      </div>
+    </div>
+
+    <div class="home-foot">
+      <span id="home-stars" class="star-total">★ 0 / 108</span>
+      <button id="btn-help" class="text-btn">게임 방법</button>
+    </div>
+  </section>
+
+  <!-- ========================== 스테이지 ========================== -->
+  <section id="screen-stages" class="screen">
+    <div class="page-top">
+      <button id="btn-back-stages" class="icon-btn" aria-label="뒤로">←</button>
+      <div class="page-title">스테이지</div>
+      <span id="stages-stars" class="star-total small">★ 0 / 108</span>
+    </div>
+    <div class="stage-scroll">
+      <div id="stage-grid" class="stage-grid"></div>
+    </div>
+  </section>
+
+  <!-- ============================ 플레이 ============================ -->
+  <section id="screen-play" class="screen">
+    <div class="play-hud">
+      <button id="btn-back" class="icon-btn" aria-label="그만두기">←</button>
+      <div class="hud-center">
+        <div id="hud-mode" class="hud-mode">STAGE 01</div>
+        <div id="hud-target" class="hud-target">목표 50 : 50</div>
+      </div>
+      <div class="hud-right">
+        <div id="hud-hearts" class="hearts" hidden></div>
+        <div id="hud-score" class="score-chip" hidden>0</div>
+        <button id="btn-sound2" class="icon-btn small" aria-label="소리"><span id="btn-sound-icon2">🔊</span></button>
+      </div>
+    </div>
+
+    <div class="board-wrap">
+      <div class="board-holder">
+      <svg id="board" viewBox="-1.2 -1.2 2.4 2.4" preserveAspectRatio="xMidYMid meet"
+           role="img" aria-label="자를 도형">
+        <defs>
+          <pattern id="grid" width="0.16" height="0.16" patternUnits="userSpaceOnUse">
+            <path d="M0 0 H0.16 M0 0 V0.16" fill="none" stroke="#e7d8bd" stroke-width="0.006"/>
+          </pattern>
+          <filter id="paperShadow" x="-30%" y="-30%" width="160%" height="160%">
+            <feDropShadow dx="0" dy="0.02" stdDeviation="0.025" flood-color="#8a7358" flood-opacity="0.25"/>
+          </filter>
+        </defs>
+        <rect x="-1.2" y="-1.2" width="2.4" height="2.4" fill="#fffaf0"/>
+        <rect x="-1.2" y="-1.2" width="2.4" height="2.4" fill="url(#grid)"/>
+        <g id="layer-pieces" filter="url(#paperShadow)"></g>
+        <g id="layer-stickers"></g>
+        <g id="layer-cuts"></g>
+        <g id="layer-guide"></g>
+        <g id="layer-hint"></g>
+      </svg>
+      <div id="verdict" class="verdict" hidden></div>
+      </div>
+
+      <div class="under-board">
+        <div class="ratio-slot">
+          <div id="ratio-banner" class="ratio-banner" hidden>
+            <span id="ratio-a" class="ratio-num">50.0%</span>
+            <span class="ratio-colon">:</span>
+            <span id="ratio-b" class="ratio-num alt">50.0%</span>
+          </div>
+        </div>
+        <div id="gauge" class="gauge">
+          <div class="gauge-head"><span>오차 게이지</span><span id="gauge-tol">통과 ±6%p</span></div>
+          <div class="gauge-track">
+            <div class="gauge-band" id="gauge-band"></div>
+            <div class="gauge-perfect" id="gauge-perfect"></div>
+            <div class="gauge-zero"></div>
+            <div class="gauge-pin" id="gauge-pin" hidden></div>
+          </div>
+        </div>
+        <div id="strip" class="strip" hidden></div>
+      </div>
+    </div>
+
+    <div class="play-foot">
+      <span id="hud-cuts" class="cut-chip">1번 컷</span>
+      <span id="tip" class="tip">도형을 가로질러 쓱 그어 보세요</span>
+    </div>
+  </section>
+
+  <!-- ============================ 패널 ============================ -->
+  <div id="panel" class="panel" hidden>
+    <div class="panel-card">
+      <div id="panel-title" class="panel-title"></div>
+      <div id="panel-body" class="panel-body"></div>
+      <div id="panel-actions" class="panel-actions"></div>
+    </div>
+  </div>
+
+</div>
+<script src="core.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

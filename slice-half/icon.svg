@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="싹둑 50:50">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#fffdf6"/>
+      <stop offset="1" stop-color="#f6e8d0"/>
+    </linearGradient>
+    <linearGradient id="left" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c9eeda"/>
+      <stop offset="1" stop-color="#9edcba"/>
+    </linearGradient>
+    <linearGradient id="right" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffdfcb"/>
+      <stop offset="1" stop-color="#ffbb93"/>
+    </linearGradient>
+    <pattern id="g" width="34" height="34" patternUnits="userSpaceOnUse">
+      <path d="M0 0H34M0 0V34" fill="none" stroke="#e7d8bd" stroke-width="1.7"/>
+    </pattern>
+  </defs>
+
+  <rect width="512" height="512" rx="114" fill="url(#bg)"/>
+  <rect x="16" y="16" width="480" height="480" rx="102" fill="url(#g)" opacity="0.7"/>
+
+  <!-- 자른 색종이 두 조각 -->
+  <path d="M74 250 L232 240 L232 404 L74 404 Z" fill="url(#left)" stroke="#5f9f7d" stroke-width="9" stroke-linejoin="round"/>
+  <path d="M248 240 L406 250 L406 404 L248 404 Z" fill="url(#right)" stroke="#d08767" stroke-width="9" stroke-linejoin="round"/>
+
+  <!-- 절단 점선 -->
+  <path d="M240 108 L240 424" stroke="#ff8f6b" stroke-width="10" stroke-linecap="round" stroke-dasharray="30 22"/>
+
+  <!-- 가위 -->
+  <g transform="translate(118,96) rotate(-24) scale(1.12)">
+    <circle cx="-54" cy="-27" r="18" fill="#fffaf0" stroke="#8a7358" stroke-width="10"/>
+    <circle cx="-54" cy="27" r="18" fill="#fffaf0" stroke="#8a7358" stroke-width="10"/>
+    <path d="M-40 -18 L4 0 L104 26" stroke="#8a7358" stroke-width="13" fill="none"
+          stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-40 18 L4 0 L104 -26" stroke="#8a7358" stroke-width="13" fill="none"
+          stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="4" cy="0" r="6.5" fill="#fffaf0" stroke="#8a7358" stroke-width="5"/>
+  </g>
+
+  <text x="256" y="474" text-anchor="middle" font-family="Noto Sans CJK KR, Helvetica, Arial, sans-serif"
+        font-size="72" font-weight="800" fill="#57432f" letter-spacing="1">50:50</text>
+</svg>
