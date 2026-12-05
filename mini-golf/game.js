@@ -720,6 +720,16 @@
         c.quadraticCurveTo(x, y + i * r * 0.62 + r * 0.22, x + r, y + i * r * 0.62);
         c.stroke();
       }
+    } else if (skin.pattern === 'rainbow') {
+      var rcols = ['#ff6f5e', '#ffb84d', '#6fd08c', '#5ec8ea'];
+      c.lineWidth = Math.max(1.8, r * 0.3);
+      for (var rb = 0; rb < 4; rb++) {
+        c.strokeStyle = rcols[rb];
+        c.beginPath();
+        c.moveTo(x - r, y - r * 0.5 + rb * r * 0.3);
+        c.quadraticCurveTo(x, y - r * 0.66 + rb * r * 0.3, x + r, y - r * 0.5 + rb * r * 0.3);
+        c.stroke();
+      }
     } else if (skin.pattern === 'wave') {
       c.strokeStyle = skin.accent;
       c.lineWidth = Math.max(1.4, r * 0.24);

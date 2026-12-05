@@ -383,7 +383,7 @@
   var SKINS = [
     { id: 'classic', name: '클래식', price: 0, base: '#ffffff', dark: '#dbe4e9', light: '#ffffff', accent: '#c3d0d8', pattern: 'dimple' },
     { id: 'watermelon', name: '수박', price: 120, base: '#63c25a', dark: '#3c9645', light: '#a6e596', accent: '#2b7a34', pattern: 'stripe' },
-    { id: 'sunset', name: '노을', price: 220, base: '#ff9a5c', dark: '#ef6a5a', light: '#ffd08a', accent: '#d64e58', pattern: 'wave' },
+    { id: 'rainbow', name: '무지개', price: 220, base: '#fbfdff', dark: '#dde7ef', light: '#ffffff', accent: '#ff8a6b', pattern: 'rainbow' },
     { id: 'starlight', name: '별빛', price: 360, base: '#4a5bb5', dark: '#2f3b85', light: '#8f9ce8', accent: '#ffe08a', pattern: 'star' },
     { id: 'ocean', name: '바다', price: 520, base: '#4fc7e8', dark: '#1f9bc4', light: '#a8ecf7', accent: '#ffffff', pattern: 'bubble' },
     { id: 'honey', name: '꿀벌', price: 760, base: '#ffcf4d', dark: '#f0a52e', light: '#ffe9a0', accent: '#3a2c19', pattern: 'honey' }
