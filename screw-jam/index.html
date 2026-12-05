@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#f7eddd">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="나사 톡톡 풀기">
+<meta name="description" content="나사 톡톡 풀기 — 겹친 아크릴 판재의 나사를 색 상자에 담아 풀어내는 두뇌 퍼즐. 30 스테이지 + 무한 챌린지.">
+<title>나사 톡톡 풀기 · SCREW JAM</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23f7eddd'/%3E%3Crect x='9' y='13' width='30' height='30' rx='8' fill='%23f2a0aa' opacity='.85'/%3E%3Crect x='25' y='24' width='30' height='30' rx='8' fill='%237ec6e4' opacity='.8'/%3E%3Ccircle cx='20' cy='24' r='6' fill='%23e8606f' stroke='%23a83345' stroke-width='2'/%3E%3Cpath d='M16 24h8M20 20v8' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3Ccircle cx='42' cy='40' r='6' fill='%233fc0a0' stroke='%2322876f' stroke-width='2'/%3E%3Cpath d='M38 40h8M42 36v8' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><span class="glow g1"></span><span class="glow g2"></span></div>
+
+<div id="app">
+
+  <!-- ==================== HOME ==================== -->
+  <section id="screen-home" class="screen is-active" aria-label="홈">
+    <header class="hdr">
+      <div class="brand">청솔제이 · 공방</div>
+      <div class="hdr-btns">
+        <button id="btn-help" class="icon-btn" type="button" aria-label="게임 방법">?</button>
+        <button id="btn-sound-home" class="icon-btn" type="button" aria-label="소리 켜기/끄기"><svg class="ico-snd" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z" fill="currentColor"/><path class="snd-wave" d="M15.4 9.2a4 4 0 0 1 0 5.6M17.8 6.8a7.4 7.4 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="snd-x" d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>
+      </div>
+    </header>
+
+    <div class="home-main">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 220 170" class="logo-svg">
+          <defs>
+            <linearGradient id="sjWood" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#e3bd90"/><stop offset="1" stop-color="#c79a68"/>
+            </linearGradient>
+            <linearGradient id="sjFace" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fdf6e9"/><stop offset="1" stop-color="#f2e3c9"/>
+            </linearGradient>
+            <radialGradient id="sjScrewR" cx="34%" cy="30%" r="72%">
+              <stop offset="0" stop-color="#ffb3bd"/><stop offset=".5" stop-color="#e8606f"/><stop offset="1" stop-color="#a83345"/>
+            </radialGradient>
+            <radialGradient id="sjScrewM" cx="34%" cy="30%" r="72%">
+              <stop offset="0" stop-color="#8ee6cf"/><stop offset=".5" stop-color="#3fc0a0"/><stop offset="1" stop-color="#1d7d66"/>
+            </radialGradient>
+            <radialGradient id="sjScrewB" cx="34%" cy="30%" r="72%">
+              <stop offset="0" stop-color="#add4ff"/><stop offset=".5" stop-color="#4d90e6"/><stop offset="1" stop-color="#2b5d9f"/>
+            </radialGradient>
+          </defs>
+          <rect x="6" y="8" width="208" height="154" rx="26" fill="url(#sjWood)"/>
+          <rect x="16" y="18" width="188" height="134" rx="19" fill="url(#sjFace)"/>
+          <g opacity=".9">
+            <rect x="30" y="34" width="86" height="76" rx="13" fill="#f299a4" opacity=".62" stroke="#d9788a" stroke-width="1.6"/>
+            <rect x="88" y="62" width="86" height="74" rx="13" fill="#8ec6ea" opacity=".62" stroke="#5f9dc9" stroke-width="1.6"/>
+            <rect x="112" y="26" width="62" height="46" rx="11" fill="#a9e2c8" opacity=".7" stroke="#5fbfa0" stroke-width="1.5"/>
+          </g>
+          <g>
+            <circle cx="46" cy="48" r="9.5" fill="url(#sjScrewR)" stroke="#8d2739" stroke-width="2"/>
+            <path d="M40 48h12M46 42v12" stroke="#fff6f7" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="104" cy="48" r="9.5" fill="url(#sjScrewR)" stroke="#8d2739" stroke-width="2"/>
+            <path d="M98 48h12M104 42v12" stroke="#fff6f7" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="46" cy="98" r="9.5" fill="url(#sjScrewR)" stroke="#8d2739" stroke-width="2"/>
+            <path d="M40 98h12M46 92v12" stroke="#fff6f7" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="152" cy="86" r="9.5" fill="url(#sjScrewB)" stroke="#204a7f" stroke-width="2"/>
+            <path d="M146 86h12M152 80v12" stroke="#f4f9ff" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="112" cy="112" r="9.5" fill="url(#sjScrewM)" stroke="#176b58" stroke-width="2"/>
+            <path d="M106 112h12M112 106v12" stroke="#f2fffb" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="146" cy="42" r="8" fill="url(#sjScrewM)" stroke="#176b58" stroke-width="2"/>
+            <path d="M141 42h10M146 37v10" stroke="#f2fffb" stroke-width="2.2" stroke-linecap="round"/>
+          </g>
+          <g stroke="#c79a68" stroke-width="2" opacity=".45" stroke-linecap="round">
+            <path d="M24 140h40M78 140h34M126 140h50"/>
+          </g>
+        </svg>
+      </div>
+
+      <h1 class="title-h1">
+        <span class="t-line1">나사 톡톡</span>
+        <span class="t-line2">풀기</span>
+        <span class="t-en">SCREW JAM</span>
+      </h1>
+      <p class="tagline">겹친 판재의 나사를 <b>톡톡</b> 눌러 색 상자에 담는 퍼즐</p>
+
+      <div class="actions">
+        <button id="btn-stages" class="btn btn-primary" type="button">
+          <span class="btn-label">스테이지</span>
+          <span class="btn-sub"><b id="home-cleared">0</b> / 30 클리어 · <b id="home-stars">0</b>★</span>
+        </button>
+        <button id="btn-endless" class="btn btn-ghost" type="button">
+          <span class="btn-label">무한 챌린지</span>
+          <span class="btn-sub">끝없이 이어지는 나사 퍼즐 · Lv.<b id="home-level">1</b></span>
+        </button>
+      </div>
+
+      <div class="coin-card"><span class="coin-ico">◉</span><b id="home-coins">0</b><span class="coin-unit">코인</span>
+        <span class="coin-sep">·</span><span class="coin-tip">부스터 추가 구매에 써요</span></div>
+
+      <div class="howto">
+        <div class="how"><i>1</i><span>나사를<br>톡톡 누르기</span></div>
+        <div class="arr">›</div>
+        <div class="how"><i>2</i><span>색 상자에<br>쏙 담기</span></div>
+        <div class="arr">›</div>
+        <div class="how"><i>3</i><span>판재가<br>툭!</span></div>
+      </div>
+    </div>
+
+    <footer class="home-foot">© 2026 청솔제이 · SCREW JAM v1.0</footer>
+  </section>
+
+  <!-- ==================== STAGES ==================== -->
+  <section id="screen-stages" class="screen" aria-label="스테이지 선택">
+    <header class="hdr">
+      <button id="btn-back-home" class="icon-btn" type="button" aria-label="뒤로">‹</button>
+      <h2 class="hdr-title">스테이지</h2>
+      <div class="stage-total"><b id="stage-cleared">0</b><span>/30</span></div>
+    </header>
+    <div class="stage-legend">
+      <span><i class="lg-screw"></i>나사를 누르면</span>
+      <span><i class="lg-box"></i>지금 상자 색이면 쏙</span>
+      <span><i class="lg-tray"></i>아니면 임시 홀</span>
+    </div>
+    <div id="stage-grid" class="stage-grid"></div>
+    <p class="stage-note" id="stage-note">★3 = 되돌리기·부스터 없이 클리어 · 순서대로 열려요</p>
+  </section>
+
+  <!-- ==================== GAME ==================== -->
+  <section id="screen-game" class="screen" aria-label="게임">
+    <div class="hud">
+      <button id="btn-home" class="icon-btn sm" type="button" aria-label="그만두기">‹</button>
+      <div class="hud-mid">
+        <div id="hud-title" class="hud-title">스테이지 1 · 첫 나사</div>
+        <div id="hud-sub" class="hud-sub">나사 3개</div>
+      </div>
+      <div class="hud-right">
+        <span class="coin-chip"><i>◉</i><b id="hud-coins">0</b></span>
+        <button id="btn-sound" class="icon-btn sm" type="button" aria-label="소리 켜기/끄기"><svg class="ico-snd" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z" fill="currentColor"/><path class="snd-wave" d="M15.4 9.2a4 4 0 0 1 0 5.6M17.8 6.8a7.4 7.4 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="snd-x" d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>
+      </div>
+    </div>
+
+    <div class="boxes" id="boxes" aria-label="목표 색 상자"></div>
+
+    <div class="tray-wrap">
+      <div class="tray" id="tray" aria-label="임시 대기 홀"></div>
+      <span class="tray-tag">임시 홀 <b id="tray-count">0/5</b></span>
+    </div>
+
+    <div class="board-wrap" id="board-wrap">
+      <div id="board" class="board" aria-label="나사 보드"></div>
+      <div id="toast" class="toast" aria-hidden="true"></div>
+    </div>
+
+    <div class="dock">
+      <button id="btn-hole" class="tool" type="button"><span class="t-ico">＋</span><em>홀 +1</em><b class="t-badge" id="badge-hole">1</b></button>
+      <button id="btn-hammer" class="tool" type="button"><span class="t-ico">🔨</span><em>망치</em><b class="t-badge" id="badge-hammer">1</b></button>
+      <button id="btn-undo" class="tool" type="button"><span class="t-ico">↶</span><em>되돌리기</em><b class="t-badge" id="badge-undo">3</b></button>
+      <button id="btn-reset" class="tool tool-ghost" type="button"><span class="t-ico">⟲</span><em>다시</em></button>
+    </div>
+  </section>
+</div>
+
+<div id="overlay" class="overlay" hidden>
+  <div id="panel" class="panel" role="dialog" aria-modal="true"></div>
+</div>
+
+<noscript><p class="noscript">이 게임을 하려면 JavaScript를 켜 주세요. / Please enable JavaScript.</p></noscript>
+
+<script src="stages.js"></script>
+<script src="core.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
