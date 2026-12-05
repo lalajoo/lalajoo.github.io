@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#fff6ec">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="포켓 미니 룸">
+<meta name="description" content="상자를 열고 같은 소품을 합쳐, 나만의 미니어처 방을 완성하는 힐링 인테리어 머지 게임.">
+<title>포켓 미니 룸 · POCKET MINI ROOM</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="tone-0">
+<div id="app">
+
+  <!-- ============================== 홈 ============================== -->
+  <section id="screen-home" class="screen is-on">
+    <div class="home-top">
+      <p class="home-eyebrow">POCKET MINI ROOM</p>
+      <h1 class="home-title">포켓 미니 룸</h1>
+      <p class="home-sub">상자를 열고, 같은 소품을 합쳐<br>나만의 미니어처 방을 완성해요</p>
+    </div>
+    <div class="home-art" id="home-art" aria-hidden="true"></div>
+    <div class="home-actions">
+      <button id="btn-continue" class="btn btn-primary btn-lg">이어서 꾸미기</button>
+      <div class="home-row">
+        <button id="btn-dex-home" class="btn btn-soft">가구 도감</button>
+        <button id="btn-help" class="btn btn-soft">놀이 방법</button>
+        <button id="btn-mute-home" class="btn btn-soft btn-icon" aria-label="소리 켜기/끄기">🔔</button>
+      </div>
+      <button id="btn-new" class="btn-link">처음부터 새로 시작</button>
+    </div>
+    <p class="home-foot">만든 사람 · 청솔제이</p>
+  </section>
+
+  <!-- ============================== 플레이 ============================== -->
+  <section id="screen-play" class="screen">
+    <header class="hud">
+      <button id="btn-home" class="hud-btn" aria-label="홈으로">⌂</button>
+      <div class="hud-stats">
+        <span class="stat stat-star" id="stat-stars"><i>★</i><b>0</b></span>
+        <span class="stat stat-coin" id="stat-coins"><i>●</i><b>0</b></span>
+        <span class="stat stat-energy" id="stat-energy"><i>⚡</i><b>0</b><em></em></span>
+      </div>
+      <button id="btn-mute" class="hud-btn" aria-label="소리 켜기/끄기">🔔</button>
+    </header>
+
+    <div class="room-room">
+      <div class="room-head">
+        <div class="room-title-wrap">
+          <b id="room-name">햇살 자취방</b>
+          <span id="room-tag">아침 햇살이 스며드는 첫 번째 방</span>
+        </div>
+        <div class="room-tabs" id="room-tabs"></div>
+      </div>
+      <div class="room-stage" id="room-stage">
+        <svg id="room-svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="미니 룸"></svg>
+        <div class="room-badge" id="room-badge">0 / 11</div>
+        <div class="room-toast" id="room-toast" hidden></div>
+      </div>
+      <div class="room-bar">
+        <button id="btn-dex" class="chip">도감</button>
+        <button id="btn-photo" class="chip">포토</button>
+        <button id="btn-edit" class="chip chip-toggle" aria-pressed="false">꾸미기</button>
+        <span class="room-tip" id="room-tip">빈 자리를 탭해 가구를 놓아요</span>
+      </div>
+    </div>
+
+    <div class="board-wrap">
+      <div class="board-head">
+        <span class="board-title">머지 보드 <em id="board-free"></em></span>
+        <button id="btn-box" class="btn-box">상자 열기 <small>⚡1</small></button>
+        <button id="btn-gift" class="btn-gift">🎁<em>선물</em></button>
+      </div>
+      <div id="board" class="board" role="grid" aria-label="머지 보드"></div>
+      <p class="board-hint" id="board-hint">같은 소품 두 개를 탭하거나 끌어서 합쳐요</p>
+    </div>
+  </section>
+
+  <!-- ============================== 시트 ============================== -->
+  <div id="overlay" class="overlay" hidden>
+    <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="패널">
+      <button class="sheet-close" id="sheet-close" aria-label="닫기">×</button>
+      <div id="sheet-body"></div>
+    </div>
+  </div>
+
+  <div id="fx" class="fx" aria-hidden="true"></div>
+  <div id="toast" class="toast" hidden></div>
+  <div id="photo-bar" class="photo-bar" hidden>
+    <button id="btn-photo-save" class="btn btn-primary">사진 저장</button>
+    <button id="btn-photo-exit" class="btn btn-soft">닫기</button>
+  </div>
+</div>
+
+<script src="furniture.js"></script>
+<script src="core.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
