@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#f6e3c2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="두더지 광산 탐험">
+<meta name="description" content="두더지 광산 탐험 — 땅을 파고 보석을 캐서 지상에서 파는 한 손 채굴 게임. 광물 7종과 유물 6종 도감.">
+<title>두더지 광산 탐험 · MOLE MINE QUEST</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23f6e3c2'/%3E%3Cellipse cx='32' cy='40' rx='19' ry='17' fill='%238a5a34'/%3E%3Cellipse cx='32' cy='46' rx='12' ry='10' fill='%23d1a479'/%3E%3Cpath d='M12 30h40a4 4 0 0 0-4-8H16a4 4 0 0 0-4 8z' fill='%23f2b544'/%3E%3Ccircle cx='25' cy='36' r='3' fill='%233b2a1e'/%3E%3Ccircle cx='39' cy='36' r='3' fill='%233b2a1e'/%3E%3Cellipse cx='32' cy='45' rx='4' ry='3' fill='%23e8735a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="bg" aria-hidden="true">
+  <span class="cloud cl1"></span>
+  <span class="cloud cl2"></span>
+  <span class="spark s1"></span>
+  <span class="spark s2"></span>
+  <span class="spark s3"></span>
+</div>
+
+<div id="app">
+
+  <!-- ==================== 홈 ==================== -->
+  <section id="screen-home" class="screen is-active" aria-label="홈">
+    <header class="topbar">
+      <div class="brand">청솔제이</div>
+      <div class="topbar-btns">
+        <button id="btn-help" class="icon-btn" type="button" aria-label="게임 방법">?</button>
+        <button id="btn-sound-home" class="icon-btn" type="button" aria-label="소리 켜기/끄기"><span data-sound-icon>🔊</span></button>
+      </div>
+    </header>
+
+    <div class="home-main">
+      <div class="home-art" aria-hidden="true">
+        <svg viewBox="0 0 260 190" class="art-svg">
+          <ellipse cx="130" cy="182" rx="106" ry="8" fill="#8a5f3a" opacity=".10"/>
+          <!-- 흙 단면 -->
+          <rect x="12" y="112" width="236" height="64" rx="16" fill="#b07c4a"/>
+          <rect x="12" y="150" width="236" height="26" rx="14" fill="#a3703f"/>
+          <rect x="12" y="164" width="236" height="12" rx="6" fill="#96683c"/>
+          <!-- 잔디 -->
+          <rect x="10" y="104" width="240" height="16" rx="8" fill="#8fc46b"/>
+          <rect x="10" y="104" width="240" height="7" rx="4" fill="#a8d68a"/>
+          <g opacity=".55" fill="#96683c">
+            <circle cx="40" cy="128" r="2.6"/><circle cx="72" cy="140" r="2"/>
+            <circle cx="118" cy="134" r="2.4"/><circle cx="150" cy="158" r="2"/>
+            <circle cx="206" cy="130" r="2.2"/><circle cx="234" cy="150" r="2.4"/>
+            <circle cx="92" cy="156" r="1.8"/><circle cx="178" cy="166" r="2"/>
+          </g>
+
+          <!-- 광산 입구 -->
+          <rect x="170" y="100" width="50" height="60" rx="9" fill="#4a2f1e"/>
+          <rect x="176" y="106" width="38" height="54" rx="7" fill="#3d2517"/>
+          <g stroke="#c99a5e" stroke-width="3.2" stroke-linecap="round">
+            <line x1="184" y1="104" x2="184" y2="162"/>
+            <line x1="206" y1="104" x2="206" y2="162"/>
+            <line x1="184" y1="114" x2="206" y2="114"/>
+            <line x1="184" y1="128" x2="206" y2="128"/>
+            <line x1="184" y1="142" x2="206" y2="142"/>
+            <line x1="184" y1="156" x2="206" y2="156"/>
+          </g>
+          <rect x="164" y="92" width="62" height="9" rx="4" fill="#b07a45"/>
+          <rect x="166" y="98" width="6" height="16" rx="3" fill="#a06f40"/>
+          <rect x="218" y="98" width="6" height="16" rx="3" fill="#a06f40"/>
+
+          <!-- 광물 -->
+          <g transform="translate(46 146)">
+            <path d="M0-9 7.5 0 0 9-7.5 0z" fill="#e8546a"/>
+            <path d="M0-9 0 9-7.5 0z" fill="#c73d55"/>
+            <path d="M0-9 0 0-7.5 0z" fill="#f58298" opacity=".8"/>
+          </g>
+          <g transform="translate(128 150)">
+            <circle r="7" fill="#f6c53f"/>
+            <circle cx="-2.2" cy="-2.4" r="2.4" fill="#fff3bd" opacity=".9"/>
+          </g>
+          <g transform="translate(240 140)">
+            <path d="M0-8 7 0 0 8-7 0z" fill="#4fbf87"/>
+            <path d="M0-8 0 8-7 0z" fill="#37a06c"/>
+          </g>
+
+          <!-- 두더지 -->
+          <g transform="translate(96 92)">
+            <ellipse cx="0" cy="22" rx="21" ry="22" fill="#8a5a34"/>
+            <ellipse cx="0" cy="14" rx="13" ry="10" fill="#d1a479"/>
+            <ellipse cx="0" cy="5" rx="10.4" ry="7" fill="#e2bb92"/>
+            <ellipse cx="-7.8" cy="-5" rx="3.1" ry="3.9" fill="#2f2118"/>
+            <ellipse cx="7.8" cy="-5" rx="3.1" ry="3.9" fill="#2f2118"/>
+            <circle cx="-6.8" cy="-6.4" r="1.2" fill="#fff"/>
+            <circle cx="8.8" cy="-6.4" r="1.2" fill="#fff"/>
+            <ellipse cx="0" cy="3" rx="2.6" ry="2.1" fill="#e8735a"/>
+            <path d="M-3 7q3 2.6 6 0" stroke="#462c1a" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+            <path d="M-14.6 -10a14.6 14.6 0 0 1 29.2 0z" fill="#f2b544"/>
+            <ellipse cx="0" cy="-10" rx="19" ry="3.4" fill="#f7ca64"/>
+            <ellipse cx="0" cy="-7.4" rx="14.6" ry="1.7" fill="#dc9a24"/>
+            <circle cx="0" cy="-26" r="5.2" fill="#4b3a68"/>
+            <circle cx="0" cy="-26" r="3" fill="#ffe9a3"/>
+            <ellipse cx="-8" cy="21" rx="5" ry="2.8" fill="#6d4526"/>
+            <ellipse cx="8" cy="21" rx="5" ry="2.8" fill="#6d4526"/>
+            <!-- 곡괭이 -->
+            <g transform="translate(22 14) rotate(0.30)">
+              <rect x="-2.1" y="-50" width="4.2" height="52" rx="2.1" fill="#b07a45"/>
+              <rect x="-2.1" y="-50" width="1.7" height="52" rx="0.9" fill="#c6905a"/>
+              <path d="M-17 -50q17-12 34 0-17-6-34 0z" fill="#9aa4ae"/>
+              <path d="M-12 -50.6q12-6.6 24 0-12-3.2-24 0z" fill="#c9d1d8"/>
+            </g>
+          </g>
+
+          <g class="spark">
+            <path d="M58 48l2.6 6.4 6.4 2.6-6.4 2.6-2.6 6.4-2.6-6.4-6.4-2.6 6.4-2.6z" fill="#f2b544"/>
+            <path d="M212 40l1.8 4.6 4.6 1.8-4.6 1.8-1.8 4.6-1.8-4.6-4.6-1.8 4.6-1.8z" fill="#f7a37a"/>
+            <circle cx="150" cy="34" r="2.6" fill="#8fc46b"/>
+            <circle cx="30" cy="80" r="2.2" fill="#93dfec"/>
+            <circle cx="236" cy="76" r="2" fill="#e8546a"/>
+          </g>
+          <g class="spark">
+            <circle cx="130" cy="60" r="1.8" fill="#f2b544"/>
+            <circle cx="76" cy="30" r="2" fill="#c9a0e8"/>
+          </g>
+        </svg>
+      </div>
+
+      <h1 class="home-title">두더지 광산 탐험</h1>
+      <div class="home-sub">MOLE MINE QUEST</div>
+      <p class="home-tag">땅을 파고 보석을 캐서, 지상에서 팔아라!</p>
+
+      <div class="stat-row">
+        <div class="stat">
+          <span class="stat-label">코인</span>
+          <b id="home-coins">0</b>
+        </div>
+        <div class="stat">
+          <span class="stat-label">최고 깊이</span>
+          <b id="home-depth">0 m</b>
+        </div>
+        <div class="stat">
+          <span class="stat-label">도감</span>
+          <b id="home-codex">0 / 13</b>
+        </div>
+      </div>
+
+      <div class="home-actions">
+        <button id="btn-enter" class="btn btn-primary" type="button">
+          <span id="btn-enter-label">광산 입장</span>
+          <span class="btn-note">깊이 파고, 많이 팔고!</span>
+        </button>
+        <div class="row2">
+          <button id="btn-shop" class="btn btn-ghost" type="button">장비 <span class="pill" id="shop-badge">0</span></button>
+          <button id="btn-codex" class="btn btn-ghost" type="button">도감</button>
+        </div>
+      </div>
+      <p class="home-foot">광물 7종 · 유물 6종 · 최대 400m</p>
+    </div>
+  </section>
+
+  <!-- ==================== 광산 ==================== -->
+  <section id="screen-mine" class="screen" aria-label="광산">
+    <div class="hud">
+      <div class="hud-block">
+        <div class="hud-depth"><b id="hud-depth">0</b><span>m</span></div>
+        <div class="hud-layer" id="hud-layer">지상</div>
+      </div>
+      <div class="hud-bars">
+        <div class="bar bar-ox">
+          <i id="ox-fill"></i>
+          <span class="bar-label" id="ox-label">산소 100</span>
+        </div>
+        <div class="bar bar-bag">
+          <i id="bag-fill"></i>
+          <span class="bar-label" id="bag-label">배낭 0/12</span>
+        </div>
+      </div>
+      <div class="hud-right">
+        <div class="hud-gems" id="hud-gems">💎 0</div>
+        <button id="btn-sound-mine" class="icon-btn sm" type="button" aria-label="소리 켜기/끄기"><span data-sound-icon>🔊</span></button>
+        <button id="btn-lift" class="btn-lift" type="button">귀환</button>
+      </div>
+    </div>
+
+    <div class="mine-wrap" id="mine-wrap">
+      <canvas id="mine" aria-label="광산 채굴 화면"></canvas>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </div>
+
+    <div class="pad" id="pad">
+      <button class="pad-btn" type="button" data-dir="left" aria-label="왼쪽으로 파기">◀</button>
+      <button class="pad-btn" type="button" data-dir="down" aria-label="아래로 파기">▼</button>
+      <button class="pad-btn" type="button" data-dir="right" aria-label="오른쪽으로 파기">▶</button>
+      <button class="pad-btn pad-dyn" type="button" id="btn-dyn" aria-label="다이너마이트">
+        <span class="dyn-icon">💥</span><span class="dyn-count" id="dyn-count">0</span>
+      </button>
+    </div>
+
+    <div id="panel-result" class="panel-wrap hidden" aria-hidden="true">
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title" id="res-title">지상 도착!</div>
+          <div class="panel-sub" id="res-sub">캔 보석을 팔았어요</div>
+        </div>
+        <div class="res-items" id="res-items"></div>
+        <div class="res-rows">
+          <div class="res-row"><span>보석 판매</span><b id="res-ore">0</b></div>
+          <div class="res-row"><span>심도 보너스 <i id="res-depth-note"></i></span><b id="res-depth">0</b></div>
+          <div class="res-row res-codex" id="res-codex-row"><span>도감 보상</span><b id="res-codex">0</b></div>
+          <div class="res-row res-total"><span>합계</span><b id="res-total">0</b></div>
+        </div>
+        <div class="panel-actions">
+          <button id="btn-again" class="btn btn-primary" type="button">한 번 더!</button>
+          <button id="btn-home" class="btn btn-ghost" type="button">지상으로</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 장비 ==================== -->
+  <section id="screen-shop" class="screen" aria-label="장비 업그레이드">
+    <header class="topbar">
+      <button id="btn-shop-back" class="icon-btn" type="button" aria-label="뒤로">←</button>
+      <div class="topbar-title">장비 상점</div>
+      <div class="coin-chip"><span>🪙</span><b id="shop-coins">0</b></div>
+    </header>
+    <div class="shop-main">
+      <p class="shop-lead">코인으로 장비를 업그레이드하면 더 깊이, 더 많이 캘 수 있어요.</p>
+      <div class="shop-list" id="shop-list">
+        <article class="up-card" id="card-pick">
+          <div class="up-icon">⛏️</div>
+          <div class="up-body">
+            <div class="up-top"><b>곡괭이</b><span class="up-lv" id="lv-pick">Lv.1</span></div>
+            <div class="up-desc">단단한 땅을 더 빠르게 파고, 깊은 지층에 들어갑니다</div>
+            <div class="up-effect"><span id="val-pick">위력 1.0</span><span class="arrow">→</span><span id="next-pick">1.9</span></div>
+            <div class="up-pips" id="pip-pick"></div>
+          </div>
+          <button class="btn-buy" id="buy-pick" type="button"><span class="buy-cost" id="cost-pick">160</span><span class="buy-txt">업그레이드</span></button>
+        </article>
+
+        <article class="up-card" id="card-bag">
+          <div class="up-icon">🎒</div>
+          <div class="up-body">
+            <div class="up-top"><b>배낭</b><span class="up-lv" id="lv-bag">Lv.1</span></div>
+            <div class="up-desc">한 번에 더 많은 보석을 담아 올라옵니다</div>
+            <div class="up-effect"><span id="val-bag">12칸</span><span class="arrow">→</span><span id="next-bag">20칸</span></div>
+            <div class="up-pips" id="pip-bag"></div>
+          </div>
+          <button class="btn-buy" id="buy-bag" type="button"><span class="buy-cost" id="cost-bag">120</span><span class="buy-txt">업그레이드</span></button>
+        </article>
+
+        <article class="up-card" id="card-tank">
+          <div class="up-icon">🫧</div>
+          <div class="up-body">
+            <div class="up-top"><b>산소통</b><span class="up-lv" id="lv-tank">Lv.1</span></div>
+            <div class="up-desc">산소가 늘어 더 깊이 오래 탐험합니다</div>
+            <div class="up-effect"><span id="val-tank">135</span><span class="arrow">→</span><span id="next-tank">180</span></div>
+            <div class="up-pips" id="pip-tank"></div>
+          </div>
+          <button class="btn-buy" id="buy-tank" type="button"><span class="buy-cost" id="cost-tank">140</span><span class="buy-txt">업그레이드</span></button>
+        </article>
+
+        <article class="up-card" id="card-dyn">
+          <div class="up-icon">💥</div>
+          <div class="up-body">
+            <div class="up-top"><b>다이너마이트</b><span class="up-lv" id="lv-dyn">없음</span></div>
+            <div class="up-desc">한 번에 주변 3×3을 부수고 광물을 챕니다</div>
+            <div class="up-effect"><span id="val-dyn">0개</span><span class="arrow">→</span><span id="next-dyn">2개</span></div>
+            <div class="up-pips" id="pip-dyn"></div>
+          </div>
+          <button class="btn-buy" id="buy-dyn" type="button"><span class="buy-cost" id="cost-dyn">220</span><span class="buy-txt">업그레이드</span></button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 도감 ==================== -->
+  <section id="screen-codex" class="screen" aria-label="도감">
+    <header class="topbar">
+      <button id="btn-codex-back" class="icon-btn" type="button" aria-label="뒤로">←</button>
+      <div class="topbar-title">보석 도감</div>
+      <div class="coin-chip"><span>📖</span><b id="codex-count">0/13</b></div>
+    </header>
+    <div class="codex-main">
+      <div class="codex-bar"><i id="codex-fill"></i></div>
+      <div class="codex-grid" id="codex-grid"></div>
+      <p class="codex-note">유물은 깊은 지층에서 아주 드물게 나옵니다. 처음 발견하면 보너스 코인!</p>
+    </div>
+  </section>
+
+  <!-- ==================== 도움말 ==================== -->
+  <div id="modal-help" class="modal-wrap hidden" aria-hidden="true">
+    <div class="modal">
+      <div class="modal-head">
+        <b>이렇게 놀아요</b>
+        <button id="btn-help-close" class="icon-btn" type="button" aria-label="닫기">✕</button>
+      </div>
+      <ol class="help-list">
+        <li><b>◀ ▼ ▶</b> 를 누르거나 화면을 <b>스와이프</b>해서 땅을 팝니다.</li>
+        <li>깊이 내려갈수록 <b>비싼 보석</b>이 나옵니다. 석탄 → 구리 → 은 → 금 → 루비 → 에메랄드 → 다이아몬드!</li>
+        <li>산소가 줄고 배낭이 차면 <b>귀환</b>하세요. 캔 보석은 지상에서 자동으로 팔립니다.</li>
+        <li>산소가 0이 되어도 <b>무료 긴급 구조</b>가 와서 보석을 잃지 않습니다.</li>
+        <li>단단한 바위는 <b>곡괭이</b>가 부족하면 파지 못합니다. 상점에서 업그레이드!</li>
+        <li>💥 <b>다이너마이트</b>는 주변 3×3을 한 번에 부숩니다.</li>
+      </ol>
+      <div class="modal-foot">
+        <button id="btn-reset" class="btn btn-danger sm" type="button">기록 초기화</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="core.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
