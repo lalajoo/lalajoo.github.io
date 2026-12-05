@@ -125,6 +125,7 @@
   var elPanel = $('#panel'), elToast = $('#toast'), elCoach = $('#coach');
   var elWorld = $('#hud-world'), elStage = $('#hud-stage'), elStars = $('#hud-stars');
   var elSpeed = $('#speed-val'), elNeedle = $('#speed-needle'), elFuel = $('#fuel-val');
+  var elZoneG = $('#zone-green'), elZoneA = $('#zone-amber');
   var elFuelFill = $('#fuel-fill'), elAlt = $('#alt-val'), elWind = $('#wind-box');
   var elWindTxt = $('#wind-txt'), elList = $('#stage-list');
   var elHomeProgress = $('#home-progress'), elHomeBest = $('#home-best');
@@ -783,7 +784,14 @@
     var speed = Math.sqrt(st.vx * st.vx + st.vy * st.vy);
     var fuelPct = stage.fuel ? Math.max(0, Math.min(100, st.fuel / stage.fuel * 100)) : 0;
     var alt = Math.max(0, L.terrainY(stage.terrain, st.x) - (st.y + L.R));
-    var needle = Math.max(0, Math.min(100, speed / (stage.maxV * 1.55) * 100));
+    var span = stage.maxV * 1.55;
+    var needle = Math.max(0, Math.min(100, speed / span * 100));
+    // 속도계 구간을 스테이지 허용속도에 맞춘다: 초록(여유) · 노랑(한계까지) · 빨강(초과)
+    if (hudCache.zoneFor !== stage.maxV) {
+      hudCache.zoneFor = stage.maxV;
+      elZoneG.style.flex = '0 0 ' + (stage.maxV * 0.55 / span * 100).toFixed(1) + '%';
+      elZoneA.style.flex = '0 0 ' + (stage.maxV * 0.45 / span * 100).toFixed(1) + '%';
+    }
 
     if (force || hudCache.speed !== Math.round(speed)) {
       hudCache.speed = Math.round(speed);

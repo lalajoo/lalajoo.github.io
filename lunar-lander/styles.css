@@ -103,8 +103,8 @@ html, body {
 }
 .gauge-track.speed { display: flex; }
 .gauge-track.speed .zone { height: 100%; }
-.zone.green { flex: 0 0 55%; background: linear-gradient(90deg, #6fcf9a, #94e2b4); }
-.zone.amber { flex: 0 0 30%; background: linear-gradient(90deg, #f0c46a, #ffd98a); }
+.zone.green { flex: 0 0 35.5%; background: linear-gradient(90deg, #6fcf9a, #94e2b4); }
+.zone.amber { flex: 0 0 29%; background: linear-gradient(90deg, #f0c46a, #ffd98a); }
 .zone.red   { flex: 1 1 auto; background: linear-gradient(90deg, #ef8a86, #ff9a92); }
 .needle {
   position: absolute; top: -2px; width: 3px; height: 13px; border-radius: 2px;
