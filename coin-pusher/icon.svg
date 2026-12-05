@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff4d4"/>
+      <stop offset=".55" stop-color="#ffdd94"/>
+      <stop offset="1" stop-color="#f6bf68"/>
+    </linearGradient>
+    <linearGradient id="coin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff6c2"/>
+      <stop offset=".45" stop-color="#ffd257"/>
+      <stop offset="1" stop-color="#e39c0e"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6c98c"/>
+      <stop offset="1" stop-color="#d3893c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx=".5" cy=".45" r=".55">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1024" height="1024" rx="220" fill="url(#bg)"/>
+  <circle cx="512" cy="470" r="400" fill="url(#glow)"/>
+
+  <!-- 선반 -->
+  <path d="M206 660 H818 L900 900 H124 Z" fill="#ffe6ab" stroke="#dfa552" stroke-width="16"/>
+  <path d="M236 588 H788 L806 676 H218 Z" fill="#b8ecda" stroke="#6cc0a7" stroke-width="14"/>
+  <path d="M218 676 H806 L800 706 H224 Z" fill="#78cdb4"/>
+
+  <!-- 동전 -->
+  <g fill="url(#coin)" stroke="#cf8b0b" stroke-width="10">
+    <ellipse cx="286" cy="760" rx="62" ry="34"/>
+    <ellipse cx="404" cy="812" rx="62" ry="34"/>
+    <ellipse cx="524" cy="756" rx="62" ry="34"/>
+    <ellipse cx="644" cy="812" rx="62" ry="34"/>
+    <ellipse cx="750" cy="762" rx="58" ry="32"/>
+  </g>
+
+  <!-- 큰 금화 -->
+  <circle cx="512" cy="470" r="196" fill="#e8a012" opacity=".35"/>
+  <circle cx="512" cy="452" r="186" fill="url(#coin)" stroke="#c9860c" stroke-width="18"/>
+  <circle cx="512" cy="452" r="132" fill="none" stroke="#fff3b0" stroke-width="12" opacity=".75"/>
+  <path d="M512 340l30 66 72 9-53 50 13 71-62-34-62 34 13-71-53-50 72-9z" fill="#eba312"/>
+  <ellipse cx="440" cy="368" rx="46" ry="26" fill="#fffdf0" opacity=".7" transform="rotate(-24 440 368)"/>
+
+  <!-- 경품: 왕관 -->
+  <g transform="translate(790 500)">
+    <path d="M-58 40 L-58 -28 L-26 4 L0 -44 L26 4 L58 -28 L58 40 Z" fill="url(#coin)" stroke="#c9860c" stroke-width="12" stroke-linejoin="round"/>
+    <circle cx="0" cy="4" r="15" fill="#ff6b6b" stroke="#ffffff" stroke-width="6"/>
+  </g>
+  <!-- 경품: 고양이 -->
+  <g transform="translate(212 520)">
+    <path d="M-44 -18 L-22 -58 L-4 -20 Z M44 -18 L22 -58 L4 -20 Z" fill="url(#coin)" stroke="#c9860c" stroke-width="10" stroke-linejoin="round"/>
+    <ellipse cx="0" cy="0" rx="52" ry="46" fill="url(#coin)" stroke="#c9860c" stroke-width="12"/>
+    <circle cx="-16" cy="-6" r="7" fill="#7a4a06"/>
+    <circle cx="16" cy="-6" r="7" fill="#7a4a06"/>
+    <path d="M-6 12 Q0 20 6 12" stroke="#7a4a06" stroke-width="6" fill="none" stroke-linecap="round"/>
+  </g>
+</svg>
