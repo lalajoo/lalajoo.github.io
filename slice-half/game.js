@@ -790,6 +790,12 @@
   board.addEventListener('pointerleave', function (ev) { if (dragging && ev.buttons === 0) onCancel(); });
   board.addEventListener('contextmenu', function (ev) { ev.preventDefault(); });
 
+  /* 보드 밖에서 손을 뗀 경우에도 컷이 끝나도록 (한 손 드래그 대비) */
+  document.addEventListener('pointerup', function (ev) {
+    if (!dragging) return;
+    onUp(ev);
+  });
+
   $('btn-play').addEventListener('click', function () {
     sfx.tap();
     var next = 1;
