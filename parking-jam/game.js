@@ -763,7 +763,7 @@
       if (p.life <= 0) G.parts.splice(i, 1);
     }
     for (var k = G.exits.length - 1; k >= 0; k--) {
-      if (G.t - G.exits[k].t0 > G.exits[k].dur + 120) G.exits.splice(k, 1);
+      if (G.t - G.exits[k].t0 > G.exits[k].dur + 0.12) G.exits.splice(k, 1);
     }
     if (G.screen === 'game' && G.stage) draw();
     requestAnimationFrame(loop);
@@ -796,7 +796,7 @@
     G.moves++;
     var car = G.stage.cars[i];
     var v = carViewPos(i);
-    G.exits.push({ car: car, x: v.x, y: v.y, dir: car.dir, t0: G.t, dur: 460 });
+    G.exits.push({ car: car, x: v.x, y: v.y, dir: car.dir, t0: G.t, dur: 0.46 });
     G.pos = P.applyShift(G.pos, G.stage, i, 0, true);
     SFX.exit();
     afterMove(i, true);
@@ -1247,6 +1247,13 @@
     setAudio: function (on) { audio.on = on; },
     stageData: function () {
       return { cars: G.stage.cars, blocks: G.stage.blocks, par: G.stage.par, parJam: G.stage.parJam };
+    },
+    tick: function () { return G.t; },
+    exits: function () { return G.exits.length; },
+    drawn: function () {
+      var n = 0;
+      for (var i = 0; i < G.stage.cars.length; i++) if (G.pos[i] < OUT) n++;
+      return n;
     },
     nextEndless: nextEndless,
     endlessLevel: function () { return endless.level; },
