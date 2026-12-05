@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#221c46">
+<meta name="description" content="미니 로켓 달 착륙 — 좌우로 기울이고 부스터로 사뿐히 내려앉히는 아기자기한 우주 착륙 게임. 30 스테이지 + 무한 릴레이.">
+<title>미니 로켓 달 착륙 · MINI LUNAR LANDER</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23231c46'/%3E%3Ccircle cx='44' cy='20' r='9' fill='%23ffe9a8'/%3E%3Cpath d='M32 12c6 8 6 20 0 30-6-10-6-22 0-30z' fill='%23fff8ec'/%3E%3Cpath d='M32 42c3 4 2 8 0 12-2-4-3-8 0-12z' fill='%23ffb27a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ── 상단 HUD ─────────────────────────────────────────── -->
+  <header id="hud" class="hidden">
+    <div class="hud-top">
+      <button id="btn-back" class="icon-btn" aria-label="뒤로">‹</button>
+      <div class="hud-title">
+        <span id="hud-world">달</span>
+        <span id="hud-stage">1-1 달의 첫걸음</span>
+      </div>
+      <div id="hud-stars" class="hud-stars" aria-label="별점"></div>
+      <button id="btn-sound" class="icon-btn" aria-label="소리">♪</button>
+      <button id="btn-pause" class="icon-btn" aria-label="일시정지">❙❙</button>
+    </div>
+    <div class="hud-gauges">
+      <div class="gauge">
+        <div class="gauge-head"><span>속도</span><b id="speed-val">0</b><i>m/s</i></div>
+        <div class="gauge-track speed">
+          <div class="zone green"></div><div class="zone amber"></div><div class="zone red"></div>
+          <div class="needle" id="speed-needle"></div>
+        </div>
+      </div>
+      <div class="gauge">
+        <div class="gauge-head"><span>연료</span><b id="fuel-val">100</b><i>%</i></div>
+        <div class="gauge-track fuel"><div class="fill" id="fuel-fill"></div></div>
+      </div>
+      <div class="hud-side">
+        <div class="alt"><span>고도</span><b id="alt-val">0</b><i>m</i></div>
+        <div class="wind" id="wind-box"><span id="wind-txt">바람 없음</span></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── 게임 화면 ─────────────────────────────────────────── -->
+  <main id="stage-area">
+    <canvas id="cv"></canvas>
+    <div id="toast" class="toast hidden"></div>
+    <div id="coach" class="coach hidden">
+      <div class="coach-line"><span class="k">◀ ▶</span> 좌우로 기울여 조준</div>
+      <div class="coach-line"><span class="k big">부스터</span> 꾹 눌러 천천히 내려가요</div>
+    </div>
+  </main>
+
+  <!-- ── 조작부 ───────────────────────────────────────────── -->
+  <div id="controls" class="hidden">
+    <button id="btn-left" class="ctl" aria-label="좌회전">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M20 6 L10 16 L20 26" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button id="btn-boost" class="ctl boost" aria-label="역추진 부스터">
+      <span class="boost-ring"></span>
+      <span class="boost-label">부스터</span>
+    </button>
+    <button id="btn-right" class="ctl" aria-label="우회전">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 6 L22 16 L12 26" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+
+  <!-- ── 홈 ───────────────────────────────────────────────── -->
+  <section id="screen-home" class="screen home">
+    <div class="home-art" aria-hidden="true">
+      <svg viewBox="0 0 320 236" class="art-svg">
+        <defs>
+          <radialGradient id="moonG" cx="38%" cy="34%" r="72%">
+            <stop offset="0%" stop-color="#fff6d8"/><stop offset="55%" stop-color="#ffe3a3"/><stop offset="100%" stop-color="#e8bf78"/>
+          </radialGradient>
+          <linearGradient id="bodyG" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fffdf7"/><stop offset="70%" stop-color="#fff0dd"/><stop offset="100%" stop-color="#f5cfae"/>
+          </linearGradient>
+          <linearGradient id="flameG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fff1c9"/><stop offset="55%" stop-color="#ffb27a"/><stop offset="100%" stop-color="#ff8d7a" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="hillG" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#6e5ba6"/><stop offset="100%" stop-color="#4b3b80"/>
+          </linearGradient>
+          <linearGradient id="fadeG" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#fff" stop-opacity="0"/>
+            <stop offset="14%" stop-color="#fff" stop-opacity="1"/>
+            <stop offset="86%" stop-color="#fff" stop-opacity="1"/>
+            <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+          </linearGradient>
+          <mask id="sideFade"><rect x="0" y="0" width="320" height="236" fill="url(#fadeG)"/></mask>
+        </defs>
+        <circle cx="236" cy="66" r="52" fill="url(#moonG)" opacity="0.96"/>
+        <circle cx="218" cy="52" r="8" fill="#e9c184" opacity="0.5"/>
+        <circle cx="250" cy="82" r="11" fill="#e9c184" opacity="0.4"/>
+        <circle cx="238" cy="34" r="4.5" fill="#e9c184" opacity="0.45"/>
+        <g class="art-stars" fill="#fff3cf">
+          <circle cx="40" cy="38" r="2.4"/><circle cx="86" cy="18" r="1.7"/><circle cx="128" cy="58" r="2"/>
+          <circle cx="288" cy="30" r="2.2"/><circle cx="264" cy="146" r="1.5"/><circle cx="36" cy="112" r="1.5"/>
+          <circle cx="108" cy="96" r="1.3"/><circle cx="300" cy="104" r="1.7"/>
+          <circle cx="22" cy="170" r="1.4"/><circle cx="176" cy="34" r="1.5"/>
+        </g>
+        <g mask="url(#sideFade)">
+          <path d="M0 198 C 52 186 112 208 172 200 C 232 192 282 204 320 196 L320 236 L0 236 Z" fill="url(#hillG)" opacity="0.9"/>
+          <path d="M0 198 C 52 186 112 208 172 200 C 232 192 282 204 320 196" fill="none" stroke="#cfc2f2" stroke-width="1.6" opacity="0.5"/>
+        </g>
+        <g fill="#ffe9a8">
+          <rect x="128" y="192" width="84" height="8" rx="4"/>
+          <circle cx="136" cy="188" r="2.2"/><circle cx="170" cy="188" r="2.2"/><circle cx="204" cy="188" r="2.2"/>
+        </g>
+        <path d="M160 182 L154 176 M160 182 L166 176" stroke="#ffe9a8" stroke-width="2" stroke-linecap="round" opacity="0.55"/>
+        <g transform="translate(112 150) rotate(-6)">
+          <path d="M0 -54 C 10 -43 13 -22 10 4 C 7 12 -7 12 -10 4 C -13 -22 -10 -43 0 -54 Z" fill="url(#bodyG)"/>
+          <path d="M0 -54 C 7 -46 9 -35 8 -27 C 3 -31 -3 -31 -8 -27 C -9 -35 -7 -46 0 -54 Z" fill="#9fe3d6"/>
+          <path d="M-10 0 L-19 13 L-9 10 Z" fill="#ffc9b0"/>
+          <path d="M10 0 L19 13 L9 10 Z" fill="#ffc9b0"/>
+          <circle cx="0" cy="-21" r="6.8" fill="#8fd9ea"/>
+          <circle cx="-2.2" cy="-23.5" r="2.3" fill="#ffffff" opacity="0.9"/>
+          <rect x="-8" y="6" width="16" height="6" rx="3" fill="#d8cff5"/>
+          <path d="M-5 13 C -4 25 4 25 5 13 Z" fill="url(#flameG)"/>
+        </g>
+      </svg>
+    </div>
+    <div class="home-body">
+      <p class="eyebrow">MINI LUNAR LANDER</p>
+      <h1>미니 로켓<br>달 착륙</h1>
+      <p class="tagline">좌우로 기울이고, 부스터로 사뿐히.<br>빛나는 패드에 로켓을 내려앉히세요.</p>
+      <div class="home-btns">
+        <button id="btn-play" class="btn primary">착륙 시작</button>
+        <button id="btn-stage" class="btn">스테이지 <span id="home-progress" class="pill">0/30</span></button>
+        <button id="btn-relay" class="btn">무한 릴레이 <span id="home-best" class="pill">최고 0</span></button>
+        <button id="btn-help" class="btn ghost">게임 방법</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── 스테이지 선택 ─────────────────────────────────────── -->
+  <section id="screen-stages" class="screen stages hidden">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h2>스테이지</h2>
+        <button id="btn-stages-close" class="icon-btn dark" aria-label="닫기">✕</button>
+      </div>
+      <div id="stage-list" class="stage-list"></div>
+    </div>
+  </section>
+
+  <!-- ── 패널(도움말·일시정지·결과) ─────────────────────────── -->
+  <div id="overlay" class="overlay hidden">
+    <div id="panel" class="panel"></div>
+  </div>
+
+</div>
+
+<script src="stages.js"></script>
+<script src="core.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
