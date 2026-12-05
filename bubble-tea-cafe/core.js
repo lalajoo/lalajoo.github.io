@@ -32,8 +32,8 @@
     "clearBonus": 120,
     "dayBonus": 40,
     "spawn": {
-      "dayStart": 2, "dayMin": 3.4, "dayMax": 5.6,
-      "rushStart": 1.6, "rushMin": 1.6, "rushMax": 3.2
+      "dayStart": 2, "dayMin": 2.6, "dayMax": 4,
+      "rushStart": 1.6, "rushMin": 1.2, "rushMax": 2.6
     }
   };
 
@@ -273,8 +273,8 @@
     var sp = TUNING.spawn;
     var lo, hi;
     if (s.mode === "day") {
-      lo = Math.max(2.2, sp.dayMin - (s.day - 1) * 0.04);
-      hi = Math.max(lo + 1, sp.dayMax - (s.day - 1) * 0.06);
+      lo = Math.max(1.8, sp.dayMin - (s.day - 1) * 0.05);
+      hi = Math.max(lo + 1, sp.dayMax - (s.day - 1) * 0.07);
     } else {
       lo = Math.max(sp.rushMin, sp.rushMax - s.time * 0.01);
       hi = Math.max(lo + 0.8, sp.rushMax - s.time * 0.012);
