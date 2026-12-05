@@ -52,6 +52,11 @@
             <radialGradient id="gSky" cx=".5" cy=".42" r=".62">
               <stop offset="0" stop-color="#fff6dd"/><stop offset="1" stop-color="#ffe6ad" stop-opacity="0"/>
             </radialGradient>
+            <g id="hcoin">
+              <ellipse cx="0" cy="1.6" rx="13" ry="7" fill="#c98a0c" opacity=".35"/>
+              <ellipse cx="0" cy="0" rx="13" ry="7" fill="url(#gGold)" stroke="#d4930f" stroke-width="1.5"/>
+              <ellipse cx="0" cy="-1.8" rx="8" ry="3.6" fill="#fff2ac" opacity=".75"/>
+            </g>
           </defs>
 
           <circle cx="160" cy="132" r="126" fill="url(#gSky)"/>
@@ -82,40 +87,38 @@
           <path d="M60 116 H260 L290 224 H30 Z" fill="url(#gFelt)" stroke="#d9a150" stroke-width="2.5"/>
 
           <!-- 푸셔 선반 -->
-          <path d="M68 122 H252 L256 146 H64 Z" fill="url(#gMint)" stroke="#69bda6" stroke-width="1.6"/>
-          <path d="M64 146 H256 L255 155 H65 Z" fill="#5fbfa4"/>
-          <path d="M64 146 H256" stroke="#ffe8a6" stroke-width="2"/>
+          <path d="M60 116 H260 L256 143 H64 Z" fill="url(#gMint)" stroke="#69bda6" stroke-width="1.6"/>
+          <path d="M64 143 H256 L255 152 H65 Z" fill="#55b399"/>
+          <path d="M64 143 H256" stroke="#ffe8a6" stroke-width="2.2"/>
 
           <!-- 동전들 -->
-          <g fill="url(#gGold)" stroke="#d4930f" stroke-width="1.6">
-            <ellipse cx="96" cy="172" rx="14" ry="7.5"/><ellipse cx="126" cy="166" rx="14" ry="7.5"/>
-            <ellipse cx="158" cy="174" rx="14" ry="7.5"/><ellipse cx="190" cy="167" rx="14" ry="7.5"/>
-            <ellipse cx="220" cy="176" rx="14" ry="7.5"/><ellipse cx="80" cy="192" rx="14" ry="7.5"/>
-            <ellipse cx="112" cy="188" rx="14" ry="7.5"/><ellipse cx="146" cy="196" rx="14" ry="7.5"/>
-            <ellipse cx="180" cy="189" rx="14" ry="7.5"/><ellipse cx="214" cy="197" rx="14" ry="7.5"/>
-            <ellipse cx="242" cy="190" rx="13" ry="7"/>
-            <ellipse cx="94" cy="210" rx="14" ry="7.5"/><ellipse cx="130" cy="216" rx="14" ry="7.5"/>
-            <ellipse cx="204" cy="214" rx="14" ry="7.5"/><ellipse cx="238" cy="210" rx="13" ry="7"/>
-          </g>
+          <use href="#hcoin" x="96" y="172"/><use href="#hcoin" x="126" y="165"/>
+          <use href="#hcoin" x="158" y="173"/><use href="#hcoin" x="190" y="166"/>
+          <use href="#hcoin" x="220" y="175"/><use href="#hcoin" x="80" y="192"/>
+          <use href="#hcoin" x="112" y="187"/><use href="#hcoin" x="146" y="196"/>
+          <use href="#hcoin" x="180" y="188"/><use href="#hcoin" x="214" y="197"/>
+          <use href="#hcoin" x="243" y="190"/><use href="#hcoin" x="94" y="210"/>
+          <use href="#hcoin" x="130" y="216"/><use href="#hcoin" x="204" y="214"/>
+          <use href="#hcoin" x="240" y="209"/>
 
           <!-- 경품 -->
-          <g transform="translate(112 176)">
+          <g transform="translate(114 180)">
             <path d="M-13 -6 L-7 -22 L-2 -7 Z M13 -6 L7 -22 L2 -7 Z" fill="url(#gGold)" stroke="#d4930f" stroke-width="1.4" stroke-linejoin="round"/>
             <ellipse cx="0" cy="0" rx="13" ry="12" fill="url(#gGold)" stroke="#d4930f" stroke-width="1.5"/>
             <circle cx="-4.5" cy="-2" r="1.7" fill="#8a5a12"/><circle cx="4.5" cy="-2" r="1.7" fill="#8a5a12"/>
             <path d="M-2.5 3 Q0 5.4 2.5 3" stroke="#8a5a12" stroke-width="1.2" fill="none" stroke-linecap="round"/>
           </g>
-          <g transform="translate(208 172)">
+          <g transform="translate(210 177)">
             <path d="M-15 6 L-15 -9 L-7.5 -1 L0 -13 L7.5 -1 L15 -9 L15 6 Z" fill="url(#gGold)" stroke="#d4930f" stroke-width="1.5" stroke-linejoin="round"/>
             <circle cx="0" cy="1" r="2.8" fill="#ff6b6b"/><circle cx="-10" cy="3" r="2.2" fill="#5ac8f5"/><circle cx="10" cy="3" r="2.2" fill="#5ac8f5"/>
           </g>
 
           <!-- 큰 금화 -->
-          <g transform="translate(164 206)">
-            <circle cx="0" cy="2" r="26" fill="#c98a0c" opacity=".28"/>
-            <circle cx="0" cy="-1" r="24" fill="url(#gGold)" stroke="#c98a0c" stroke-width="2.6"/>
-            <circle cx="0" cy="-1" r="15" fill="#ffe897" opacity=".85"/>
-            <path d="M0 -13l3.9 8.1 9 1.2-6.5 6.2 1.6 8.8-8-4.3-8 4.3 1.6-8.8-6.5-6.2 9-1.2z" fill="#f5b21e"/>
+          <g transform="translate(164 205)">
+            <circle cx="0" cy="4" r="27" fill="#c98a0c" opacity=".30"/>
+            <circle cx="0" cy="0" r="25" fill="url(#gGold)" stroke="#c98a0c" stroke-width="2.6"/>
+            <circle cx="0" cy="0" r="16" fill="#ffe897" opacity=".9"/>
+            <path d="M0 -12l3.9 8.1 9 1.2-6.5 6.2 1.6 8.8-8-4.3-8 4.3 1.6-8.8-6.5-6.2 9-1.2z" fill="#f5b21e"/>
           </g>
 
           <!-- 앞 수거함 -->
