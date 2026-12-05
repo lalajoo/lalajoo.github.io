@@ -569,10 +569,11 @@
       rr(L * 0.34, -W * 0.32, L * 0.06, W * 0.64, W * 0.12); ctx.fill();
     } else if (car.kind === 'truck') {
       /* 적재함 */
-      ctx.fillStyle = 'rgba(255,255,255,.22)';
+      ctx.fillStyle = 'rgba(255,255,255,.3)';
       rr(-L * 0.44, -W * 0.4, L * 0.52, W * 0.8, W * 0.08); ctx.fill();
-      ctx.strokeStyle = 'rgba(0,0,0,.16)';
-      ctx.lineWidth = Math.max(1, u * 0.02);
+      ctx.strokeStyle = 'rgba(0,0,0,.22)';
+      ctx.lineWidth = Math.max(1, u * 0.022);
+      rr(-L * 0.44, -W * 0.4, L * 0.52, W * 0.8, W * 0.08); ctx.stroke();
       for (var t = 0; t < 3; t++) {
         ctx.beginPath();
         ctx.moveTo(-L * 0.44 + (t + 1) * L * 0.13, -W * 0.38);
@@ -581,7 +582,9 @@
       }
       /* 운전석 */
       ctx.fillStyle = glass;
-      rr(L * 0.12, -W * 0.3, L * 0.14, W * 0.6, W * 0.12); ctx.fill();
+      rr(L * 0.14, -W * 0.24, L * 0.09, W * 0.48, W * 0.1); ctx.fill();
+      ctx.fillStyle = 'rgba(0,0,0,.12)';
+      rr(L * 0.05, -W * 0.3, L * 0.05, W * 0.6, W * 0.04); ctx.fill();
     } else {
       /* 승용차·택시: 앞유리 - 지붕 - 뒷유리 */
       ctx.fillStyle = glass;
