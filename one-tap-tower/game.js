@@ -225,12 +225,27 @@
     { from: 1, top: '#6fcbff', mid: '#b5e8ff', low: '#eafaff', sun: '#fff3a8',
       glow: 'rgba(255,244,170,0.65)', cloud: '255,255,255', star: 0, planet: 0,
       hill: '#a9e2c6', hill2: '#d3f2e0' },
+    { from: 6, top: '#83d0ff', mid: '#c8e9ff', low: '#fff3e2', sun: '#fff0a0',
+      glow: 'rgba(255,240,170,0.60)', cloud: '255,255,255', star: 0, planet: 0,
+      hill: '#b8e6c9', hill2: '#e2f5e2' },
+    { from: 9, top: '#c2a6ee', mid: '#e7d2f4', low: '#fff1e2', sun: '#ffe08a',
+      glow: 'rgba(255,220,150,0.55)', cloud: '255,238,245', star: 0.02, planet: 0,
+      hill: '#d3b7d8', hill2: '#ecd6e6' },
     { from: 11, top: '#ff9d86', mid: '#ffc9a4', low: '#ffe9cd', sun: '#ffd06a',
       glow: 'rgba(255,200,120,0.55)', cloud: '255,236,222', star: 0.05, planet: 0,
       hill: '#e7b494', hill2: '#f6d9bf' },
+    { from: 16, top: '#ff8f9f', mid: '#ffb7ad', low: '#ffe2cf', sun: '#ffc266',
+      glow: 'rgba(255,180,110,0.50)', cloud: '255,226,216', star: 0.08, planet: 0,
+      hill: '#d9a08f', hill2: '#efc9b4' },
+    { from: 21, top: '#b980c9', mid: '#d9a9cf', low: '#ffe0d8', sun: '#ffe0a8',
+      glow: 'rgba(255,210,180,0.45)', cloud: '240,214,232', star: 0.18, planet: 0,
+      hill: '#b58ab0', hill2: '#d3aec4' },
     { from: 26, top: '#33447e', mid: '#6f73ac', low: '#b6a8d3', sun: '#f7f2cf',
       glow: 'rgba(247,242,207,0.35)', cloud: '210,214,245', star: 0.85, planet: 0,
       hill: '#6c6a9b', hill2: '#8f8ab8' },
+    { from: 36, top: '#1f2a5e', mid: '#434b8e', low: '#8f86bd', sun: '#f4efcf',
+      glow: 'rgba(244,239,207,0.32)', cloud: '190,196,235', star: 1.05, planet: 0,
+      hill: '#4f4a7e', hill2: '#6a6496' },
     { from: 46, top: '#150f36', mid: '#3b2365', low: '#7a4d8f', sun: '#fdf6d8',
       glow: 'rgba(253,246,216,0.30)', cloud: '200,180,230', star: 1.3, planet: 1,
       hill: '#4c2f6e', hill2: '#67457f' }
@@ -240,22 +255,23 @@
     var i = 0;
     for (var k = 0; k < SKY.length; k++) if (floor >= SKY[k].from) i = k;
     var cur = SKY[i], nxt = SKY[i + 1];
-    var t = 0;
-    if (nxt) t = clamp((floor - (nxt.from - 5)) / 6, 0, 1);
+    var t = nxt ? clamp((floor - cur.from) / (nxt.from - cur.from), 0, 1) : 0;
     var top = mixArr(hex2rgb(cur.top), hex2rgb(nxt ? nxt.top : cur.top), t);
     var mid = mixArr(hex2rgb(cur.mid), hex2rgb(nxt ? nxt.mid : cur.mid), t);
     var low = mixArr(hex2rgb(cur.low), hex2rgb(nxt ? nxt.low : cur.low), t);
     var sun = mixArr(hex2rgb(cur.sun), hex2rgb(nxt ? nxt.sun : cur.sun), t);
     var hill = mixArr(hex2rgb(cur.hill), hex2rgb(nxt ? nxt.hill : cur.hill), t);
     var hill2 = mixArr(hex2rgb(cur.hill2), hex2rgb(nxt ? nxt.hill2 : cur.hill2), t);
+    var ca = cur.cloud.split(',').map(Number);
+    var cb = (nxt ? nxt.cloud : cur.cloud).split(',').map(Number);
+    var cloud = mixArr(ca, cb, t).map(function (v) { return Math.round(v); }).join(',');
     return {
       top: rgbStr(top), mid: rgbStr(mid), low: rgbStr(low), sun: rgbStr(sun),
       hill: rgbStr(hill), hill2: rgbStr(hill2),
       glow: cur.glow,
-      cloud: cur.cloud,
+      cloud: cloud,
       star: cur.star + ((nxt ? nxt.star : cur.star) - cur.star) * t,
-      planet: cur.planet + ((nxt ? nxt.planet : cur.planet) - cur.planet) * t,
-      night: (cur.from >= 26 ? 1 : 0) * (0.4 + 0.6 * t) + (nxt && nxt.from >= 26 ? 0.4 * t : 0)
+      planet: cur.planet + ((nxt ? nxt.planet : cur.planet) - cur.planet) * t
     };
   }
 
@@ -359,7 +375,7 @@
     }
 
     /* 지평선 언덕 (낮은 층에서만) */
-    var hillA = clamp(1 - (floor - 12) / 12, 0, 1);
+    var hillA = clamp(1 - (floor - 12) / 8, 0, 1);
     if (hillA > 0.02) {
       ctx.save();
       ctx.globalAlpha = hillA * 0.8;
@@ -476,26 +492,31 @@
     ctx.closePath();
   }
 
+  function camTopY() {
+    var settle = clamp(camFloor / 9, 0, 1);
+    return H * (0.78 - 0.18 * settle);
+  }
+
   function drawTower() {
     if (!engine) return;
     var skin = activeSkin();
     var H1 = BH_FACTOR * scale;
-    var camTop = H * 0.60;
+    /* 낮은 층에서는 받침대가 화면 아래에 머물고, 높아질수록 카메라가 따라 올라간다. */
+    var camTop = camTopY();
     var yOf = function (f) { return camTop + (camFloor - f) * H1; };
     var i, b;
 
-    /* 받침대 */
+    /* 받침대 아래 부드러운 그림자 */
     var baseTop = yOf(0);
-    if (baseTop < H + 40) {
+    if (baseTop < H + H1) {
       var bw = engine.blocks[0].w * scale;
-      ctx.fillStyle = 'rgba(120,150,185,0.22)';
+      ctx.save();
+      ctx.globalAlpha = 0.12;
+      ctx.fillStyle = '#4b76a4';
       ctx.beginPath();
-      ctx.moveTo(originX - bw / 2 - 8 * scale, baseTop + H1);
-      ctx.lineTo(originX + bw / 2 + 8 * scale, baseTop + H1);
-      ctx.lineTo(originX + bw / 2 + 46 * scale, baseTop + H1 + 120 * scale);
-      ctx.lineTo(originX - bw / 2 - 46 * scale, baseTop + H1 + 120 * scale);
-      ctx.closePath();
+      ctx.ellipse(originX, baseTop + H1 + 6 * scale, bw * 0.56, 9 * scale, 0, 0, 6.2832);
       ctx.fill();
+      ctx.restore();
     }
 
     for (i = 0; i < engine.blocks.length; i++) {
@@ -528,10 +549,13 @@
     /* PERFECT 존 표시 */
     var band = Math.min(tw2, tol * 2 * scale);
     ctx.save();
-    ctx.globalAlpha = 0.55;
-    ctx.fillStyle = 'rgba(255,248,190,0.85)';
-    roundRectPath(originX + top.x * scale - band / 2, topY - 4 * scale, band, 7 * scale, 3 * scale);
+    ctx.globalAlpha = 0.72;
+    ctx.fillStyle = 'rgba(255,244,170,0.95)';
+    roundRectPath(originX + top.x * scale - band / 2, topY - 5 * scale, band, 8 * scale, 4 * scale);
     ctx.fill();
+    ctx.strokeStyle = 'rgba(235,180,40,0.45)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
     ctx.restore();
 
     /* 목표 중심 표시 */
@@ -563,7 +587,7 @@
     var skin = activeSkin();
     var top = engine.top();
     var H1 = BH_FACTOR * scale;
-    var y = H * 0.60 + (camFloor - top.floor) * H1;
+    var y = camTopY() + (camFloor - top.floor) * H1;
     var x = originX + top.x * scale;
     rings.push({ x: x, y: y, t: 0, color: '#fff2a8' });
     rings.push({ x: x, y: y, t: 0.12, color: skin.accent });
@@ -582,7 +606,7 @@
   function addCutFx(res) {
     var top = engine.top();
     var H1 = BH_FACTOR * scale;
-    var y = H * 0.60 + (camFloor - (top.floor - 1)) * H1;
+    var y = camTopY() + (camFloor - (top.floor - 1)) * H1;
     var skin = activeSkin();
     var col = skin.colors[(top.floor) % skin.colors.length];
     if (res.cut) {
@@ -843,6 +867,12 @@
   /* ── 홈 ─────────────────────────────────────────────────────────────── */
   function goHome() {
     cancelPending();
+    if (engine && engine.mode === 'endless' && engine.floor > save.bestFloors) {
+      save.bestFloors = engine.floor;
+      save.bestHeight = Math.max(save.bestHeight, engine.heightMeters());
+      save.bestScore = Math.max(save.bestScore, engine.score);
+      persist();
+    }
     engine = null;
     session = { mode: 'endless', stage: null };
     state = 'home';
