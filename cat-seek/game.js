@@ -766,14 +766,32 @@
     },
 
     armchair: function (c, b, P) {
-      shade(c, b.cx, b.y + b.h * 1.0, b.w * 0.42, b.h * 0.08, 0.15);
-      box(c, b.x + b.w * 0.10, b.y, b.w * 0.80, b.h * 0.66, 14, P.fabric2);
-      box(c, b.x, b.y + b.h * 0.40, b.w, b.h * 0.44, 12, P.fabric2);
-      box(c, b.x, b.y + b.h * 0.24, b.w * 0.14, b.h * 0.60, 8, P.fabric2);
-      box(c, b.x + b.w * 0.86, b.y + b.h * 0.24, b.w * 0.14, b.h * 0.60, 8, P.fabric2);
-      box(c, b.x + b.w * 0.16, b.y + b.h * 0.34, b.w * 0.28, b.h * 0.24, 7, P.cream);
-      box(c, b.x + b.w * 0.12, b.y + b.h * 0.84, b.w * 0.07, b.h * 0.14, 3, P.woodDark);
-      box(c, b.x + b.w * 0.82, b.y + b.h * 0.84, b.w * 0.07, b.h * 0.14, 3, P.woodDark);
+      shade(c, b.cx, b.y + b.h * 1.00, b.w * 0.44, b.h * 0.08, 0.15);
+      // 등받이
+      box(c, b.x + b.w * 0.13, b.y + b.h * 0.02, b.w * 0.74, b.h * 0.62, Math.min(b.w, b.h) * 0.22, P.fabric2);
+      box(c, b.x + b.w * 0.22, b.y + b.h * 0.10, b.w * 0.56, b.h * 0.34, Math.min(b.w, b.h) * 0.16,
+          'rgba(255,255,255,0.16)');
+      // 좌석
+      box(c, b.x + b.w * 0.06, b.y + b.h * 0.50, b.w * 0.88, b.h * 0.30, Math.min(b.w, b.h) * 0.14, '#7bbcac');
+      // 팔걸이(둥근)
+      box(c, b.x, b.y + b.h * 0.34, b.w * 0.20, b.h * 0.44, Math.min(b.w, b.h) * 0.16, P.fabric2);
+      box(c, b.x + b.w * 0.80, b.y + b.h * 0.34, b.w * 0.20, b.h * 0.44, Math.min(b.w, b.h) * 0.16, P.fabric2);
+      // 쿠션(비스듬히)
+      c.save();
+      c.translate(b.x + b.w * 0.38, b.y + b.h * 0.42);
+      c.rotate(-0.14);
+      box(c, -b.w * 0.16, -b.h * 0.12, b.w * 0.32, b.h * 0.22, 8, P.cream);
+      efill(c, 0, 0, b.w * 0.02, b.w * 0.02, 'rgba(150,110,80,0.18)');
+      c.restore();
+      // 살짝 접힌 담요
+      c.beginPath();
+      c.moveTo(b.x + b.w * 0.78, b.y + b.h * 0.40);
+      c.quadraticCurveTo(b.x + b.w * 0.96, b.y + b.h * 0.52, b.x + b.w * 0.92, b.y + b.h * 0.78);
+      c.lineTo(b.x + b.w * 0.78, b.y + b.h * 0.74);
+      c.closePath(); c.fillStyle = 'rgba(246,168,147,0.75)'; c.fill();
+      // 다리
+      box(c, b.x + b.w * 0.12, b.y + b.h * 0.78, b.w * 0.07, b.h * 0.18, 3, P.woodDark);
+      box(c, b.x + b.w * 0.81, b.y + b.h * 0.78, b.w * 0.07, b.h * 0.18, 3, P.woodDark);
     },
 
     bookStack: function (c, b, P) {
@@ -803,8 +821,12 @@
     },
 
     cafeCounter: function (c, b, P) {
-      box(c, b.x, b.y + b.h * 0.34, b.w, b.h * 0.54, 6, P.wood);
-      box(c, b.x - b.w * 0.01, b.y + b.h * 0.26, b.w * 1.02, b.h * 0.12, 5, P.cream);
+      box(c, b.x, b.y + b.h * 0.32, b.w, b.h * 0.58, 6, P.wood);
+      line(c, b.x + 2, b.y + b.h * 0.84, b.x + b.w - 2, b.y + b.h * 0.84, 'rgba(120,84,58,0.18)', 2);
+      box(c, b.x, b.y + b.h * 0.84, b.w, b.h * 0.07, 3, P.woodDark);
+      box(c, b.x - b.w * 0.012, b.y + b.h * 0.22, b.w * 1.024, b.h * 0.14, 6, P.cream);
+      line(c, b.x - b.w * 0.012, b.y + b.h * 0.35, b.x + b.w * 1.012, b.y + b.h * 0.35,
+           'rgba(120,84,58,0.16)', 2);
       for (var i = 0; i < 5; i++) {
         box(c, b.x + b.w * (0.04 + i * 0.19), b.y + b.h * 0.50, b.w * 0.15, b.h * 0.28, 4, 'rgba(255,255,255,0.16)');
       }
@@ -820,11 +842,6 @@
       // 컵 두 개
       box(c, b.x + b.w * 0.10, b.y + b.h * 0.10, b.w * 0.07, b.h * 0.16, 3, P.fabric2);
       box(c, b.x + b.w * 0.22, b.y + b.h * 0.12, b.w * 0.07, b.h * 0.14, 3, P.accent2);
-      // 메뉴 보드
-      box(c, b.x + b.w * 0.04, b.y - b.h * 0.26, b.w * 0.22, b.h * 0.24, 4, P.woodDark);
-      box(c, b.x + b.w * 0.06, b.y - b.h * 0.23, b.w * 0.18, b.h * 0.18, 2, '#6c7b6b');
-      line(c, b.x + b.w * 0.09, b.y - b.h * 0.17, b.x + b.w * 0.21, b.y - b.h * 0.17, 'rgba(255,255,255,0.6)', 1.8);
-      line(c, b.x + b.w * 0.09, b.y - b.h * 0.11, b.x + b.w * 0.18, b.y - b.h * 0.11, 'rgba(255,255,255,0.45)', 1.6);
     },
 
     stool: function (c, b, P) {
