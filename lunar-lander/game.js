@@ -35,10 +35,8 @@
   }
   function unlocked(no) {
     if (no <= 1) return true;
-    if (no <= 6) return true;                 // 첫 행성은 전부 열어 둔다
-    var prev = 0;
-    for (var i = 1; i < no; i++) prev = Math.max(prev, starOf(i));
-    return prev > 0;
+    if (no <= 6) return starOf(no - 1) > 0 || no <= 2;   // 첫 행성은 살짝 관대하게
+    return starOf(no - 1) > 0;
   }
 
   /* ── 사운드 ──────────────────────────────────────────────── */
@@ -941,7 +939,7 @@
         var st = starOf(no);
         if (st > 0) cnt++;
         var lock = !unlocked(no);
-        html += '<button class="stage-cell' + (lock ? ' locked' : '') + (no === S.no ? ' current' : '') +
+        html += '<button class="stage-cell' + (lock ? ' locked' : '') + (st > 0 ? ' cleared' : '') + (no === S.no ? ' current' : '') +
           '" data-stage="' + no + '"' + (lock ? ' disabled' : '') + '>' + no +
           '<span class="st">' + [1, 2, 3].map(function (k) {
             return '<i class="' + (k <= st ? 'on' : '') + '">★</i>';
@@ -998,8 +996,9 @@
   }
   function setMuteIcon() {
     var b = $('#btn-sound');
-    b.textContent = save.sound ? '♪' : '♪̸';
+    b.textContent = '♪';
     b.classList.toggle('muted', !save.sound);
+    b.setAttribute('aria-label', save.sound ? '소리 끄기' : '소리 켜기');
     Sound.setMuted(!save.sound);
   }
 

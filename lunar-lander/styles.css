@@ -319,6 +319,8 @@ body.no-fuel .ctl.boost { filter: grayscale(.55) brightness(.85); }
 .stage-cell:active { transform: scale(.95); }
 .stage-cell .st { font-size: 8px; letter-spacing: -1px; color: var(--gold-deep); line-height: 1; margin-top: 2px; }
 .stage-cell .st i { font-style: normal; color: #ded8ea; }
+.stage-cell .st i.on { color: var(--gold-deep); }
+.stage-cell.cleared { background: #fffaf0; border-color: rgba(247,201,107,.45); }
 .stage-cell.locked { background: #f0ebf7; color: #bdb5d2; cursor: default; }
 .stage-cell.locked::after { content: "🔒"; font-size: 9px; position: absolute; bottom: 3px; }
 .stage-cell.current { box-shadow: 0 0 0 2px var(--gold-deep) inset; }
