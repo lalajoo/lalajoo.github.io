@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0" stop-color="#fff6e6"/>
+      <stop offset="0.55" stop-color="#ffe6cd"/>
+      <stop offset="1" stop-color="#ffd8bb"/>
+    </linearGradient>
+    <linearGradient id="fur" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffc07f"/>
+      <stop offset="1" stop-color="#f0a05a"/>
+    </linearGradient>
+    <linearGradient id="band" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f9a88d"/>
+      <stop offset="1" stop-color="#e8795c"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.42" r="0.55">
+      <stop offset="0" stop-color="#fffdf4" stop-opacity="0.9"/>
+      <stop offset="1" stop-color="#fffdf4" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1024" height="1024" rx="224" fill="url(#bg)"/>
+  <circle cx="512" cy="440" r="420" fill="url(#glow)"/>
+
+  <!-- 벽지 점 -->
+  <g fill="#ffffff" opacity="0.55">
+    <circle cx="180" cy="210" r="12"/><circle cx="300" cy="150" r="9"/>
+    <circle cx="820" cy="190" r="11"/><circle cx="700" cy="130" r="8"/>
+    <circle cx="150" cy="380" r="9"/><circle cx="880" cy="360" r="10"/>
+  </g>
+
+  <!-- 고양이 얼굴 -->
+  <g>
+    <!-- 귀 -->
+    <path d="M300 372 C276 268 292 214 360 262 C398 288 424 316 444 340 Z" fill="url(#fur)"/>
+    <path d="M724 372 C748 268 732 214 664 262 C626 288 600 316 580 340 Z" fill="url(#fur)"/>
+    <path d="M330 356 C318 300 330 274 366 302 C388 318 402 332 412 344 Z" fill="#f6b0a8"/>
+    <path d="M694 356 C706 300 694 274 658 302 C636 318 622 332 612 344 Z" fill="#f6b0a8"/>
+    <!-- 얼굴 -->
+    <ellipse cx="512" cy="500" rx="252" ry="226" fill="url(#fur)"/>
+    <!-- 이마 줄무늬 -->
+    <g stroke="#e08b45" stroke-width="22" stroke-linecap="round">
+      <path d="M470 300 v54"/><path d="M512 290 v60"/><path d="M554 300 v54"/>
+    </g>
+    <!-- 볼 -->
+    <ellipse cx="512" cy="566" rx="150" ry="108" fill="#ffe7c8"/>
+    <!-- 눈 -->
+    <ellipse cx="424" cy="470" rx="30" ry="40" fill="#5d4a42"/>
+    <ellipse cx="600" cy="470" rx="30" ry="40" fill="#5d4a42"/>
+    <circle cx="434" cy="456" r="11" fill="#ffffff"/>
+    <circle cx="610" cy="456" r="11" fill="#ffffff"/>
+    <!-- 코 -->
+    <path d="M512 528 c-16 0 -26 12 -26 24 c0 12 14 22 26 22 c12 0 26 -10 26 -22 c0 -12 -10 -24 -26 -24 z" fill="#e2867c"/>
+    <!-- 입 -->
+    <path d="M512 574 v16" stroke="#b98a6a" stroke-width="9" stroke-linecap="round" fill="none"/>
+    <path d="M478 600 q34 30 68 0" stroke="#b98a6a" stroke-width="9" stroke-linecap="round" fill="none"/>
+    <!-- 수염 -->
+    <g stroke="#fffaf0" stroke-width="10" stroke-linecap="round" opacity="0.95">
+      <path d="M346 540 l-108 -22"/><path d="M346 576 l-116 6"/>
+      <path d="M678 540 l108 -22"/><path d="M678 576 l116 6"/>
+    </g>
+  </g>
+
+  <!-- 가리는 소파 등받이 -->
+  <path d="M0 800 q0 -84 84 -84 h856 q84 0 84 84 v224 H0 Z" fill="url(#band)"/>
+  <path d="M0 800 q0 -84 84 -84 h856 q84 0 84 84" fill="none" stroke="#fff2e2" stroke-width="14" opacity="0.5"/>
+  <!-- 앞발 -->
+  <g>
+    <ellipse cx="392" cy="774" rx="62" ry="42" fill="#ffe7c8"/>
+    <ellipse cx="632" cy="774" rx="62" ry="42" fill="#ffe7c8"/>
+    <g stroke="#e8c8a6" stroke-width="7" stroke-linecap="round">
+      <path d="M374 762 v28"/><path d="M402 762 v28"/>
+      <path d="M614 762 v28"/><path d="M642 762 v28"/>
+    </g>
+  </g>
+
+  <!-- 반짝이 -->
+  <g fill="#fff6d8">
+    <path d="M818 226 l16 40 40 16 -40 16 -16 40 -16 -40 -40 -16 40 -16 z"/>
+    <path d="M210 300 l11 26 26 11 -26 11 -11 26 -11 -26 -26 -11 26 -11 z"/>
+    <path d="M790 700 l9 22 22 9 -22 9 -9 22 -9 -22 -22 -9 22 -9 z"/>
+  </g>
+</svg>
