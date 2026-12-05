@@ -648,10 +648,13 @@
     return { x: base.x * G.u + dx, y: base.y * G.u + dy };
   }
 
+  var _drawnIdx = [];
   function drawCars() {
     var u = G.u;
+    _drawnIdx = [];
     for (var i = 0; i < G.stage.cars.length; i++) {
       if (G.pos[i] >= OUT) continue;
+      _drawnIdx.push(i);
       var car = G.stage.cars[i];
       var v = carViewPos(i);
       drawCarShape(car, v.x, v.y, 1, G.sel === i || (G.hint && G.hint.car === i));
@@ -1250,6 +1253,7 @@
     },
     tick: function () { return G.t; },
     exits: function () { return G.exits.length; },
+    drawnIdx: function () { return _drawnIdx.slice(); },
     drawn: function () {
       var n = 0;
       for (var i = 0; i < G.stage.cars.length; i++) if (G.pos[i] < OUT) n++;
