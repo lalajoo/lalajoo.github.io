@@ -306,8 +306,8 @@
       box(c, b.x, b.y + b.h * 0.46, b.w, b.h * 0.36, 10, P.fabric);
       box(c, b.x - b.w * 0.015, b.y + b.h * 0.24, b.w * 0.15, b.h * 0.60, 10, P.fabric);
       box(c, b.x + b.w * 0.865, b.y + b.h * 0.24, b.w * 0.15, b.h * 0.60, 10, P.fabric);
-      box(c, b.x + b.w * 0.13, b.y + b.h * 0.30, b.w * 0.28, b.h * 0.26, 9, P.cream);
-      box(c, b.x + b.w * 0.44, b.y + b.h * 0.30, b.w * 0.28, b.h * 0.26, 9, P.fabric2);
+      sofaCushion(c, b.x + b.w * 0.12, b.y + b.h * 0.29, b.w * 0.29, b.h * 0.27, P.cream);
+      sofaCushion(c, b.x + b.w * 0.43, b.y + b.h * 0.29, b.w * 0.29, b.h * 0.27, P.fabric2);
       box(c, b.x + b.w * 0.09, b.y + b.h * 0.80, b.w * 0.055, b.h * 0.16, 3, P.woodDark);
       box(c, b.x + b.w * 0.855, b.y + b.h * 0.80, b.w * 0.055, b.h * 0.16, 3, P.woodDark);
       line(c, b.x + b.w * 0.20, b.y + b.h * 0.62, b.x + b.w * 0.80, b.y + b.h * 0.62, 'rgba(255,255,255,0.25)', 2);
@@ -1025,6 +1025,14 @@
     }
   };
 
+  function sofaCushion(c, x, y, w, h, col) {
+    box(c, x, y, w, h, Math.min(w, h) * 0.30, col);
+    box(c, x + w * 0.10, y + h * 0.10, w * 0.80, h * 0.26, Math.min(w, h) * 0.20, 'rgba(255,255,255,0.30)');
+    rr(c, x, y, w, h, Math.min(w, h) * 0.30);
+    c.strokeStyle = 'rgba(150,110,80,0.16)'; c.lineWidth = 1.6; c.stroke();
+    efill(c, x + w * 0.5, y + h * 0.58, Math.min(w, h) * 0.06, Math.min(w, h) * 0.06, 'rgba(150,110,80,0.18)');
+  }
+
   function curtain(c, x, y, w, h, col) {
     c.beginPath();
     c.moveTo(x, y);
@@ -1568,10 +1576,9 @@
     PROPS.plant(c, { x: w * 0.74, y: h * 0.46, w: w * 0.18, h: h * 0.34, cx: w * 0.83, cy: h * 0.63 }, P, L);
     PROPS.basket(c, { x: w * 0.02, y: h * 0.80, w: w * 0.17, h: h * 0.15, cx: w * 0.105, cy: h * 0.875 }, P, L);
 
-    var rr0 = h * 0.062;
-    drawCat(c, { kind: 'cat', pos: 'peek', furMain: '#f2a760', fur2: '#e08b45', belly: '#ffe4c0', rot: 0, flip: false }, w * 0.30, h * 0.50, rr0);
-    drawCat(c, { kind: 'cat', pos: 'loaf', furMain: '#b8b3ae', fur2: '#948e8a', belly: '#f5efe6', rot: 0, flip: true }, w * 0.58, h * 0.62, h * 0.056);
-    drawCat(c, { kind: 'cat', pos: 'tail', furMain: '#6d6461', fur2: '#544c4a', belly: '#a79d98', rot: 0, flip: false }, w * 0.88, h * 0.66, h * 0.058);
+    drawCat(c, { kind: 'cat', pos: 'peek', furMain: '#f2a760', fur2: '#e08b45', belly: '#ffe4c0', rot: 0, flip: false }, w * 0.30, h * 0.50, h * 0.060);
+    drawCat(c, { kind: 'cat', pos: 'loaf', furMain: '#b8b3ae', fur2: '#948e8a', belly: '#f5efe6', rot: 0, flip: true }, w * 0.60, h * 0.60, h * 0.058);
+    drawCat(c, { kind: 'cat', pos: 'sit', furMain: '#6d6461', fur2: '#544c4a', belly: '#a79d98', rot: 0, flip: true }, w * 0.70, h * 0.88, h * 0.052);
 
     // 돋보기와 반짝이
     c.save();
