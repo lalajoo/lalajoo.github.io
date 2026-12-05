@@ -570,7 +570,7 @@
     /* 떨어질 블록 위치 */
     var curX = originX + engine.current.x * scale;
     var curW = engine.current.w * scale;
-    var floatGap = 12 * scale;
+    var floatGap = 24 * scale;
     var cby = yOf(engine.floor + 1) - floatGap;
 
     /* 움직이는 블록 */
