@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#bfeaff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="하늘 높이 원탭 타워 — 탭 한 번으로 블록을 쌓아 아침 하늘에서 우주까지 올라가는 원탭 타워 게임.">
+<title>하늘 높이 원탭 타워 · ONE-TAP TOWER</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <canvas id="game" aria-label="하늘 높이 원탭 타워 게임 화면"></canvas>
+
+  <!-- 상단 HUD -->
+  <header id="hud" class="hud hidden">
+    <div id="hud-left" class="hud-left">
+      <span id="hud-mode" class="hud-mode">무한 타워</span>
+      <span id="hud-best" class="hud-best">최고 0층</span>
+    </div>
+    <div id="hud-center" class="hud-center">
+      <span class="hud-floor"><b id="hud-floor">0</b><small>층</small></span>
+      <span id="hud-height" class="hud-height">0.0 m</span>
+    </div>
+    <div id="hud-right" class="hud-right">
+      <button id="btn-sound" class="round-btn" aria-label="소리 켜기/끄기">♪</button>
+      <button id="btn-pause" class="round-btn" aria-label="일시정지">❚❚</button>
+    </div>
+  </header>
+
+  <div id="goal-chip" class="goal-chip hidden">목표 <b id="goal-text">5층</b></div>
+  <div id="combo-badge" class="combo-badge hidden" aria-live="polite">
+    <span id="combo-num">2</span><small>COMBO</small>
+  </div>
+
+  <!-- 홈 -->
+  <section id="home" class="screen home">
+    <button id="btn-sound-home" class="round-btn home-sound" aria-label="소리 켜기/끄기">♪</button>
+    <div class="brand">
+      <p class="brand-eyebrow">ONE-TAP TOWER</p>
+      <h1>하늘 높이<br><span>원탭 타워</span></h1>
+      <p class="brand-tag">탭 한 번, 블록 한 층.<br>아침 하늘에서 은하수 끝까지.</p>
+    </div>
+    <div class="menu">
+      <button id="btn-endless" class="big-btn primary">
+        <span class="big-btn-main">무한 타워</span>
+        <span class="big-btn-sub">끝없이 쌓아 우주까지 · 최고 기록 도전</span>
+      </button>
+      <button id="btn-stages" class="big-btn">
+        <span class="big-btn-main">목표 챌린지 <b>30</b></span>
+        <span class="big-btn-sub">5층부터 32층까지, 단계별 미션</span>
+      </button>
+      <button id="btn-skins" class="big-btn slim">
+        <span class="big-btn-main">테마 스킨</span>
+        <span class="big-btn-sub" id="home-skin">파스텔 마카롱</span>
+      </button>
+      <div class="home-chips">
+        <span class="chip">최고 <b id="home-best">0</b>층</span>
+        <span class="chip">별 <b id="home-stars">0</b></span>
+        <span class="chip">고도 <b id="home-height">0</b>m</span>
+      </div>
+      <p class="howto"><b>탭</b> = 블록 놓기 · <b class="gold">PERFECT</b> = 5연속부터 폭 보너스!</p>
+    </div>
+  </section>
+
+  <!-- 스테이지 -->
+  <section id="stages" class="screen panel-screen hidden">
+    <header class="sheet-head">
+      <button id="btn-back-stages" class="round-btn ghost" aria-label="뒤로">‹</button>
+      <div class="sheet-title">
+        <h2>목표 챌린지</h2>
+        <p>30 스테이지 · 목표 층수와 콤보를 달성하세요</p>
+      </div>
+      <span class="sheet-score">별 <b id="stage-stars">0</b></span>
+    </header>
+    <div id="stage-grid" class="stage-grid"></div>
+  </section>
+
+  <!-- 스킨 -->
+  <section id="skins" class="screen panel-screen hidden">
+    <header class="sheet-head">
+      <button id="btn-back-skins" class="round-btn ghost" aria-label="뒤로">‹</button>
+      <div class="sheet-title">
+        <h2>테마 스킨</h2>
+        <p>모은 별로 새 블록 테마를 열 수 있어요</p>
+      </div>
+      <span class="sheet-score">별 <b id="skin-stars">0</b></span>
+    </header>
+    <div id="skin-grid" class="skin-grid"></div>
+    <p class="skin-note">별은 스테이지를 클리어할 때마다 최대 3개까지 쌓여요.<br>아직 별이 모자란 스킨은 <b>바로 체험</b>으로 미리 써 볼 수 있어요.</p>
+  </section>
+
+  <!-- 모달 -->
+  <div id="modal" class="modal hidden">
+    <div class="modal-card">
+      <p id="modal-kicker" class="modal-kicker">준비</p>
+      <h2 id="modal-title">탭하여 시작</h2>
+      <p id="modal-desc" class="modal-desc"></p>
+      <div id="modal-stats" class="modal-stats"></div>
+      <div class="modal-buttons">
+        <button id="modal-primary" class="big-btn primary">시작</button>
+        <button id="modal-secondary" class="big-btn slim">나가기</button>
+        <button id="modal-home" class="text-btn">홈으로</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+</div>
+
+<script src="stages.js"></script>
+<script src="core.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
