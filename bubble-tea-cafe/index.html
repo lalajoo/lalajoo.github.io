@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#ffe6d5">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="description" content="뚝딱 버블티 카페 — 주문대로 재료를 담고 쉐이크해서 서빙하는 파스텔 버블티 카페 경영 게임.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>뚝딱 버블티 카페</title>
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+<div id="app">
+
+  <!-- ============================== 홈 ============================== -->
+  <section id="screen-home" class="screen is-on">
+    <div class="home-wrap">
+      <div class="home-top">
+        <span class="brand">청솔제이</span>
+        <div class="home-icons">
+          <button id="btn-sound" class="icon-btn" aria-label="소리 켜기/끄기">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="spk" d="M4 9h3l4.5-3.6v13.2L7 15H4z"/><path class="wave" d="M15.4 8.6a5 5 0 0 1 0 6.8M18 6a8.5 8.5 0 0 1 0 12"/></svg>
+          </button>
+          <button id="btn-help" class="icon-btn" aria-label="도움말">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.3 2.4c-.8.3-1 1-1 1.8"/><circle cx="12" cy="16.9" r="1"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="home-art" aria-hidden="true">
+        <svg viewBox="0 0 340 224" role="img">
+          <defs>
+            <linearGradient id="hWall" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffeede"/><stop offset="1" stop-color="#ffe0cf"/>
+            </linearGradient>
+            <linearGradient id="hCup" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fbe8d6"/><stop offset="1" stop-color="#eecdae"/>
+            </linearGradient>
+            <linearGradient id="hTea" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#e0b489"/><stop offset="1" stop-color="#c08a5c"/>
+            </linearGradient>
+            <linearGradient id="hFoam" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#fff7df"/><stop offset="1" stop-color="#ffe9ae"/>
+            </linearGradient>
+            <clipPath id="hCupClip"><path d="M182 78h84l-8 104a12 12 0 0 1-12 11h-44a12 12 0 0 1-12-11z"/></clipPath>
+          </defs>
+
+          <rect width="340" height="224" rx="26" fill="url(#hWall)"/>
+
+          <!-- 햇살 · 벽 장식 -->
+          <circle cx="56" cy="40" r="30" fill="#fff4de" opacity="0.9"/>
+          <circle cx="56" cy="40" r="17" fill="#ffe1a8"/>
+          <g stroke="#f6cdb4" stroke-width="2" opacity="0.8">
+            <path d="M24 96h56M20 106h44M250 26h64M262 36h48"/>
+          </g>
+
+          <!-- 펜던트 조명 -->
+          <g>
+            <path d="M112 0v26" stroke="#d9b193" stroke-width="2.4"/>
+            <path d="M100 26h24l-5 13h-14z" fill="#ffd6a3" stroke="#e3b183" stroke-width="2"/>
+            <circle cx="112" cy="44" r="9" fill="#fff1c8" opacity="0.85"/>
+          </g>
+          <g>
+            <path d="M156 0v14" stroke="#d9b193" stroke-width="2.4"/>
+            <path d="M146 14h20l-4 11h-12z" fill="#ffd6a3" stroke="#e3b183" stroke-width="2"/>
+            <circle cx="156" cy="30" r="8" fill="#fff1c8" opacity="0.8"/>
+          </g>
+
+          <!-- 벽 액자 -->
+          <g>
+            <rect x="188" y="16" width="42" height="32" rx="5" fill="#fff8ec" stroke="#e7c3a4" stroke-width="2.4"/>
+            <path d="M199 30h20l-2 12h-16z" fill="#c9946a"/>
+            <rect x="203" y="24" width="12" height="3" rx="1.5" fill="#f6cdb4"/>
+          </g>
+
+          <!-- 선반 -->
+          <g>
+            <rect x="24" y="112" width="132" height="8" rx="4" fill="#e5bfa2"/>
+            <g>
+              <rect x="38" y="86" width="22" height="26" rx="4" fill="#f9c9d5"/>
+              <rect x="66" y="80" width="20" height="32" rx="4" fill="#cfe4b8"/>
+              <rect x="92" y="88" width="24" height="24" rx="4" fill="#f7ddb0"/>
+              <circle cx="136" cy="104" r="9" fill="#d7c4ee"/>
+            </g>
+            <rect x="196" y="100" width="118" height="8" rx="4" fill="#e5bfa2"/>
+            <g>
+              <rect x="208" y="76" width="20" height="24" rx="4" fill="#cfe4b8"/>
+              <rect x="234" y="70" width="22" height="30" rx="4" fill="#f9c9d5"/>
+              <path d="M268 100c0-14 6-22 12-22s12 8 12 22z" fill="#ffe0b0"/>
+            </g>
+          </g>
+
+          <!-- 손님 동물 (곰) -->
+          <g transform="translate(78 150)">
+            <circle cx="0" cy="-10" r="30" fill="#f7d9b8"/>
+            <circle cx="-20" cy="-34" r="11" fill="#f7d9b8"/>
+            <circle cx="20" cy="-34" r="11" fill="#f7d9b8"/>
+            <circle cx="-20" cy="-34" r="5" fill="#f0c49b"/>
+            <circle cx="20" cy="-34" r="5" fill="#f0c49b"/>
+            <ellipse cx="0" cy="-2" rx="18" ry="14" fill="#fff1dd"/>
+            <circle cx="-9" cy="-12" r="2.8" fill="#6b4a33"/>
+            <circle cx="9" cy="-12" r="2.8" fill="#6b4a33"/>
+            <path d="M-8 1q8 6 16 0" fill="none" stroke="#6b4a33" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="-15" cy="-2" r="4" fill="#f8b9c4" opacity="0.7"/>
+            <circle cx="15" cy="-2" r="4" fill="#f8b9c4" opacity="0.7"/>
+          </g>
+
+          <!-- 버블티 컵 -->
+          <g transform="translate(0 0)">
+            <path d="M182 78h84l-8 104a12 12 0 0 1-12 11h-44a12 12 0 0 1-12-11z" fill="url(#hCup)"/>
+            <g clip-path="url(#hCupClip)">
+              <rect x="176" y="84" width="96" height="112" fill="url(#hTea)"/>
+              <rect x="176" y="84" width="96" height="24" fill="url(#hFoam)"/>
+              <g fill="#6b4326">
+                <circle cx="196" cy="178" r="5"/><circle cx="210" cy="182" r="5"/>
+                <circle cx="224" cy="177" r="5"/><circle cx="238" cy="181" r="5"/>
+                <circle cx="252" cy="177" r="5"/><circle cx="204" cy="168" r="5"/>
+                <circle cx="232" cy="167" r="5"/><circle cx="248" cy="168" r="5"/>
+              </g>
+              <g fill="#eef8fc" opacity="0.9">
+                <rect x="194" y="118" width="15" height="15" rx="4" transform="rotate(-14 201 125)"/>
+                <rect x="220" y="126" width="15" height="15" rx="4" transform="rotate(12 227 133)"/>
+                <rect x="242" y="114" width="14" height="14" rx="4" transform="rotate(-8 249 121)"/>
+              </g>
+            </g>
+            <path d="M180 70h88v10h-88z" rx="5" fill="#fff8ec" stroke="#e7bfa3" stroke-width="2"/>
+            <path d="M236 66l10-34" stroke="#f6a6b8" stroke-width="9" stroke-linecap="round"/>
+            <path d="M236 66l10-34" stroke="#ffd0da" stroke-width="4" stroke-linecap="round"/>
+            <g fill="#7a5034">
+              <circle cx="212" cy="112" r="3"/><circle cx="232" cy="112" r="3"/>
+            </g>
+            <path d="M215 122q7 6 14 0" fill="none" stroke="#7a5034" stroke-width="2.4" stroke-linecap="round"/>
+            <circle cx="202" cy="120" r="4" fill="#f8b9c4" opacity="0.75"/>
+            <circle cx="242" cy="120" r="4" fill="#f8b9c4" opacity="0.75"/>
+          </g>
+
+          <!-- 반짝이 -->
+          <g fill="#fff6d8">
+            <path d="M300 76l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>
+            <path d="M44 62l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+            <circle cx="166" cy="46" r="3"/>
+            <circle cx="316" cy="150" r="3.4"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="home-copy">
+        <p class="kicker">파스텔 카페 · 주문 조합</p>
+        <h1 class="title">뚝딱<br><span>버블티 카페</span></h1>
+        <p class="latin">BOBA CAFE RUSH</p>
+      </div>
+
+      <div class="home-stats">
+        <div class="stat"><b id="st-coins">0</b><span>보유 코인</span></div>
+        <div class="stat"><b id="st-best">0</b><span>최고 매출</span></div>
+        <div class="stat"><b id="st-served">0</b><span>서빙한 잔</span></div>
+      </div>
+
+      <div class="home-steps">
+        <div class="home-step"><b>1</b><span><strong>주문 확인</strong> 손님 말풍선의 재료</span></div>
+        <div class="home-step"><b>2</b><span><strong>재료 담기</strong> 아래 버튼을 탭</span></div>
+        <div class="home-step"><b>3</b><span><strong>쉐이크 · 서빙</strong> 두 번 탭이면 완성</span></div>
+      </div>
+
+      <div class="home-buttons">
+        <button id="btn-day" class="big-btn">
+          <span class="bb-top">오늘 영업 시작</span>
+          <span class="bb-sub" id="day-label">DAY 1 · 목표 240원</span>
+        </button>
+        <div class="row-btns">
+          <button id="btn-rush" class="mid-btn">
+            <span>무한 러시</span>
+            <em id="rush-best">최고 0원</em>
+          </button>
+          <button id="btn-upgrade" class="mid-btn">
+            <span>카페 업그레이드</span>
+            <em id="up-count">0 / 8 완료</em>
+          </button>
+        </div>
+        <button id="btn-dex" class="wide-btn">
+          <span>시그니처 메뉴 도감</span>
+          <em id="dex-count">0 / 12 수집</em>
+        </button>
+      </div>
+      <p class="home-foot">재료는 순서 상관없이 · 딱 맞게 담으면 끝</p>
+    </div>
+  </section>
+
+  <!-- ============================== 플레이 ============================== -->
+  <section id="screen-play" class="screen">
+    <header id="hud">
+      <div class="hud-left">
+        <div class="coin-pill">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.2" fill="#ffd98a" stroke="#d6a24a" stroke-width="1.6"/><circle cx="12" cy="12" r="6.4" fill="none" stroke="#d6a24a" stroke-width="1.2" opacity="0.7"/><path d="M12 8.4v7.2M9.6 10.4h4.2a1.6 1.6 0 0 1 0 3.2H10" fill="none" stroke="#a5741f" stroke-width="1.5" stroke-linecap="round"/></svg>
+          <b id="hud-coins">0</b>
+        </div>
+        <div class="combo-chip" id="combo-chip"><span>COMBO</span><b id="combo-x">x0</b></div>
+        <div class="fever-chip" id="fever-chip">FEVER <b id="fever-left">0.0</b></div>
+      </div>
+      <div class="hud-right">
+        <div class="hearts" id="hud-hearts"></div>
+        <button id="btn-pause" class="icon-btn" aria-label="일시정지">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7.9" y="5.6" width="3" height="12.8" rx="1.1"/><rect x="13.1" y="5.6" width="3" height="12.8" rx="1.1"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div id="stage">
+      <canvas id="fx"></canvas>
+      <div id="daybar">
+        <div class="daybar-top">
+          <span id="hud-mode">DAY 1</span>
+          <span class="daybar-target" id="target-text">0 / 240원</span>
+          <b id="hud-clock">50</b>
+        </div>
+        <div class="meter"><i id="hud-meter"></i></div>
+      </div>
+
+      <div id="customers"></div>
+
+      <div id="cupzone">
+        <div id="window" aria-hidden="true"></div>
+        <div id="cup-wrap">
+          <svg id="cup-svg" viewBox="0 0 140 196" aria-hidden="true">
+            <defs>
+              <clipPath id="cupClip"><path d="M26 40h88l-8 126a14 14 0 0 1-14 12h-44a14 14 0 0 1-14-12z"/></clipPath>
+              <linearGradient id="cupGlass" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#fffaf2"/><stop offset="0.5" stop-color="#fffdf8"/><stop offset="1" stop-color="#f6e7d6"/>
+              </linearGradient>
+            </defs>
+            <path d="M26 40h88l-8 126a14 14 0 0 1-14 12h-44a14 14 0 0 1-14-12z" fill="url(#cupGlass)"/>
+            <g clip-path="url(#cupClip)"><g id="cup-fill"></g></g>
+            <g id="cup-face">
+              <circle cx="58" cy="112" r="3.2" fill="#6f4a33"/>
+              <circle cx="82" cy="112" r="3.2" fill="#6f4a33"/>
+              <path d="M62 122q8 7 16 0" fill="none" stroke="#6f4a33" stroke-width="2.6" stroke-linecap="round"/>
+              <circle cx="48" cy="120" r="4.4" fill="#ffb8c6" opacity="0.6"/>
+              <circle cx="92" cy="120" r="4.4" fill="#ffb8c6" opacity="0.6"/>
+            </g>
+            <ellipse cx="70" cy="40" rx="46" ry="7" fill="#fff8ec" stroke="#eccfb4" stroke-width="2"/>
+            <g id="cup-lid">
+              <path d="M28 30h84a6 6 0 0 1 6 6v4H22v-4a6 6 0 0 1 6-6z" fill="#fff6e7" stroke="#e9c8ab" stroke-width="2"/>
+              <path d="M96 28l12-26" stroke="#f79fb3" stroke-width="9" stroke-linecap="round"/>
+              <path d="M96 28l12-26" stroke="#ffd3dc" stroke-width="4" stroke-linecap="round"/>
+            </g>
+            <path d="M40 60q-4 40 0 86" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.55"/>
+          </svg>
+        </div>
+        <div id="cup-status">재료를 순서 상관없이 담아도 돼요</div>
+      </div>
+
+      <div id="toast" class="toast"></div>
+      <div id="floats" aria-hidden="true"></div>
+    </div>
+
+    <footer id="bar">
+      <div id="action-row">
+        <button id="btn-clear" class="plain-btn">비우기</button>
+        <button id="btn-shake" class="action-btn" disabled>재료를 담아요</button>
+      </div>
+      <div id="ingredients"></div>
+    </footer>
+  </section>
+
+  <!-- ============================== 오버레이 ============================== -->
+  <div id="overlay" class="overlay is-off" role="dialog" aria-modal="true">
+    <div id="panel" class="panel"></div>
+  </div>
+</div>
+<script src="core.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
