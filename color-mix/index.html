@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#fdf6ec" />
+<meta name="description" content="물감을 톡톡 짜서 목표 색을 만드는 힐링 조색 퍼즐 — 컬러 믹스 공방" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="컬러 믹스 공방" />
+<meta name="format-detection" content="telephone=no" />
+<title>컬러 믹스 공방 · COLOR MIX STUDIO</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="icon.svg" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div id="app">
+
+  <!-- ================= 홈 ================= -->
+  <section id="scr-home" class="screen active" aria-label="홈">
+    <header class="home-top">
+      <span class="brand">청솔제이</span>
+      <div class="top-right">
+        <button id="btn-sound" class="icon-btn" aria-label="소리 켜기/끄기"><svg class="ico ico-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.2v5.6h3.6L13 19V5L7.6 9.2H4z" fill="currentColor"/><path d="M16.2 8.6a4.8 4.8 0 0 1 0 6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M18.8 6.1a8.4 8.4 0 0 1 0 11.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="ico ico-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.2v5.6h3.6L13 19V5L7.6 9.2H4z" fill="currentColor"/><path d="M16.4 9.4l5 5.2M21.4 9.4l-5 5.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      </div>
+    </header>
+
+    <div class="home-art" aria-hidden="true">
+      <div class="easel">
+        <div class="easel-top"></div>
+        <div class="board">
+          <div class="board-swatch sw1"></div>
+          <div class="board-swatch sw2"></div>
+          <div class="board-swatch sw3"></div>
+          <div class="board-swatch sw4"></div>
+          <div class="board-dab d1"></div>
+          <div class="board-dab d2"></div>
+          <div class="board-dab d3"></div>
+        </div>
+        <div class="easel-leg left"></div>
+        <div class="easel-leg right"></div>
+        <div class="palette">
+          <span class="paint p-red"></span>
+          <span class="paint p-yellow"></span>
+          <span class="paint p-blue"></span>
+          <span class="paint p-white"></span>
+          <span class="paint p-black"></span>
+          <span class="brush"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="home-copy">
+      <h1 class="title">컬러 믹스 공방</h1>
+      <p class="subtitle">COLOR MIX STUDIO</p>
+      <p class="tagline">물감을 톡톡 짜서 목표 색을 만들어 보세요</p>
+    </div>
+
+    <div class="home-actions">
+      <button id="btn-stage" class="btn primary">
+        <span class="btn-label">스테이지 시작</span>
+        <span id="home-progress" class="btn-badge">1 / 36</span>
+      </button>
+      <button id="btn-infinite" class="btn">
+        <span class="btn-label">무한 조색 챌린지</span>
+        <span id="home-best" class="btn-badge">최고 0</span>
+      </button>
+      <button id="btn-dex" class="btn ghost">
+        <span class="btn-label">색상 도감</span>
+        <span id="home-dex" class="btn-badge">0 / 36</span>
+      </button>
+    </div>
+    <button id="btn-stages" class="link-btn">스테이지 목록 보기 <span class="link-arrow">›</span></button>
+    <p class="home-foot">빨강 + 노랑 = 주황 · 노랑 + 파랑 = 초록</p>
+  </section>
+
+  <!-- ================= 스테이지 선택 ================= -->
+  <section id="scr-select" class="screen" aria-label="스테이지 선택">
+    <header class="play-top">
+      <button id="btn-select-back" class="icon-btn" aria-label="뒤로">←</button>
+      <div class="top-mid"><span class="mode-name">스테이지</span></div>
+      <div class="top-right"><span id="select-count" class="tiny-badge">0 / 36</span></div>
+    </header>
+    <div class="select-scroll">
+      <div id="stage-grid" class="stage-grid"></div>
+    </div>
+  </section>
+
+  <!-- ================= 플레이 ================= -->
+  <section id="scr-play" class="screen" aria-label="조색">
+    <header class="play-top">
+      <button id="btn-back" class="icon-btn" aria-label="뒤로">←</button>
+      <div class="top-mid">
+        <span id="mode-name" class="mode-name">STAGE 1</span>
+        <span id="mode-sub" class="mode-sub">오렌지 주스</span>
+      </div>
+      <div class="top-right">
+        <button id="btn-hint" class="icon-btn" aria-label="도움말">?</button>
+        <button id="btn-sound2" class="icon-btn" aria-label="소리 켜기/끄기"><svg class="ico ico-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.2v5.6h3.6L13 19V5L7.6 9.2H4z" fill="currentColor"/><path d="M16.2 8.6a4.8 4.8 0 0 1 0 6.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M18.8 6.1a8.4 8.4 0 0 1 0 11.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><svg class="ico ico-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.2v5.6h3.6L13 19V5L7.6 9.2H4z" fill="currentColor"/><path d="M16.4 9.4l5 5.2M21.4 9.4l-5 5.2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      </div>
+    </header>
+
+    <div id="infinite-bar" class="infinite-bar" hidden>
+      <div class="inf-time"><span id="inf-time">60</span><i>초</i></div>
+      <div class="inf-track"><div id="inf-fill" class="inf-fill"></div></div>
+      <div class="inf-score"><span id="inf-score">0</span><i>점</i></div>
+      <div id="inf-combo" class="inf-combo">×0</div>
+    </div>
+
+    <div class="target-row">
+      <div class="target-card">
+        <div id="target-swatch" class="target-swatch"></div>
+        <div class="target-meta">
+          <span class="target-cap">목표 색</span>
+          <strong id="target-name" class="target-name">오렌지 주스</strong>
+        </div>
+      </div>
+      <div class="score-card">
+        <div id="score-ring" class="score-ring">
+          <div class="score-inner">
+            <span id="score-value" class="score-value">0</span>
+            <span class="score-pct">%</span>
+          </div>
+        </div>
+        <span class="score-cap">일치율</span>
+      </div>
+    </div>
+
+    <div class="bowl-area">
+      <div id="drop-layer" class="drop-layer"></div>
+      <div class="bowl-stack">
+        <div class="bowl-glow"></div>
+        <div class="bowl-shadow"></div>
+        <div id="bowl" class="bowl">
+          <div id="bowl-liquid" class="liquid"></div>
+          <div class="liquid-gloss"></div>
+          <div id="bowl-hint" class="bowl-hint">톡톡 짜 보세요</div>
+          <div class="bowl-rim"></div>
+        </div>
+      </div>
+      <div class="compare">
+        <div class="cmp-side">
+          <span id="cmp-target" class="cmp-swatch"></span>
+          <span class="cmp-label">목표</span>
+        </div>
+        <span class="cmp-eq">≈</span>
+        <div class="cmp-side">
+          <span id="cmp-cur" class="cmp-swatch"></span>
+          <span class="cmp-label">내 색</span>
+        </div>
+      </div>
+      <div id="drop-count" class="drop-count">0 방울</div>
+      <div id="recipe-chips" class="recipe-chips"></div>
+    </div>
+
+    <div class="tools-row">
+      <button id="btn-undo" class="tool-btn">↩ 되돌리기</button>
+      <button id="btn-clear" class="tool-btn">비우기</button>
+    </div>
+
+    <div id="tubes" class="tubes"></div>
+
+    <button id="btn-submit" class="submit-btn">제출하기</button>
+  </section>
+
+  <!-- ================= 결과 ================= -->
+  <div id="result" class="overlay" hidden>
+    <div class="result-card">
+      <p id="result-cap" class="result-cap">STAGE 1</p>
+      <div id="result-swatch" class="result-swatch"></div>
+      <div id="result-stars" class="stars"></div>
+      <h2 id="result-title" class="result-title">잘 섞었어요!</h2>
+      <p id="result-score" class="result-score">일치율 100%</p>
+      <p id="result-bonus" class="result-bonus"></p>
+      <div class="result-actions">
+        <button id="btn-retry" class="btn ghost small">다시 하기</button>
+        <button id="btn-next" class="btn primary small">다음 스테이지</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= 도감 ================= -->
+  <div id="dex" class="overlay" hidden>
+    <div class="dex-card">
+      <header class="dex-top">
+        <h2 class="dex-title">색상 도감</h2>
+        <button id="btn-dex-close" class="icon-btn" aria-label="닫기">✕</button>
+      </header>
+      <p id="dex-summary" class="dex-summary">0 / 36 수집</p>
+      <div id="dex-grid" class="dex-grid"></div>
+    </div>
+  </div>
+
+  <!-- ================= 도움말 ================= -->
+  <div id="help" class="overlay" hidden>
+    <div class="help-card">
+      <header class="dex-top">
+        <h2 class="dex-title">이렇게 해요</h2>
+        <button id="btn-help-close" class="icon-btn" aria-label="닫기">✕</button>
+      </header>
+      <ol class="help-list">
+        <li><b>목표 색</b>을 보고 물감을 떠올려요.</li>
+        <li>아래 <b>물감 튜브</b>를 톡톡 눌러 한 방울씩 짜요.</li>
+        <li><b>빨강+노랑=주황</b>, <b>노랑+파랑=초록</b>, <b>빨강+파랑=보라</b>, <b>빨강+하양=분홍</b>!</li>
+        <li>일치율이 <b>88%</b>를 넘으면 통과, <b>98%</b>면 별 셋.</li>
+        <li>실수했으면 <b>되돌리기</b>로 한 방울만 빼요.</li>
+      </ol>
+      <p class="help-note">완성한 색은 색상 도감에 차곡차곡 모여요.</p>
+    </div>
+  </div>
+
+</div>
+<script src="core.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
