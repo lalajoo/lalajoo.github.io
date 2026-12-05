@@ -520,11 +520,12 @@
       // 선택 노선 표시 링 (노선 색은 은은하게)
       if (onSel) {
         g.save();
-        g.globalAlpha = 0.3;
+        g.globalAlpha = 0.55;
+        g.setLineDash([2.6, 3.2]);
         g.beginPath();
-        g.arc(st.x, st.y, 16.4, 0, Math.PI * 2);
+        g.arc(st.x, st.y, 16.6, 0, Math.PI * 2);
         g.strokeStyle = selLine.hex;
-        g.lineWidth = 3.2;
+        g.lineWidth = 2.4;
         g.stroke();
         g.restore();
       }
