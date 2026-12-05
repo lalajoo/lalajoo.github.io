@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#FFF9F0"/>
+      <stop offset="0.55" stop-color="#EFF9F3"/>
+      <stop offset="1" stop-color="#FBEFDD"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="0.5" stop-color="#E9FAF4" stop-opacity="0.75"/>
+      <stop offset="1" stop-color="#D2EFE6" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="coral" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FF9C8F"/><stop offset="0.45" stop-color="#FF6B5E"/><stop offset="1" stop-color="#E5503F"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8AD3F2"/><stop offset="0.45" stop-color="#45B0E6"/><stop offset="1" stop-color="#2A8DC4"/>
+    </linearGradient>
+    <linearGradient id="lemon" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE58C"/><stop offset="0.45" stop-color="#FFCB2E"/><stop offset="1" stop-color="#E5A80F"/>
+    </linearGradient>
+    <linearGradient id="emerald" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7ADFB6"/><stop offset="0.45" stop-color="#2FC08B"/><stop offset="1" stop-color="#179A6A"/>
+    </linearGradient>
+    <linearGradient id="lav" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#C3B5F5"/><stop offset="0.45" stop-color="#9B86E8"/><stop offset="1" stop-color="#7A62CE"/>
+    </linearGradient>
+    <linearGradient id="cork" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F5CFA4"/><stop offset="0.5" stop-color="#D9A576"/><stop offset="1" stop-color="#B8804F"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1024" height="1024" rx="228" fill="url(#bg)"/>
+  <circle cx="286" cy="250" r="230" fill="#BFF0DE" opacity="0.45"/>
+  <circle cx="800" cy="300" r="190" fill="#FFE3C7" opacity="0.5"/>
+
+  <!-- 가운데 큰 시험관 -->
+  <g>
+    <rect x="392" y="236" width="240" height="560" rx="112" fill="url(#glass)" stroke="#77B7A6" stroke-opacity="0.45" stroke-width="7"/>
+    <clipPath id="bigclip">
+      <rect x="404" y="250" width="216" height="534" rx="98"/>
+    </clipPath>
+    <g clip-path="url(#bigclip)">
+      <rect x="404" y="562" width="216" height="230" fill="url(#coral)"/>
+      <rect x="404" y="478" width="216" height="84" fill="url(#lemon)"/>
+      <rect x="404" y="392" width="216" height="86" fill="url(#emerald)"/>
+    </g>
+    <ellipse cx="512" cy="252" rx="108" ry="24" fill="#FFFFFF" opacity="0.55" stroke="#77B7A6" stroke-opacity="0.35" stroke-width="5"/>
+    <rect x="432" y="292" width="30" height="330" rx="15" fill="#FFFFFF" opacity="0.55"/>
+    <!-- 코르크 -->
+    <rect x="452" y="176" width="120" height="62" rx="22" fill="url(#cork)"/>
+    <rect x="452" y="212" width="120" height="12" fill="#8B5A2B" opacity="0.22"/>
+  </g>
+
+  <!-- 왼쪽 시험관 -->
+  <g>
+    <rect x="150" y="392" width="156" height="404" rx="74" fill="url(#glass)" stroke="#77B7A6" stroke-opacity="0.42" stroke-width="6"/>
+    <clipPath id="lclip"><rect x="160" y="404" width="136" height="382" rx="64"/></clipPath>
+    <g clip-path="url(#lclip)">
+      <rect x="160" y="672" width="136" height="120" fill="url(#sky)"/>
+      <rect x="160" y="612" width="136" height="60" fill="url(#lav)"/>
+      <rect x="160" y="552" width="136" height="60" fill="url(#sky)"/>
+    </g>
+    <ellipse cx="228" cy="404" rx="70" ry="16" fill="#FFFFFF" opacity="0.5"/>
+    <rect x="178" y="432" width="20" height="230" rx="10" fill="#FFFFFF" opacity="0.5"/>
+  </g>
+
+  <!-- 오른쪽 시험관 -->
+  <g>
+    <rect x="718" y="336" width="156" height="460" rx="74" fill="url(#glass)" stroke="#77B7A6" stroke-opacity="0.42" stroke-width="6"/>
+    <clipPath id="rclip"><rect x="728" y="348" width="136" height="438" rx="64"/></clipPath>
+    <g clip-path="url(#rclip)">
+      <rect x="728" y="640" width="136" height="150" fill="url(#emerald)"/>
+      <rect x="728" y="560" width="136" height="80" fill="url(#coral)"/>
+    </g>
+    <ellipse cx="796" cy="348" rx="70" ry="16" fill="#FFFFFF" opacity="0.5"/>
+    <rect x="746" y="376" width="20" height="250" rx="10" fill="#FFFFFF" opacity="0.5"/>
+  </g>
+
+  <!-- 반짝이 -->
+  <g fill="#FFD98A">
+    <path d="M512 96l14 34 34 14-34 14-14 34-14-34-34-14 34-14z" opacity="0.9"/>
+    <path d="M330 176l9 22 22 9-22 9-9 22-9-22-22-9 22-9z" opacity="0.75"/>
+    <path d="M712 132l8 20 20 8-20 8-8 20-8-20-20-8 20-8z" opacity="0.8"/>
+  </g>
+</svg>

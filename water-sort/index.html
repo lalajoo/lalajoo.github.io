@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#fff8ee">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="물감 붓기">
+<meta name="description" content="같은 색 물감을 한 병에 모아 코르크를 닫는, 산뜻한 유리 시험관 물감 정리 퍼즐. 40 스테이지 + 무한 퍼즐.">
+<title>물감 붓기 퍼즐 · WATER SORT</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ============================ 홈 ============================ -->
+  <section id="screen-home" class="screen is-on">
+    <div class="home-glow" aria-hidden="true"></div>
+    <div class="home-top">
+      <p class="home-eyebrow">WATER SORT · 유리공방 퍼즐</p>
+      <h1 class="home-title">물감 붓기</h1>
+      <p class="home-sub">같은 색 물감끼리 한 병에 모아<br>코르크를 닫아 주세요</p>
+    </div>
+
+    <div class="home-art" id="home-art-wrap" aria-hidden="true">
+      <canvas id="home-art"></canvas>
+    </div>
+
+    <div class="home-status" id="home-status">스테이지 1 · 별 0개</div>
+
+    <div class="home-actions">
+      <button id="btn-play" class="btn btn-primary btn-lg">시작하기</button>
+      <div class="home-row">
+        <button id="btn-stages" class="btn btn-soft">스테이지</button>
+        <button id="btn-endless" class="btn btn-soft">무한 퍼즐</button>
+        <button id="btn-mute-home" class="btn btn-soft btn-icon" aria-label="소리 켜기/끄기">🔔</button>
+      </div>
+      <button id="btn-help" class="btn-link">놀이 방법</button>
+    </div>
+    <p class="home-foot">만든 사람 · 청솔제이</p>
+  </section>
+
+  <!-- ========================== 스테이지 ========================== -->
+  <section id="screen-stages" class="screen">
+    <header class="hud">
+      <button id="btn-stages-home" class="hud-btn" aria-label="홈으로">⌂</button>
+      <div class="hud-title">
+        <b>스테이지</b>
+        <span id="stages-progress">0 / 40</span>
+      </div>
+      <div class="hud-coins"><i>●</i><b id="stages-coins">0</b></div>
+    </header>
+    <div class="stage-scroll">
+      <div class="stage-grid" id="stage-grid"></div>
+    </div>
+    <div class="stage-foot">
+      <button id="btn-stages-back" class="btn btn-soft">← 홈으로</button>
+      <button id="btn-stages-endless" class="btn btn-primary">무한 퍼즐</button>
+    </div>
+  </section>
+
+  <!-- ============================ 게임 ============================ -->
+  <section id="screen-game" class="screen">
+    <header class="hud hud-game">
+      <button id="btn-home" class="hud-btn" aria-label="그만두기">‹</button>
+      <div class="hud-title">
+        <b id="game-title">첫 방울</b>
+        <span id="game-sub">스테이지 1 · 0수</span>
+      </div>
+      <div class="hud-coins"><i>●</i><b id="game-coins">0</b></div>
+      <button id="btn-mute" class="hud-btn" aria-label="소리 켜기/끄기">🔔</button>
+    </header>
+
+    <div class="board-wrap" id="board-wrap">
+      <canvas id="board"></canvas>
+      <div class="board-toast" id="board-toast" aria-live="polite"></div>
+    </div>
+
+    <div class="dock">
+      <button id="btn-undo" class="dock-btn" aria-label="되돌리기"><i>↺</i><span>되돌리기</span></button>
+      <button id="btn-hint" class="dock-btn" aria-label="힌트"><i>💡</i><span>힌트</span></button>
+      <button id="btn-add" class="dock-btn" aria-label="빈 병 하나 더"><i>＋</i><span id="add-label">병 추가</span></button>
+      <button id="btn-reset" class="dock-btn" aria-label="다시 풀기"><i>⟳</i><span>다시</span></button>
+    </div>
+  </section>
+
+  <!-- ========================== 오버레이 ========================== -->
+  <div id="overlay-clear" class="overlay" hidden>
+    <div class="sheet">
+      <p class="sheet-eyebrow" id="clear-eyebrow">STAGE CLEAR</p>
+      <div class="sheet-stars" id="clear-stars"><i>★</i><i>★</i><i>★</i></div>
+      <h2 class="sheet-title" id="clear-title">첫 방울 완성!</h2>
+      <p class="sheet-sub" id="clear-sub">8수 만에 물감을 모두 정리했어요</p>
+      <div class="sheet-coins"><i>●</i><b id="clear-coins">+40</b><span>코인</span></div>
+      <div class="sheet-actions">
+        <button id="btn-next" class="btn btn-primary btn-lg">다음 스테이지</button>
+        <div class="sheet-row">
+          <button id="btn-retry" class="btn btn-soft">다시 풀기</button>
+          <button id="btn-clear-stages" class="btn btn-soft">스테이지 목록</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="overlay-help" class="overlay" hidden>
+    <div class="sheet sheet-help">
+      <h2 class="sheet-title">놀이 방법</h2>
+      <ol class="help-list">
+        <li>시험관을 <b>탭</b>해 들고, 다른 병을 <b>탭</b>하면 물감이 부어져요.</li>
+        <li>같은 색 위로만 붓고, 빈 병에는 아무 색이나 부을 수 있어요.</li>
+        <li>한 병이 <b>같은 색 4칸</b>으로 가득 차면 코르크가 닫혀요.</li>
+        <li>모든 색이 완성되면 스테이지 클리어! 막히면 <b>병 추가</b>와 <b>되돌리기</b>를 써 보세요.</li>
+      </ol>
+      <button id="btn-help-close" class="btn btn-primary btn-lg">알겠어요</button>
+    </div>
+  </div>
+
+</div>
+<script src="levels.js"></script>
+<script src="core.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
