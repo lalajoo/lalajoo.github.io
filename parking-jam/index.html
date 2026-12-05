@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#f4efe4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="쓱쓱 주차장 탈출">
+<meta name="description" content="쓱쓱 주차장 탈출 — 미니어처 주차장에서 차를 밀어 출구로 빼는 두뇌 퍼즐. 40 스테이지 + Jam 올클리어 + 무한 퍼즐.">
+<title>쓱쓱 주차장 탈출 · PARKING JAM</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23f4efe4'/%3E%3Crect x='10' y='14' width='30' height='34' rx='8' fill='%238f9299'/%3E%3Crect x='18' y='31' width='20' height='11' rx='4' fill='%23e8455a'/%3E%3Ccircle cx='22' cy='33' r='2' fill='%23fff3d6'/%3E%3Ccircle cx='34' cy='33' r='2' fill='%23fff3d6'/%3E%3Cpath d='M46 33h10M52 29l4 4-4 4' stroke='%236fb7e8' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+  <span class="cloud c1"></span><span class="cloud c2"></span>
+  <span class="hill h1"></span><span class="hill h2"></span>
+</div>
+
+<div id="app">
+
+  <!-- ==================== HOME ==================== -->
+  <section id="screen-home" class="screen is-active" aria-label="홈">
+    <header class="hdr">
+      <div class="brand">청솔제이</div>
+      <div class="hdr-btns">
+        <button id="btn-help" class="icon-btn" type="button" aria-label="게임 방법">?</button>
+        <button id="btn-sound-home" class="icon-btn" type="button" aria-label="소리 켜기/끄기"><svg class="ico-snd" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z" fill="currentColor"/><path class="snd-wave" d="M15.4 9.2a4 4 0 0 1 0 5.6M17.8 6.8a7.4 7.4 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="snd-x" d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>
+      </div>
+    </header>
+
+    <div class="home-main">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 220 180" class="logo-svg">
+          <defs>
+            <linearGradient id="pjSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#bfe4f6"/><stop offset="1" stop-color="#eaf6f0"/>
+            </linearGradient>
+            <linearGradient id="pjRoad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#9aa0a8"/><stop offset="1" stop-color="#7b818a"/>
+            </linearGradient>
+            <linearGradient id="pjLot" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#a8adb6"/><stop offset="1" stop-color="#8d929b"/>
+            </linearGradient>
+            <linearGradient id="pjCar" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ff7d8c"/><stop offset="0.55" stop-color="#e8455a"/><stop offset="1" stop-color="#c93449"/>
+            </linearGradient>
+            <linearGradient id="pjGlass" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f4fbff"/><stop offset="1" stop-color="#a9d5ea"/>
+            </linearGradient>
+            <linearGradient id="pjGrass" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#a9d98a"/><stop offset="1" stop-color="#7fbd67"/>
+            </linearGradient>
+          </defs>
+          <rect x="6" y="10" width="208" height="160" rx="26" fill="url(#pjSky)"/>
+          <circle cx="176" cy="42" r="17" fill="#ffe9a8"/>
+          <ellipse cx="60" cy="42" rx="26" ry="10" fill="#ffffff" opacity=".8"/>
+          <ellipse cx="83" cy="36" rx="16" ry="10" fill="#ffffff" opacity=".8"/>
+          <rect x="24" y="118" width="150" height="34" rx="8" fill="url(#pjRoad)"/>
+          <rect x="24" y="58" width="122" height="60" rx="10" fill="url(#pjLot)"/>
+          <g stroke="#f7f4ec" stroke-width="2.4" opacity=".85">
+            <path d="M56 60v54M88 60v54M120 60v54"/>
+            <path d="M26 90h118"/>
+          </g>
+          <rect x="30" y="128" width="30" height="6" rx="3" fill="#f7f4ec" opacity=".9"/>
+          <rect x="70" y="128" width="30" height="6" rx="3" fill="#f7f4ec" opacity=".9"/>
+          <rect x="110" y="128" width="30" height="6" rx="3" fill="#f7f4ec" opacity=".9"/>
+          <rect x="20" y="48" width="128" height="12" rx="6" fill="url(#pjGrass)"/>
+          <g fill="#ff9db2"><circle cx="34" cy="54" r="3"/><circle cx="52" cy="54" r="3"/><circle cx="70" cy="54" r="3"/><circle cx="88" cy="54" r="3"/><circle cx="106" cy="54" r="3"/><circle cx="124" cy="54" r="3"/></g>
+          <g>
+            <rect x="42" y="70" width="44" height="19" rx="8" fill="#5b6270" opacity=".35"/>
+            <rect x="40" y="66" width="44" height="19" rx="8" fill="url(#pjCar)" stroke="#b93248" stroke-width="1.6"/>
+            <rect x="50" y="69" width="15" height="13" rx="4" fill="url(#pjGlass)"/>
+            <rect x="68" y="69" width="10" height="13" rx="3.5" fill="#e9a7b2" opacity=".9"/>
+            <circle cx="46" cy="71" r="2.2" fill="#fff3d6"/>
+            <circle cx="78" cy="71" r="2.2" fill="#fff3d6"/>
+            <rect x="45" y="63" width="7" height="4" rx="2" fill="#4c525e"/>
+            <rect x="72" y="63" width="7" height="4" rx="2" fill="#4c525e"/>
+            <rect x="45" y="84" width="7" height="4" rx="2" fill="#4c525e"/>
+            <rect x="72" y="84" width="7" height="4" rx="2" fill="#4c525e"/>
+          </g>
+          <g>
+            <rect x="96" y="72" width="34" height="16" rx="7" fill="#5b6270" opacity=".3"/>
+            <rect x="94" y="68" width="34" height="16" rx="7" fill="#6fb7e8" stroke="#3d85b8" stroke-width="1.4"/>
+            <rect x="103" y="71" width="12" height="10" rx="3" fill="url(#pjGlass)"/>
+            <circle cx="99" cy="73" r="1.8" fill="#fff3d6"/>
+          </g>
+          <g stroke="#ffffff" stroke-width="4" stroke-linecap="round" fill="none" opacity=".95">
+            <path d="M150 122h22"/><path d="M166 116l6 6-6 6"/>
+          </g>
+          <circle cx="46" cy="104" r="4" fill="#f6c93f" stroke="#c79a19" stroke-width="1.4"/>
+        </svg>
+      </div>
+
+      <h1 class="title-h1">
+        <span class="t-line1">쓱쓱</span>
+        <span class="t-line2">주차장 탈출</span>
+        <span class="t-en">PARKING JAM</span>
+      </h1>
+      <p class="tagline">차를 <b>쓱 밀어</b> 도로로 빼는 미니어처 퍼즐</p>
+
+      <div class="actions">
+        <button id="btn-stages" class="btn btn-primary" type="button">
+          <span class="btn-label">스테이지</span>
+          <span class="btn-sub"><b id="home-cleared">0</b> / 40 클리어</span>
+        </button>
+        <button id="btn-jam" class="btn btn-jam" type="button">
+          <span class="btn-label">Jam 올클리어</span>
+          <span class="btn-sub">주차장의 모든 차를 빼기 · <b id="home-jam">0</b>/40</span>
+        </button>
+        <button id="btn-endless" class="btn btn-ghost" type="button">
+          <span class="btn-label">무한 퍼즐</span>
+          <span class="btn-sub">끝없이 이어지는 주차 퍼즐</span>
+        </button>
+      </div>
+
+      <div class="best-card">
+        <span class="best-label">★</span><b id="home-stars">0</b><span class="best-unit">/120</span>
+        <span class="best-sep">·</span>
+        <span class="best-label">Jam ★</span><b id="home-jamstars">0</b><span class="best-unit">/120</span>
+      </div>
+
+      <div class="howto">
+        <div class="how"><i>1</i><span>차를 앞으로<br>쓱 밀기</span></div>
+        <div class="arr">›</div>
+        <div class="how"><i>2</i><span>막은 차가<br>비키면</span></div>
+        <div class="arr">›</div>
+        <div class="how"><i>3</i><span>도로로<br>탈출!</span></div>
+      </div>
+    </div>
+
+    <footer class="home-foot">© 2026 청솔제이 · PARKING JAM v1.0</footer>
+  </section>
+
+  <!-- ==================== STAGES ==================== -->
+  <section id="screen-stages" class="screen" aria-label="스테이지 선택">
+    <header class="hdr hdr-stages">
+      <button id="btn-back-home" class="icon-btn" type="button" aria-label="뒤로">‹</button>
+      <h2 class="hdr-title">스테이지</h2>
+      <div class="stage-total"><b id="stage-cleared">0</b><span>/40</span></div>
+    </header>
+    <div class="mode-switch" role="tablist">
+      <button id="tab-classic" class="mode-btn is-on" type="button" role="tab">내 차만</button>
+      <button id="tab-jam" class="mode-btn" type="button" role="tab">Jam 올클리어</button>
+    </div>
+    <div class="stage-legend">
+      <span><i class="lg-red"></i>내 차</span>
+      <span><i class="lg-road"></i>오른쪽·아래는 도로</span>
+      <span><i class="lg-pillar-l"></i>기둥은 못 움직여요</span>
+    </div>
+    <div id="stage-grid" class="stage-grid"></div>
+    <p class="stage-note" id="stage-note">별 3개는 <b>최소 이동</b>으로 풀었을 때 · 순서대로 열려요</p>
+  </section>
+
+  <!-- ==================== GAME ==================== -->
+  <section id="screen-game" class="screen" aria-label="게임">
+    <div class="hud">
+      <div class="hud-left">
+        <div id="hud-title" class="hud-title">스테이지 1 · 첫 시동</div>
+        <div class="hud-chips">
+          <span id="hud-mode" class="chip chip-mode">내 차만</span>
+          <span class="chip chip-par">최소 <b id="hud-par">1</b>수</span>
+        </div>
+      </div>
+      <div class="hud-right">
+        <div id="hud-moves" class="move-chip"><b>0</b><span>수</span></div>
+        <button id="btn-sound" class="icon-btn sm" type="button" aria-label="소리 켜기/끄기"><svg class="ico-snd" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z" fill="currentColor"/><path class="snd-wave" d="M15.4 9.2a4 4 0 0 1 0 5.6M17.8 6.8a7.4 7.4 0 0 1 0 10.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="snd-x" d="M16 9.5l5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button>
+        <button id="btn-home" class="icon-btn sm" type="button" aria-label="홈으로">⌂</button>
+      </div>
+    </div>
+
+    <div class="tipbar"><div id="tip" class="tip">차를 손가락으로 앞으로 쓱 밀어 보세요</div></div>
+
+    <div id="stage-wrap" class="stage-wrap">
+      <div id="board" class="board">
+        <canvas id="cv"></canvas>
+        <div id="toast" class="toast" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <div class="dock">
+      <button id="btn-undo" class="tool" type="button" aria-label="되돌리기"><span>↶</span><em>되돌리기</em></button>
+      <button id="btn-reset" class="tool" type="button" aria-label="초기화"><span>⟲</span><em>초기화</em></button>
+      <button id="btn-hint" class="tool" type="button" aria-label="힌트"><span>✦</span><em>힌트</em></button>
+    </div>
+  </section>
+</div>
+
+<div id="overlay" class="overlay" hidden>
+  <div id="panel" class="panel" role="dialog" aria-modal="true"></div>
+</div>
+
+<noscript><p class="noscript">이 게임을 하려면 JavaScript를 켜 주세요. / Please enable JavaScript.</p></noscript>
+
+<script src="core.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
