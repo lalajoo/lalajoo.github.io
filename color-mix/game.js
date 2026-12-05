@@ -476,6 +476,11 @@
   }
 
   function enterPlay() {
+    closeResult();
+    $('dex').hidden = true;
+    $('help').hidden = true;
+    clearTimeout(autoTimer);
+    $('bowl').classList.remove('perfect');
     showScreen('play');
     lastSubmitted = false;
     paused = false;
