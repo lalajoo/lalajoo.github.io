@@ -1770,7 +1770,7 @@
 
   /* ---------------------------------------------------------------- 입력 */
   var pointers = new Map();
-  var drag = null, lastTap = { t: 0, x: 0, y: 0 }, pinch = null;
+  var drag = null, lastTap = { t: 0, x: 0, y: 0 }, pinch = null, zoomCooldownUntil = 0;
 
   function canvasPoint(e) {
     var rect = scene.getBoundingClientRect();
@@ -1858,6 +1858,7 @@
   function handleTap(wx, wy, sx, sy, now) {
     var st = C.state();
     if (st.done || st.paused) return;
+    if (now < zoomCooldownUntil) { lastTap = { t: 0, x: 0, y: 0 }; return; }
     // 더블탭 → 확대/원복
     var isDouble = (now - lastTap.t < 330) && Math.hypot(sx - lastTap.x, sy - lastTap.y) < 30;
     lastTap = { t: now, x: sx, y: sy };
@@ -1909,6 +1910,8 @@
     needsDraw = true;
     updateHud();
     SFX.tap();
+    lastTap = { t: 0, x: 0, y: 0 };
+    zoomCooldownUntil = performance.now() + 150;
   }
 
   var floatLayer = $('floaters');
