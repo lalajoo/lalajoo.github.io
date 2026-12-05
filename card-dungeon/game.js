@@ -371,7 +371,7 @@
       if (type === 'event') sub = '알 수 없는 일';
       var tips = {
         battle: '카드 보상 · 골드', elite: '희귀 카드 확률 UP', boss: '유물 3종 중 1',
-        treasure: '유물 3종 중 1', campfire: '회복 33% / 카드 강화',
+        treasure: '즉시 유물 1개 획득', campfire: '회복 33% / 카드 강화',
         shop: '카드 · 유물 · 카드 제거', event: '선택지 3 · 뜻밖의 변수'
       };
       html += '<button class="dcard" data-room="' + type + '" type="button">' +

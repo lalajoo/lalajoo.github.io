@@ -43,7 +43,7 @@
       hp: 78, energy: 3, unlock: 0,
       tag: '균형 · 입문',
       desc: '검과 방패의 기본기. 어떤 카드와도 어울리는 안정적인 시작.',
-      passive: '전투에서 이기면 체력 3 회복',
+      passive: '전투에서 이기면 체력 4 회복',
       deck: ['strike', 'strike', 'strike', 'strike', 'defend', 'defend', 'defend', 'defend', 'sting']
     },
     rogue: {
