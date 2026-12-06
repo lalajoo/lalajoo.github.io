@@ -444,7 +444,7 @@ button { font-family: inherit; }
 }
 .die__tag {
   position: absolute;
-  left: 50%; top: -8px;
+  left: 50%; top: auto; bottom: -11px;
   transform: translateX(-50%) scale(.7);
   font-size: 7px; font-weight: 900; letter-spacing: .8px;
   color: #4a3218;
