@@ -914,7 +914,7 @@
   el.btnContinue.addEventListener('click', function () {
     Sfx.ui();
     var p = loadProgress();
-    startStage(Math.min(30, p.cleared + 1));
+    startStage(p.cleared >= 30 ? 1 : Math.min(30, p.cleared + 1));
   });
 
   el.stageRegions.addEventListener('click', function (e) {
