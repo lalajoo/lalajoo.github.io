@@ -668,7 +668,7 @@
     }
     if (res.chicks + res.stars > 0) {
       sfx.rescue();
-      fx.push({ kind: 'float', x: st.lastCross ? 0 : C.W / 2, y: C.SHOOTER_Y - 3.2, text: '구출 +' + (res.chicks + res.stars), color: '#e58a1f', t: 0, dur: 1.1 });
+      fx.push({ kind: 'float', x: C.W / 2, y: C.SHOOTER_Y - 3.2, text: '구출 +' + (res.chicks + res.stars), color: '#e58a1f', t: 0, dur: 1.1 });
     }
     if (res.gained > 0) {
       var lp = res.placed ? C.center(res.placed.r, res.placed.c) : { x: C.W / 2, y: C.SHOOTER_Y - 3 };

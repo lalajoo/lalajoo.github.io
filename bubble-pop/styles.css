@@ -345,6 +345,33 @@ body {
 .btn.primary:active { box-shadow: 0 3px 0 #3f9ccb; }
 .btn.ghost { background: rgba(255, 255, 255, 0.7); }
 
+.home-guide {
+  display: flex;
+  gap: 8px;
+  width: min(100%, 320px);
+  margin-top: 16px;
+}
+
+.guide-item {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 9px 6px;
+  border-radius: 14px;
+  border: 1px solid #e0eef8;
+  background: rgba(255, 255, 255, 0.72);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink-faint);
+  text-align: center;
+  word-break: keep-all;
+}
+
+.guide-item .gi { font-size: 17px; line-height: 1; }
+
 .home-foot {
   display: flex;
   align-items: center;
