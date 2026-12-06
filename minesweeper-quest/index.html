@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#fff6e4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="지뢰찾기 탐험대">
+<meta name="description" content="파스텔 야외 탐험 톤의 클래식 지뢰찾기. 30개 탐험 스테이지와 클래식 모드, 첫 칸 안전 보장, 롱프레스 깃발, 코드 오픈, 탐험 힌트까지.">
+<title>지뢰찾기 탐험대 · MINESWEEPER QUEST</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ===================== SVG 심볼 ===================== -->
+  <svg class="sprite" aria-hidden="true" width="0" height="0" focusable="false">
+    <defs>
+      <symbol id="i-bomb" viewBox="0 0 24 24">
+        <path d="M15.2 8.9c1.7-1.7 3.4-1.3 3.4-1.3s.4 1.7-1.3 3.4" stroke="#c9904f" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <circle cx="19.3" cy="6.2" r="1.6" fill="#f2a94f"/>
+        <circle cx="19.3" cy="6.2" r="0.7" fill="#fff2c9"/>
+        <circle cx="10.6" cy="14.4" r="6.9" fill="#6d7b84"/>
+        <circle cx="8.3" cy="12.2" r="2.1" fill="#9fb0b9" opacity=".5"/>
+        <ellipse cx="7.9" cy="15.1" rx="1.15" ry=".8" fill="#ef9b96" opacity=".75"/>
+        <ellipse cx="13.3" cy="15.1" rx="1.15" ry=".8" fill="#ef9b96" opacity=".75"/>
+        <circle cx="8.6" cy="13.3" r="1" fill="#2f3a41"/>
+        <circle cx="12.6" cy="13.3" r="1" fill="#2f3a41"/>
+        <path d="M9.6 16.7c.6.6 1.4.6 2 0" stroke="#2f3a41" stroke-width="1" fill="none" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-flag" viewBox="0 0 24 24">
+        <path d="M6.6 21V3.6" stroke="#9a7448" stroke-width="2.1" stroke-linecap="round"/>
+        <path d="M7.6 4.4c3.2-1.5 5.2 1.3 8.4 0v7c-3.2 1.3-5.2-1.5-8.4 0z" fill="#e8765f"/>
+        <path d="M7.6 4.4c2.2-1 3.9.4 5.6.6v3.1c-1.7-.2-3.4-1.6-5.6-.6z" fill="#f29a86" opacity=".7"/>
+        <circle cx="6.6" cy="3.2" r="1.7" fill="#e8b959"/>
+      </symbol>
+      <symbol id="i-gem" viewBox="0 0 24 24">
+        <path d="M12 2.8 21 9.4 12 21.2 3 9.4z" fill="#8fd0d8"/>
+        <path d="M12 2.8 21 9.4 12 12.4 3 9.4z" fill="#b9e6e9"/>
+        <path d="M12 12.4 21 9.4 12 21.2z" fill="#67b5c2"/>
+        <path d="M12 2.8 15.6 9.4 12 12.4 8.4 9.4z" fill="#e9fbfc" opacity=".85"/>
+      </symbol>
+      <symbol id="i-compass" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9.2" fill="#fff5dd" stroke="#b08b56" stroke-width="1.6"/>
+        <circle cx="12" cy="12" r="6.4" fill="#fdf0d2" stroke="#d8bb8c" stroke-width=".9"/>
+        <path d="M15.6 8.4 13.2 13.2 8.4 15.6 10.8 10.8z" fill="#e8765f"/>
+        <path d="M10.8 10.8 13.2 13.2 15.6 8.4z" fill="#f6b0a0"/>
+        <circle cx="12" cy="12" r="1.1" fill="#8a6a45"/>
+      </symbol>
+      <symbol id="i-shovel" viewBox="0 0 24 24">
+        <path d="M13.4 3.4 20.6 10.6" stroke="#9a7448" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M11.6 5.2a2 2 0 0 1 2.8 0l4.4 4.4a2 2 0 0 1 0 2.8l-1.4 1.4-7.2-7.2z" fill="#c9d6b6"/>
+        <path d="M10.2 6.6 5.4 11.4c-1.9 1.9-1.6 6.2-1.6 6.2s4.3.3 6.2-1.6l4.8-4.8z" fill="#8fb2b0"/>
+        <path d="M10.2 6.6l2.8 2.8" stroke="#e8f2e2" stroke-width="1.2"/>
+      </symbol>
+      <symbol id="i-bulb" viewBox="0 0 24 24">
+        <path d="M12 2.8a6.4 6.4 0 0 0-3.6 11.7c.5.4.9 1.1.9 1.8v.6h5.4v-.6c0-.7.4-1.4.9-1.8A6.4 6.4 0 0 0 12 2.8z" fill="#f7d774"/>
+        <path d="M9.4 18.6h5.2M10.2 21h3.6" stroke="#b08b56" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M12 6.6v4.2M12 10.8l1.6-1.4" stroke="#fff6d6" stroke-width="1.2" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12.6" r="8" fill="#fff5dd" stroke="#a98a5c" stroke-width="1.7"/>
+        <path d="M12 8.4v4.4l3 1.8" stroke="#8a6a45" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        <path d="M9.4 3.4h5.2" stroke="#a98a5c" stroke-width="1.7" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-home" viewBox="0 0 24 24">
+        <path d="M4 11.4 12 4l8 7.4" fill="none" stroke="#8a6a45" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M6.4 10.6V20h11.2v-9.4" fill="#f4e3c4" stroke="#8a6a45" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M10.2 20v-4.6h3.6V20" fill="#e8b959" stroke="#8a6a45" stroke-width="1.4"/>
+      </symbol>
+      <symbol id="i-back" viewBox="0 0 24 24">
+        <path d="M14.6 5.4 8 12l6.6 6.6" fill="none" stroke="#8a6a45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24">
+        <path d="M4 9.6h3.4L12 5.6v12.8L7.4 14.4H4z" fill="#f4e3c4" stroke="#8a6a45" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M15.2 9.2a4 4 0 0 1 0 5.6M17.6 6.8a7.4 7.4 0 0 1 0 10.4" fill="none" stroke="#8a6a45" stroke-width="1.6" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-mute" viewBox="0 0 24 24">
+        <path d="M4 9.6h3.4L12 5.6v12.8L7.4 14.4H4z" fill="#efdcc0" stroke="#8a6a45" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M15.4 9.6l5 4.8M20.4 9.6l-5 4.8" stroke="#a58b68" stroke-width="1.7" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24">
+        <rect x="5.2" y="10.4" width="13.6" height="9.2" rx="2.4" fill="#e6d5b8" stroke="#a98a5c" stroke-width="1.5"/>
+        <path d="M8.4 10.4V8.2a3.6 3.6 0 0 1 7.2 0v2.2" fill="none" stroke="#a98a5c" stroke-width="1.6"/>
+        <circle cx="12" cy="15" r="1.4" fill="#a98a5c"/>
+      </symbol>
+      <symbol id="i-star" viewBox="0 0 24 24">
+        <path d="m12 3.4 2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 17.3l-5.4 2.9 1.1-6.1L3.2 9.8l6.1-.8z" fill="#f2c85c" stroke="#d9a93f" stroke-width="1"/>
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="m5.6 12.6 4.2 4.2 8.6-9.4" fill="none" stroke="#6fa86a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-chest" viewBox="0 0 48 44">
+        <path d="M5 18.4h38v18.2a4.2 4.2 0 0 1-4.2 4.2H9.2A4.2 4.2 0 0 1 5 36.6z" fill="#c98d4b"/>
+        <path d="M5 30.6h38v6a4.2 4.2 0 0 1-4.2 4.2H9.2A4.2 4.2 0 0 1 5 36.6z" fill="#b87c3d"/>
+        <path d="M5 18.4c0-7 8.5-11.6 19-11.6s19 4.6 19 11.6z" fill="#e3b076"/>
+        <path d="M5 18.4c0-7 8.5-11.6 19-11.6 3.9 0 7.5.6 10.5 1.8-5.4 1.1-9.8 3.4-10.6 9.8z" fill="#f0c894"/>
+        <path d="M5 23.4h38M5 34.4h38" stroke="#a8712f" stroke-width="2.1" opacity=".5"/>
+        <path d="M13.4 8.4v32.4M34.6 8.4v32.4" stroke="#a8712f" stroke-width="2.1" opacity=".28"/>
+        <rect x="18.8" y="20.4" width="10.4" height="12" rx="2.2" fill="#f7d98a" stroke="#a8712f" stroke-width="1.5"/>
+        <circle cx="24" cy="25.2" r="1.9" fill="#a8712f"/>
+        <path d="M24 25.2v3.2" stroke="#a8712f" stroke-width="1.6" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ===================== 홈 ===================== -->
+  <section id="screen-home" class="screen is-on">
+    <div class="home-scroll">
+      <div class="home-top">
+        <p class="eyebrow">MINESWEEPER QUEST</p>
+        <h1 class="home-title">지뢰찾기 <span>탐험대</span></h1>
+        <p class="home-sub">파스텔 초원과 모래언덕, 고대 유적을 누비며<br>보물상자를 찾아 떠나는 지뢰찾기</p>
+      </div>
+
+      <div class="home-art" id="home-art" aria-hidden="true">
+        <svg viewBox="0 0 380 230" preserveAspectRatio="xMidYMid meet" role="img" aria-label="초원과 보물상자, 귀여운 폭탄 캐릭터">
+          <defs>
+            <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#dff1f8"/><stop offset="1" stop-color="#f6f7e8"/>
+            </linearGradient>
+            <linearGradient id="hillG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#cfe3bd"/><stop offset="1" stop-color="#a8c9a0"/>
+            </linearGradient>
+            <linearGradient id="duneG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#f7e6c4"/><stop offset="1" stop-color="#eed3a5"/>
+            </linearGradient>
+          </defs>
+          <rect x="0" y="0" width="380" height="230" rx="26" fill="url(#skyG)"/>
+          <circle cx="316" cy="46" r="26" fill="#ffe8a8"/>
+          <circle cx="316" cy="46" r="18" fill="#fff3c9"/>
+          <g fill="#ffffff" opacity=".85">
+            <ellipse cx="82" cy="44" rx="26" ry="13"/><ellipse cx="102" cy="38" rx="18" ry="11"/>
+            <ellipse cx="214" cy="30" rx="20" ry="9"/><ellipse cx="230" cy="27" rx="13" ry="7"/>
+          </g>
+          <path d="M0 150c46-36 96-40 140-16 40 21 82 18 118-6 40-27 84-20 122 6v96H0z" fill="url(#hillG)"/>
+          <path d="M0 184c60-26 118-22 168 2 50 24 122 22 212-10v54H0z" fill="url(#duneG)"/>
+          <g opacity=".5" stroke="#8fb98a" stroke-width="2" stroke-linecap="round">
+            <path d="M40 176v-10M44 178v-7M36 178v-7"/><path d="M118 190v-9M122 192v-6M114 192v-6"/>
+            <path d="M300 182v-9M304 184v-6M296 184v-6"/>
+          </g>
+          <!-- 깃발 -->
+          <g transform="translate(74 104)">
+            <path d="M4 54V4" stroke="#9a7448" stroke-width="4" stroke-linecap="round"/>
+            <path d="M4 6c14-7 23 5 37 0v22c-14 5-23-7-37 0z" fill="#e8765f"/>
+            <path d="M4 6c9-4 15 1 21 3v9c-6-2-12-6-21-3z" fill="#f5a390" opacity=".8"/>
+            <circle cx="4" cy="3" r="4.4" fill="#e8b959"/>
+          </g>
+          <!-- 보물상자 -->
+          <g transform="translate(158 128)">
+            <ellipse cx="42" cy="56" rx="44" ry="8" fill="#c9a874" opacity=".35"/>
+            <path d="M4 24h76v26a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z" fill="#c98d4b"/>
+            <path d="M4 24h76v9H4z" fill="#e0ab6c"/>
+            <path d="M2 16a5 5 0 0 1 5-5h70a5 5 0 0 1 5 5v9H2z" fill="#e6b478"/>
+            <path d="M2 16a5 5 0 0 1 5-5h70a5 5 0 0 1 5 5v3H2z" fill="#f0c894"/>
+            <rect x="33" y="18" width="18" height="20" rx="3" fill="#f7d98a" stroke="#a8712f" stroke-width="2"/>
+            <circle cx="42" cy="26" r="2.6" fill="#a8712f"/>
+            <g fill="#8fd0d8">
+              <path d="M18 6l4 4-4 6-4-6z"/><path d="M64 2l5 5-5 7-5-7z"/>
+            </g>
+            <g fill="#f2c85c">
+              <circle cx="30" cy="2" r="2.4"/><circle cx="52" cy="-2" r="2"/>
+            </g>
+          </g>
+          <!-- 폭탄 캐릭터 -->
+          <g transform="translate(262 132)">
+            <ellipse cx="22" cy="52" rx="26" ry="6" fill="#c9a874" opacity=".3"/>
+            <circle cx="22" cy="28" r="21" fill="#6d7b84"/>
+            <circle cx="14" cy="20" r="6.4" fill="#9fb0b9" opacity=".45"/>
+            <ellipse cx="12" cy="32" rx="3.4" ry="2.4" fill="#ef9b96" opacity=".8"/>
+            <ellipse cx="32" cy="32" rx="3.4" ry="2.4" fill="#ef9b96" opacity=".8"/>
+            <circle cx="15" cy="27" r="2.8" fill="#2f3a41"/>
+            <circle cx="29" cy="27" r="2.8" fill="#2f3a41"/>
+            <circle cx="16" cy="26" r=".9" fill="#fff"/>
+            <circle cx="30" cy="26" r=".9" fill="#fff"/>
+            <path d="M18 36c2.4 2.2 5.6 2.2 8 0" stroke="#2f3a41" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <path d="M34 12c4-4 8-2.6 8-2.6s.6 4-3 8" stroke="#c9904f" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <circle cx="44" cy="6" r="4" fill="#f2a94f"/>
+            <circle cx="44" cy="6" r="1.7" fill="#fff2c9"/>
+          </g>
+          <!-- 나침반 -->
+          <g transform="translate(24 26)" opacity=".95">
+            <circle cx="16" cy="16" r="14" fill="#fff5dd" stroke="#b08b56" stroke-width="2.4"/>
+            <path d="M21.4 10.6 18 18l-7.4 3.4L14 14z" fill="#e8765f"/>
+            <circle cx="16" cy="16" r="1.6" fill="#8a6a45"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="home-body">
+        <div class="seg seg-mode" role="tablist" aria-label="플레이 방식">
+          <button class="seg-btn is-on" data-pane="expedition" role="tab" aria-selected="true">탐험 모드</button>
+          <button class="seg-btn" data-pane="classic" role="tab" aria-selected="false">클래식</button>
+        </div>
+
+        <div id="pane-expedition" class="pane is-on">
+          <button id="btn-continue" class="btn btn-primary btn-lg">
+            <span id="btn-continue-label">1탄부터 탐험 시작</span>
+            <svg class="btn-ico"><use href="#i-compass"></use></svg>
+          </button>
+          <button id="btn-stages" class="btn btn-soft">스테이지 선택 <b id="stage-progress-label">0 / 30</b></button>
+          <div class="region-list" id="region-list"></div>
+        </div>
+
+        <div id="pane-classic" class="pane">
+          <button class="diff-card" data-diff="beginner">
+            <span class="diff-badge">초급</span>
+            <span class="diff-meta"><b>9 × 9</b><em>지뢰 10개</em></span>
+            <span class="diff-best" id="best-beginner">기록 없음</span>
+          </button>
+          <button class="diff-card" data-diff="intermediate">
+            <span class="diff-badge">중급</span>
+            <span class="diff-meta"><b>10 × 14</b><em>지뢰 22개</em></span>
+            <span class="diff-best" id="best-intermediate">기록 없음</span>
+          </button>
+          <button class="diff-card" data-diff="expert">
+            <span class="diff-badge">고급</span>
+            <span class="diff-meta"><b>12 × 16</b><em>지뢰 32개</em></span>
+            <span class="diff-best" id="best-expert">기록 없음</span>
+          </button>
+          <p class="pane-note">최단 시간이 자동으로 저장돼요.</p>
+        </div>
+      </div>
+
+      <div class="home-tips">
+        <span><svg><use href="#i-shovel"></use></svg>첫 칸은 언제나 안전해요</span>
+        <span><svg><use href="#i-flag"></use></svg>길게 누르면 바로 깃발이 꽂혀요</span>
+        <span><svg><use href="#i-gem"></use></svg>숫자를 탭하면 주변을 한 번에 열어요</span>
+      </div>
+
+      <div class="home-foot">
+        <button id="btn-help" class="link-btn">놀이 방법</button>
+        <span class="dot">·</span>
+        <span class="made">만든 사람 청솔제이</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 스테이지 선택 ===================== -->
+  <section id="screen-stages" class="screen">
+    <header class="topbar">
+      <button id="btn-stages-back" class="icon-btn" aria-label="뒤로"><svg><use href="#i-back"></use></svg></button>
+      <div class="topbar-title"><b>탐험 스테이지</b><span>보물지도를 따라 30곳을 탐험해요</span></div>
+      <span class="icon-btn ghost" aria-hidden="true"><svg><use href="#i-compass"></use></svg></span>
+    </header>
+    <div class="stage-scroll">
+      <div id="stage-regions"></div>
+    </div>
+  </section>
+
+  <!-- ===================== 플레이 ===================== -->
+  <section id="screen-play" class="screen">
+    <header class="topbar">
+      <button id="btn-home" class="icon-btn" aria-label="홈으로"><svg><use href="#i-home"></use></svg></button>
+      <div class="topbar-title">
+        <b id="stage-title">1탄 · 첫 발걸음</b>
+        <span id="stage-sub">세이지 초원 · 7 × 7</span>
+      </div>
+      <button id="btn-sound" class="icon-btn" aria-label="소리 켜기/끄기"><svg><use href="#i-sound"></use></svg></button>
+    </header>
+
+    <div class="hud">
+      <div class="hud-chip" aria-label="남은 지뢰">
+        <svg><use href="#i-bomb"></use></svg><b id="hud-mines">6</b>
+      </div>
+      <div class="hud-chip" aria-label="경과 시간">
+        <svg><use href="#i-clock"></use></svg><b id="hud-time">0:00</b>
+      </div>
+      <button id="btn-hint" class="hud-chip hud-hint" aria-label="탐험 힌트">
+        <svg><use href="#i-bulb"></use></svg><b id="hud-hints">3</b><em>힌트</em>
+      </button>
+    </div>
+
+    <p class="tipbar" id="tipbar">첫 칸은 안전해요 — 마음껏 눌러 보세요</p>
+
+    <div class="goal" id="goal">
+      <svg aria-hidden="true"><use href="#i-gem"></use></svg>
+      <span id="goal-text">안전한 칸을 모두 열면 보물상자!</span>
+    </div>
+
+    <div class="board-wrap" id="board-wrap" aria-live="polite">
+      <div class="board" id="board" role="grid"></div>
+    </div>
+
+    <div class="dock">
+      <div class="mode-switch" role="group" aria-label="조작 모드">
+        <button class="mode-btn is-on" data-mode="dig" aria-pressed="true">
+          <svg><use href="#i-shovel"></use></svg><span>파기</span>
+        </button>
+        <button class="mode-btn" data-mode="flag" aria-pressed="false">
+          <svg><use href="#i-flag"></use></svg><span>깃발</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 결과 오버레이 -->
+    <div class="overlay" id="overlay" hidden>
+      <div class="confetti" id="confetti" aria-hidden="true"></div>
+      <div class="result-card" id="result-card" role="dialog" aria-modal="true" aria-labelledby="result-title">
+        <div class="result-art" id="result-art"></div>
+        <p class="result-eyebrow" id="result-eyebrow">STAGE CLEAR</p>
+        <h2 id="result-title">보물을 찾았어요!</h2>
+        <p class="result-desc" id="result-desc"></p>
+        <div class="result-stats" id="result-stats"></div>
+        <div class="result-actions" id="result-actions"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== 도움말 ===================== -->
+  <div class="sheet" id="sheet-help" hidden>
+    <div class="sheet-card">
+      <h2>놀이 방법</h2>
+      <ul class="help-list">
+        <li><b>첫 칸은 안전해요.</b> 처음 누른 칸과 주변 8칸에는 지뢰가 놓이지 않아요.</li>
+        <li><b>숫자</b>는 주변 8칸에 있는 지뢰의 개수예요.</li>
+        <li><b>깃발</b>은 지뢰라고 생각되는 칸에 꽂아 두는 표시예요. <b>길게 누르기</b>로도 바로 꽂을 수 있어요.</li>
+        <li><b>숫자 칸을 탭</b>하면 주변에 그 숫자만큼 깃발이 있을 때 나머지 칸을 한 번에 열어요.</li>
+        <li><b>힌트</b>는 안전한 칸 하나 또는 지뢰 하나를 알려 줘요. 스테이지마다 2~3번.</li>
+        <li>지뢰를 피해 <b>안전한 칸을 모두 열면</b> 보물상자가 열려요!</li>
+      </ul>
+      <button id="btn-help-close" class="btn btn-primary">알겠어요</button>
+    </div>
+  </div>
+</div>
+
+<script src="board.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
