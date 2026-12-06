@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>네모로직 픽셀 공방 · NONOGRAM STUDIO</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#fdf6ec">
+<meta name="description" content="행과 열의 숫자 단서만 보고 숨은 도트 그림을 완성하는 네모로직 퍼즐. 40 스테이지 · 오늘의 도트 · 내 공방 갤러리.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ───────────── 홈 ───────────── -->
+  <section class="screen is-active" id="screen-home">
+    <div class="home-inner">
+      <header class="brand">
+        <div class="brand-badge" aria-hidden="true">
+          <span class="bb-dot d1"></span><span class="bb-dot d2"></span><span class="bb-dot d3"></span>
+          <span class="bb-dot d4"></span><span class="bb-dot d5"></span><span class="bb-dot d6"></span>
+          <span class="bb-dot d7"></span><span class="bb-dot d8"></span><span class="bb-dot d9"></span>
+        </div>
+        <h1>네모로직<span class="accent">픽셀 공방</span></h1>
+        <p class="tagline">숫자 단서만 보고, 숨은 도트 그림을 완성해요</p>
+      </header>
+
+      <div class="home-menu">
+        <button class="menu-card wide primary" id="btn-continue">
+          <span class="mc-ico" aria-hidden="true">🖌️</span>
+          <span class="mc-body"><span class="mc-t">이어서 만들기</span><span class="mc-s" id="continue-sub">1탄 · 하트 쿠키</span></span>
+          <span class="mc-arrow" aria-hidden="true">›</span>
+        </button>
+        <button class="menu-card" id="btn-stages">
+          <span class="mc-ico" aria-hidden="true">🗂️</span>
+          <span class="mc-body"><span class="mc-t">공방 컬렉션</span><span class="mc-s">40 스테이지</span></span>
+        </button>
+        <button class="menu-card" id="btn-daily">
+          <span class="mc-ico" aria-hidden="true">📅</span>
+          <span class="mc-body"><span class="mc-t">오늘의 도트</span><span class="mc-s" id="daily-sub">8×8 · 매일 새 퍼즐</span></span>
+        </button>
+        <button class="menu-card" id="btn-gallery">
+          <span class="mc-ico" aria-hidden="true">🖼️</span>
+          <span class="mc-body"><span class="mc-t">내 공방 갤러리</span><span class="mc-s" id="gallery-sub">0 / 40 전시</span></span>
+        </button>
+        <button class="menu-card" id="btn-sound-home">
+          <span class="mc-ico" id="sound-ico-home" aria-hidden="true">🔊</span>
+          <span class="mc-body"><span class="mc-t">소리</span><span class="mc-s" id="sound-sub-home">켜짐 · 효과음</span></span>
+        </button>
+      </div>
+
+      <footer class="home-foot">
+        <span>청솔제이 · NONOGRAM STUDIO 1.0</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- ───────────── 스테이지 선택 ───────────── -->
+  <section class="screen" id="screen-stages">
+    <header class="topbar">
+      <button class="icon-btn" id="btn-stages-back" aria-label="뒤로">‹</button>
+      <div class="topbar-title"><h2>공방 컬렉션</h2><span id="stages-progress">0 / 40 완성</span></div>
+      <span class="topbar-pad" aria-hidden="true"></span>
+    </header>
+    <nav class="tabs" id="stage-tabs" aria-label="난이도"></nav>
+    <div class="stage-scroll">
+      <div class="stage-grid" id="stage-grid"></div>
+      <p class="stage-hint" id="stage-hint">단서를 보고 칠해 보세요. 완성하면 갤러리에 걸려요.</p>
+    </div>
+  </section>
+
+  <!-- ───────────── 플레이 ───────────── -->
+  <section class="screen" id="screen-play">
+    <header class="topbar play-top">
+      <button class="icon-btn" id="btn-play-back" aria-label="뒤로">‹</button>
+      <div class="topbar-title">
+        <h2 id="play-title">제1탄</h2>
+        <span id="play-sub">5×5 · 입문</span>
+      </div>
+      <button class="icon-btn" id="btn-sound" aria-label="소리">🔊</button>
+    </header>
+
+    <div class="statusbar">
+      <div class="hearts" id="hearts" aria-label="남은 하트"></div>
+      <div class="timer" id="play-timer">00:00</div>
+      <div class="progress" id="play-progress">0칸</div>
+      <div class="status-actions">
+        <button class="pill-btn" id="btn-undo" aria-label="되돌리기">↶ 되돌리기</button>
+        <button class="pill-btn hint" id="btn-hint" aria-label="힌트">💡 힌트<span id="hint-badge">0</span></button>
+      </div>
+    </div>
+
+    <div class="board-area" id="board-area">
+      <div class="play-area" id="play-area">
+        <div class="clue-corner" aria-hidden="true"></div>
+        <div class="col-clues" id="col-clues"></div>
+        <div class="row-clues" id="row-clues"></div>
+        <div class="grid" id="grid"></div>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <div class="mode-switch" role="group" aria-label="도구">
+        <button class="mode-btn is-on" id="mode-paint"><span class="mode-ic">■</span>색칠</button>
+        <button class="mode-btn" id="mode-mark"><span class="mode-ic">×</span>가위표</button>
+      </div>
+      <button class="auto-btn" id="btn-automark">자동 × 켜짐</button>
+    </div>
+  </section>
+
+  <!-- ───────────── 갤러리 ───────────── -->
+  <section class="screen" id="screen-gallery">
+    <header class="topbar">
+      <button class="icon-btn" id="btn-gallery-back" aria-label="뒤로">‹</button>
+      <div class="topbar-title"><h2>내 공방 갤러리</h2><span id="gallery-count">0 / 40 전시</span></div>
+      <span class="topbar-pad" aria-hidden="true"></span>
+    </header>
+    <div class="gallery-scroll">
+      <div class="gallery-wall" id="gallery-grid"></div>
+      <div class="gallery-empty" id="gallery-empty">
+        <div class="ge-ico" aria-hidden="true">🖼️</div>
+        <p>아직 액자가 비어 있어요.<br>퍼즐을 완성하면 이 벽에 작품이 걸려요.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────── 완성 연출 ───────────── -->
+  <div class="overlay" id="overlay-clear" aria-hidden="true">
+    <div class="sheet clear-sheet">
+      <p class="clear-kicker">작품 완성!</p>
+      <div class="clear-frame"><div class="clear-art" id="clear-art"></div></div>
+      <h3 id="clear-name">하트 쿠키</h3>
+      <p class="clear-theme" id="clear-theme">간식 · 5×5</p>
+      <div class="clear-stats">
+        <div><span id="clear-time">00:00</span><small>걸린 시간</small></div>
+        <div><span id="clear-mistakes">0</span><small>실수</small></div>
+        <div><span id="clear-hints">0</span><small>힌트</small></div>
+      </div>
+      <div class="sheet-actions">
+        <button class="btn primary" id="btn-next">다음 퍼즐</button>
+        <button class="btn ghost" id="btn-clear-gallery">갤러리 보기</button>
+        <button class="btn ghost" id="btn-clear-home">홈으로</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───────────── 실패 ───────────── -->
+  <div class="overlay" id="overlay-fail" aria-hidden="true">
+    <div class="sheet fail-sheet">
+      <div class="fail-ico" aria-hidden="true">💔</div>
+      <h3>하트를 다 썼어요</h3>
+      <p>괜찮아요, 다시 천천히 칠해 봐요.</p>
+      <div class="sheet-actions">
+        <button class="btn primary" id="btn-retry">다시 도전</button>
+        <button class="btn ghost" id="btn-fail-home">홈으로</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───────────── 작품 크게 보기 ───────────── -->
+  <div class="overlay" id="overlay-art" aria-hidden="true">
+    <div class="sheet art-sheet">
+      <div class="art-frame"><div class="art-big" id="art-big"></div></div>
+      <h3 id="art-name">하트 쿠키</h3>
+      <p class="art-meta" id="art-meta">간식 · 5×5</p>
+      <div class="sheet-actions"><button class="btn ghost" id="btn-art-close">닫기</button></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script src="puzzles.js"></script>
+<script src="core.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
