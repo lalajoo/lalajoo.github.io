@@ -395,14 +395,14 @@
     }
     var best = 16, cell;
     for (cell = NS.TUNING.maxCell; cell >= 14; cell--) {
-      var gw = Math.max(22, maxRow * (cell * 0.5) + 9);
-      var gh = Math.max(20, maxCol * (cell * 0.52) + 9);
+      var gw = Math.max(22, maxRow * (cell * 0.46) + 8);
+      var gh = Math.max(20, maxCol * (cell * 0.5) + 8);
       if (gw + n * cell <= availW && gh + n * cell <= availH) { best = cell; break; }
     }
     var pa = $('play-area');
     pa.style.setProperty('--cell', best + 'px');
-    pa.style.setProperty('--gutter-w', Math.max(22, maxRow * (best * 0.5) + 9) + 'px');
-    pa.style.setProperty('--gutter-h', Math.max(20, maxCol * (best * 0.52) + 9) + 'px');
+    pa.style.setProperty('--gutter-w', Math.max(22, maxRow * (best * 0.46) + 8) + 'px');
+    pa.style.setProperty('--gutter-h', Math.max(20, maxCol * (best * 0.5) + 8) + 'px');
     pa.style.setProperty('--n', String(n));
     $('grid').style.setProperty('--n', String(n));
     g.cellPx = best;
