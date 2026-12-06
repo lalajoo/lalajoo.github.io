@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#8a5a2b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="description" content="요트 다이스 — 주사위 5개를 3번까지 굴려 12칸 족보를 채우는 따뜻한 우드 트레이 보드게임. 솔로 최고 점수 도전과 똑똑한 AI 대전(쉬움·보통·어려움), 실시간 점수 미리보기.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>요트 다이스 · YACHT DICE</title>
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+<div id="app">
+
+  <!-- ============================================================= 홈 ==== -->
+  <section id="screen-home" class="screen is-on">
+    <div class="home">
+      <div class="home__top">
+        <div class="brand">
+          <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect x="6" y="22" width="30" height="30" rx="7" fill="#fdf6e9" stroke="#7a5230" stroke-width="2.4" transform="rotate(-8 21 37)"/>
+            <circle cx="14.5" cy="30.5" r="2.6" fill="#7a5230"/>
+            <circle cx="27.5" cy="30" r="2.6" fill="#7a5230"/>
+            <circle cx="21" cy="37.5" r="2.6" fill="#7a5230"/>
+            <circle cx="14.5" cy="45" r="2.6" fill="#7a5230"/>
+            <circle cx="27.5" cy="44.5" r="2.6" fill="#7a5230"/>
+            <rect x="30" y="10" width="28" height="28" rx="7" fill="#f2d9b0" stroke="#7a5230" stroke-width="2.4" transform="rotate(9 44 24)"/>
+            <circle cx="44" cy="24" r="3" fill="#a9532f"/>
+          </svg>
+          <div class="brand__text">
+            <h1>요트 다이스</h1>
+            <p>YACHT DICE</p>
+          </div>
+        </div>
+        <button id="btn-sound-home" class="icon-btn" aria-label="소리 켜기/끄기" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="ico-on" d="M4 9h3l5-4v14l-5-4H4z" fill="currentColor"/><path class="ico-on" d="M16 8.5c1.6 1.8 1.6 5.2 0 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path class="ico-on" d="M18.5 6c2.8 3.2 2.8 8.8 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path class="ico-off" d="M4 9h3l5-4v14l-5-4H4z" fill="currentColor"/><path class="ico-off" d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <div class="home__hero">
+        <div class="hero-tray">
+          <div class="hero-felt">
+            <div id="hero-dice" class="hero-dice" aria-hidden="true"></div>
+          </div>
+        </div>
+        <p class="hero-caption">주사위 5개, 3번까지 굴려 12칸 족보를 채우세요</p>
+        <div class="hero-tags"><span>12라운드</span><span>실시간 미리보기</span><span>AI 대전</span></div>
+      </div>
+
+      <div class="home__record">
+        <div class="record__main"><span>최고 점수</span><b id="home-best">0</b></div>
+        <div id="home-grade" class="grade-chip" data-grade="C">—</div>
+        <div id="home-best-note" class="record__note">아직 기록이 없어요 · 첫 항해를 시작해 보세요</div>
+      </div>
+
+      <div class="home__actions">
+        <button id="btn-solo" class="btn btn--primary btn--big">
+          <span class="btn__label">솔로 도전</span>
+          <span class="btn__sub">12라운드 최고 점수 &amp; 등급</span>
+        </button>
+        <button id="btn-battle" class="btn btn--gold">
+          <span class="btn__label">AI 대전</span>
+          <span class="btn__sub" id="battle-sub">폭시 · 보통</span>
+        </button>
+      </div>
+
+      <nav class="home__nav">
+        <button id="btn-stats" class="btn btn--ghost">기록</button>
+        <button id="btn-howto" class="btn btn--ghost">도움말</button>
+      </nav>
+
+      <div class="home__stats">
+        <div class="stat"><b id="home-games">0</b><span>플레이</span></div>
+        <div class="stat"><b id="home-yachts">0</b><span>요트</span></div>
+        <div class="stat"><b id="home-winrate">0%</b><span>대전 승률</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================= AI 난이도 == -->
+  <section id="screen-diff" class="screen">
+    <header class="sub-head">
+      <button id="btn-diff-back" class="icon-btn" aria-label="뒤로">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <h2>AI 대전</h2>
+      <div class="sub-head__note">상대를 고르세요</div>
+    </header>
+    <div class="sub-body">
+      <div id="diff-list" class="diff-list"></div>
+      <p class="sub-note">12라운드 동안 번갈아 굴려 총점이 높은 쪽이 이깁니다. 같은 족보 칸은 한 번만 쓸 수 있어요.</p>
+    </div>
+  </section>
+
+  <!-- =========================================================== 기록 ==== -->
+  <section id="screen-stats" class="screen">
+    <header class="sub-head">
+      <button id="btn-stats-back" class="icon-btn" aria-label="뒤로">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <h2>기록</h2>
+      <div class="sub-head__note">내 항해 일지</div>
+    </header>
+    <div class="sub-body">
+      <div class="stats-hero">
+        <div class="stats-best">
+          <span>최고 점수</span>
+          <b id="stats-best">0</b>
+          <em id="stats-grade">등급 —</em>
+        </div>
+        <div class="stats-grid">
+          <div><b id="stats-games">0</b><span>플레이</span></div>
+          <div><b id="stats-rounds">0</b><span>라운드</span></div>
+          <div><b id="stats-yachts">0</b><span>요트</span></div>
+          <div><b id="stats-straights">0</b><span>스트레이트</span></div>
+        </div>
+      </div>
+      <h3 class="stats-h3">AI 대전 전적</h3>
+      <div id="battle-table" class="battle-table"></div>
+      <p class="sub-note">기록은 이 기기 브라우저에만 저장됩니다.</p>
+    </div>
+  </section>
+
+  <!-- ========================================================== 도움말 === -->
+  <section id="screen-howto" class="screen">
+    <header class="sub-head">
+      <button id="btn-howto-back" class="icon-btn" aria-label="뒤로">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <h2>놀이 방법</h2>
+      <div class="sub-head__note">1분이면 충분해요</div>
+    </header>
+    <div class="sub-body howto">
+      <div class="howto__card">
+        <h3>1. 주사위 5개, 세 번까지</h3>
+        <p>굴리기 버튼을 누르면 주사위 5개가 나옵니다. 마음에 드는 주사위를 <b>탭해 잠그고(KEEP)</b> 남은 주사위만 다시 굴리세요. 한 턴에 최대 3번까지 굴릴 수 있습니다.</p>
+      </div>
+      <div class="howto__card">
+        <h3>2. 12칸 중 한 칸에 기록</h3>
+        <p>세 번 굴렸거나 만족스러우면 점수표에서 칸을 골라 기록합니다. <b>칸마다 한 번만</b> 쓸 수 있고, 12라운드가 끝나면 총점이 나옵니다.</p>
+      </div>
+      <div class="howto__card">
+        <h3>3. 반투명 숫자는 미리보기</h3>
+        <p>주사위 눈으로 지금 기록하면 받을 점수가 <b>빈 칸마다 반투명</b>으로 보입니다. 가장 점수가 높은 칸에는 금색 테두리가 켜져요. 족보가 완성되면 배너로 알려 줍니다.</p>
+      </div>
+      <div class="howto__card">
+        <h3>4. 위쪽 6칸 + 보너스 35점</h3>
+        <p>에이스~식스는 해당 눈의 합입니다. 위쪽 6칸 합계가 <b>63점 이상</b>이면 <b>+35점 보너스</b>를 받습니다. 보너스는 위쪽 칸이 다 찰 때 계산됩니다.</p>
+      </div>
+      <div class="howto__card">
+        <h3>5. 아래쪽 족보</h3>
+        <p><b>초이스</b> 5개 합 · <b>포카드</b> 같은 눈 4개(5개 합) · <b>풀하우스</b> 3+2(25점) · <b>S.스트레이트</b> 4개 연속(15점) · <b>L.스트레이트</b> 5개 연속(30점) · <b>요트</b> 같은 눈 5개(50점).</p>
+      </div>
+      <div class="howto__card">
+        <h3>6. 두 가지 모드</h3>
+        <p><b>솔로 도전</b>은 12라운드 최고 점수와 S/A/B/C 등급에 도전합니다. <b>AI 대전</b>은 콩이(쉬움)·폭시(보통)·사부(어려움)와 번갈아 굴려 총점을 겨룹니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ 게임 === -->
+  <section id="screen-game" class="screen">
+    <header class="hud">
+      <button id="btn-quit" class="icon-btn" aria-label="나가기">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="hud__mid">
+        <div id="hud-mode" class="hud__mode">솔로 도전</div>
+        <div class="hud__sub"><span id="hud-round">라운드 1 / 12</span><i class="dot">·</i><span id="hud-rolls">굴리기 3회</span></div>
+      </div>
+      <div class="hud__scores">
+        <div class="score-chip score-chip--me"><small>나</small><b id="hud-score">0</b></div>
+        <div class="score-chip score-chip--ai" id="hud-ai" hidden><small id="ai-face">🦊</small><b id="ai-score">0</b></div>
+      </div>
+      <button id="btn-sound-play" class="icon-btn" aria-label="소리 켜기/끄기" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="ico-on" d="M4 9h3l5-4v14l-5-4H4z" fill="currentColor"/><path class="ico-on" d="M16 8.5c1.6 1.8 1.6 5.2 0 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path class="ico-on" d="M18.5 6c2.8 3.2 2.8 8.8 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path class="ico-off" d="M4 9h3l5-4v14l-5-4H4z" fill="currentColor"/><path class="ico-off" d="M16 9l5 6M21 9l-5 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </header>
+
+    <div class="play">
+      <div class="tray-wrap">
+        <div class="tray">
+          <div class="tray__felt">
+            <div id="dice" class="dice-row" role="group" aria-label="주사위 5개"></div>
+          </div>
+        </div>
+        <div id="banner" class="banner" aria-live="polite" aria-hidden="true"><b></b><span></span></div>
+        <div class="rollbar">
+          <div id="roll-pips" class="rolls" aria-hidden="true"></div>
+          <button id="btn-roll" class="btn btn--roll">
+            <span id="roll-label">굴리기</span><b id="roll-count">3</b>
+          </button>
+        </div>
+        <p id="hint-line" class="hint-line">굴리기 버튼을 눌러 시작하세요</p>
+        <div id="best-hint" class="best-hint" hidden>
+          <span>지금 최고</span><b id="best-name">초이스</b><em id="best-score">0점</em>
+        </div>
+      </div>
+
+      <div id="sheet" class="sheet">
+        <div class="sheet__col">
+          <div class="sheet__head"><span>위쪽</span><em id="upper-progress">0 / 63</em></div>
+          <div id="col-upper" class="sheet__cells"></div>
+          <div id="bonus-row" class="sheet__foot">
+            <span>보너스 63+</span><b id="bonus-val">+35</b>
+          </div>
+        </div>
+        <div class="sheet__col">
+          <div class="sheet__head"><span>아래쪽</span><em>족보</em></div>
+          <div id="col-lower" class="sheet__cells"></div>
+          <div id="total-row" class="sheet__foot sheet__foot--total">
+            <span>합계</span><b id="total-val">0</b>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= 오버레이 == -->
+  <div id="overlay" class="overlay" hidden>
+    <div id="dialog" class="dialog" role="dialog" aria-modal="true">
+      <div id="dlg-badge" class="dlg-badge"></div>
+      <h3 id="dlg-title">제목</h3>
+      <p id="dlg-sub" class="dlg-sub"></p>
+      <div id="dlg-body" class="dlg-body"></div>
+      <div id="dlg-actions" class="dlg-actions"></div>
+    </div>
+  </div>
+
+</div>
+<script src="core.js?v=1"></script>
+<script src="game.js?v=1"></script>
+</body>
+</html>
