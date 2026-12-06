@@ -19,6 +19,7 @@
   var cellEls = {};
   var dieEls = [];
   var SPEED = 1;
+  var gameToken = 0;
 
   function delay(ms) { return Math.round(ms / SPEED); }
 
@@ -449,6 +450,7 @@
       difficulty: diff || SAVE.lastDiff,
       seed: seed == null ? ((Math.random() * 4294967295) >>> 0) : seed
     });
+    gameToken += 1;
     busy = false; settled = false;
     $('overlay').hidden = true;
     $('banner').classList.remove('is-on');
@@ -476,7 +478,8 @@
     animateRoll();
     renderHud(); renderSheet(); hintLine();
     var dice = G.dice.slice(0);
-    setTimeout(function () { if (G && !G.done) maybeHand(dice, 'me'); }, delay(240));
+    var tok = gameToken;
+    setTimeout(function () { if (tok === gameToken && G && !G.done) maybeHand(dice, 'me'); }, delay(240));
   }
 
   function doKeep(i) {
@@ -502,13 +505,14 @@
 
     busy = true;
     renderAll();
+    var tok = gameToken;
     if (G.done) {
-      setTimeout(function () { busy = false; showResult(); }, delay(620));
+      setTimeout(function () { if (tok !== gameToken) return; busy = false; showResult(); }, delay(620));
       return;
     }
     if (G.mode === 'battle' && G.turn === 2) {
       hintLine(C.AI[G.difficulty].name + ' 차례…');
-      setTimeout(function () { busy = false; runAI(); }, delay(520));
+      setTimeout(function () { if (tok !== gameToken) return; busy = false; runAI(); }, delay(520));
     } else {
       busy = false;
       renderAll();
@@ -540,7 +544,7 @@
       if (el) { el.classList.remove('is-hit'); void el.offsetWidth; el.classList.add('is-hit'); }
       busy = false;
       renderAll();
-      if (G.done) setTimeout(showResult, delay(760));
+      if (G.done) setTimeout(function () { if (G) showResult(); }, delay(760));
     }
     step();
   }
