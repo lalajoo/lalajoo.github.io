@@ -877,10 +877,12 @@
     } else if (st.mode === 'arcade') startArcade();
     else startStage(st.stage);
   });
-  btnSwap.addEventListener('click', function () {
+  function doSwap() {
     if (!st || fly || paused || st.cleared || st.gameOver) return;
     if (C.swap(st)) { sfx.click(); updateDock(); }
-  });
+  }
+  btnSwap.addEventListener('click', doSwap);
+  document.getElementById('next-wrap').addEventListener('click', doSwap);
   btnRainbow.addEventListener('click', function () {
     if (!st || fly || paused) return;
     if (C.useBooster(st, 'rainbow')) { sfx.booster(); updateDock(); }
