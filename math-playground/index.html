@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#fff3e4">
+<meta name="description" content="곧 초등학교에 가는 아이를 위한 수개념·덧셈·뺄셈 놀이 — 깡총 수학 놀이터">
+<title>🐰 깡총 수학 놀이터 · MATH PLAYGROUND</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+
+  <header id="topbar">
+    <button id="btn-home" class="icon-btn" aria-label="처음으로">🏠</button>
+    <div id="topbar-title">
+      <span class="brand-emoji">🐰</span>
+      <span class="brand-text">깡총 수학 놀이터</span>
+    </div>
+    <div id="topbar-stats">
+      <span id="stat-stars" class="stat star" aria-label="별">⭐ <b>0</b></span>
+      <span id="stat-carrots" class="stat carrot" aria-label="당근">🥕 <b>0</b></span>
+    </div>
+    <button id="btn-sound" class="icon-btn" aria-label="소리 켜고 끄기">🔊</button>
+  </header>
+
+  <main id="stage">
+
+    <!-- ─────────────────────────────── 홈 -->
+    <section id="screen-home" class="screen">
+      <div id="home-top">
+        <div id="mascot" class="mascot" aria-hidden="true"></div>
+        <div id="speech" class="speech">안녕! 나는 깡총이야.<br>같이 수 놀이하자! 🥕</div>
+      </div>
+
+      <div id="mode-grid">
+        <button class="mode-card tone-berry" data-mode="count">
+          <span class="mode-art" data-art="count"></span>
+          <span class="mode-text">
+            <span class="mode-title">콩콩 개수 세기</span>
+            <span class="mode-desc">딸기·별을 톡톡 세어 봐요</span>
+            <span class="mode-progress" data-progress="count">1단계부터</span>
+          </span>
+        </button>
+        <button class="mode-card tone-mint" data-mode="ten">
+          <span class="mode-art" data-art="ten"></span>
+          <span class="mode-text">
+            <span class="mode-title">10 만들기 짝꿍</span>
+            <span class="mode-desc">젤리를 채워 10을 만들어요</span>
+            <span class="mode-progress" data-progress="ten">1단계부터</span>
+          </span>
+        </button>
+        <button class="mode-card tone-cream" data-mode="add">
+          <span class="mode-art" data-art="add"></span>
+          <span class="mode-text">
+            <span class="mode-title">달콤 덧셈 베이커리</span>
+            <span class="mode-desc">쿠키를 모아 더해요</span>
+            <span class="mode-progress" data-progress="add">1단계부터</span>
+          </span>
+        </button>
+        <button class="mode-card tone-sky" data-mode="sub">
+          <span class="mode-art" data-art="sub"></span>
+          <span class="mode-text">
+            <span class="mode-title">퐁퐁 뺄셈 풍선</span>
+            <span class="mode-desc">풍선이 퐁 날아가요</span>
+            <span class="mode-progress" data-progress="sub">1단계부터</span>
+          </span>
+        </button>
+      </div>
+
+      <div id="home-actions">
+        <button id="btn-endless" class="big-btn tone-sun">
+          <span class="bb-emoji">🌈</span><span>무한 놀이</span>
+        </button>
+        <button id="btn-book" class="big-btn tone-pink">
+          <span class="bb-emoji">📔</span><span>스티커 북</span>
+          <span id="book-badge" class="book-badge" hidden>0</span>
+        </button>
+        <button id="btn-help" class="big-btn tone-soft">
+          <span class="bb-emoji">💡</span><span>이렇게 해요</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ─────────────────────────────── 놀이 -->
+    <section id="screen-play" class="screen" hidden>
+      <div id="play-hud">
+        <button id="btn-play-back" class="icon-btn small" aria-label="그만하기">←</button>
+        <div id="play-heading">
+          <span id="play-mode">개수 세기</span>
+          <span id="play-stage">1단계</span>
+        </div>
+        <div id="play-dots" class="dots" aria-label="문제 진행"></div>
+      </div>
+
+      <div id="play-body">
+        <div id="prompt" class="prompt">문제</div>
+        <div id="visual" class="visual"></div>
+        <div id="hint-bubble" class="hint-bubble" hidden>
+          <span class="hint-face">🐰</span>
+          <span id="hint-text">같이 세어 볼까?</span>
+        </div>
+      </div>
+
+      <div id="options" class="options"></div>
+    </section>
+
+    <!-- ─────────────────────────────── 결과 -->
+    <section id="screen-result" class="screen" hidden>
+      <div id="result-card">
+        <div id="result-mascot" class="mascot small"></div>
+        <h2 id="result-title">참 잘했어요!</h2>
+        <p id="result-sub">5문제를 모두 풀었어요</p>
+        <div id="result-stars" class="result-stars"></div>
+        <div id="result-rewards" class="result-rewards">
+          <span class="chip star">⭐ <b id="gain-stars">0</b></span>
+          <span class="chip carrot">🥕 <b id="gain-carrots">0</b></span>
+        </div>
+        <div id="result-actions">
+          <button id="btn-next" class="big-btn tone-mint">다음 단계 ▶</button>
+          <button id="btn-retry" class="big-btn tone-soft">한 번 더</button>
+          <button id="btn-to-home" class="big-btn tone-soft">놀이터로</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ─────────────────────────────── 스티커 북 -->
+  <div id="modal-book" class="modal" hidden>
+    <div class="sheet book-sheet">
+      <div class="sheet-head">
+        <h2>📔 나만의 스티커 북</h2>
+        <button class="icon-btn small" data-close="book" aria-label="닫기">✕</button>
+      </div>
+      <div class="book-tabs">
+        <button class="book-tab active" data-tab="draw">스티커 뽑기</button>
+        <button class="book-tab" data-tab="board">내 스티커 판</button>
+      </div>
+      <div class="book-bar">
+        <span class="chip star">⭐ <b id="book-stars">0</b></span>
+        <span class="book-tip">스티커 하나에 별 3개</span>
+      </div>
+
+      <div id="tab-draw" class="book-body">
+        <div id="sticker-grid" class="sticker-grid"></div>
+      </div>
+
+      <div id="tab-board" class="book-body" hidden>
+        <div id="sticker-board" class="sticker-board">
+          <div class="board-scene" aria-hidden="true"></div>
+          <div id="board-items" class="board-items"></div>
+          <div id="board-empty" class="board-empty">뽑은 스티커를 눌러서<br>여기 붙여 봐요!</div>
+        </div>
+        <div class="board-tools">
+          <span class="book-tip">끌어서 옮길 수 있어요</span>
+          <button id="btn-board-clear" class="mini-btn">모두 치우기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─────────────────────────────── 단계 고르기 -->
+  <div id="modal-stages" class="modal" hidden>
+    <div class="sheet stage-sheet">
+      <div class="sheet-head">
+        <h2 id="stage-title">단계를 골라요</h2>
+        <button class="icon-btn small" data-close="stages" aria-label="닫기">✕</button>
+      </div>
+      <div id="stage-grid" class="stage-grid"></div>
+    </div>
+  </div>
+
+  <!-- ─────────────────────────────── 도움말 -->
+  <div id="modal-help" class="modal" hidden>
+    <div class="sheet help-sheet">
+      <div class="sheet-head">
+        <h2>💡 이렇게 해요</h2>
+        <button class="icon-btn small" data-close="help" aria-label="닫기">✕</button>
+      </div>
+      <div class="help-body">
+        <ul>
+          <li><b>시간 제한이 없어요.</b> 아이가 생각하는 만큼 천천히 기다려 주세요.</li>
+          <li>그림을 <b>톡톡 눌러</b> 하나씩 세어 볼 수 있어요.</li>
+          <li>틀려도 괜찮아요. 그림이 <b>1, 2, 3…</b> 하고 같이 세어 줘요.</li>
+          <li>별을 모아 <b>스티커</b>를 뽑고, 스티커 판에 붙여 보세요.</li>
+          <li>4가지 놀이 × 10단계, 그리고 끝없는 <b>무한 놀이</b>가 있어요.</li>
+        </ul>
+        <p class="help-note">소리는 오른쪽 위 🔊 버튼으로 끌 수 있어요.<br>진행은 이 기기에 저절로 저장돼요.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+</div>
+<script src="core.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
