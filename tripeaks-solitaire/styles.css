@@ -906,6 +906,7 @@ body {
   border: 1px solid rgba(33, 51, 44, .14);
   font-size: 13.5px;
 }
+.stars-row[hidden] { display: none; }
 .stars-row {
   display: flex;
   justify-content: center;
