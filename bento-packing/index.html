@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#f7e7cf">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="description" content="끌어다 놓고 톡톡 돌려서 도시락을 꽉 채우는 폴리오미노 퍼즐 — 도시락 쏙쏙 정리">
+<title>도시락 쏙쏙 정리 · BENTO PACKING</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg id="gfx-defs" aria-hidden="true" focusable="false"></svg>
+
+<div id="app">
+  <!-- ══════════════ 홈 -->
+  <section id="screen-home" class="screen active">
+    <div class="home-top">
+      <div class="brand"><span class="brand-emoji">🍱</span><span class="brand-t">도시락 쏙쏙 정리<i>BENTO PACKING</i></span></div>
+      <button class="icon-btn" id="btn-sound" aria-label="소리 켜기/끄기">🔊</button>
+    </div>
+    <div class="home-hero" id="home-hero" aria-hidden="true"></div>
+    <p class="home-tag">끌어다 놓고, 톡톡 돌려서<br>한 칸도 남기지 말고 <b>쏙쏙!</b></p>
+    <div class="home-actions">
+      <button class="btn-main" id="btn-play">
+        <span>도시락 싸기</span><em id="home-progress">0 / 40</em>
+      </button>
+      <div class="home-row">
+        <button class="btn-card" id="btn-daily">
+          <span class="card-emoji">🌤️</span>
+          <span class="card-t">오늘의 도시락</span>
+          <span class="card-s" id="daily-date">오늘</span>
+        </button>
+        <button class="btn-card" id="btn-dex">
+          <span class="card-emoji">📖</span>
+          <span class="card-t">도시락 도감</span>
+          <span class="card-s" id="dex-count">0 / 40</span>
+        </button>
+      </div>
+    </div>
+    <div class="home-foot">
+      <button class="link-btn" id="btn-how">놀이 방법</button>
+      <span class="foot-dot">·</span>
+      <span class="foot-ver">v1.0</span>
+    </div>
+  </section>
+
+  <!-- ══════════════ 스테이지 목록 -->
+  <section id="screen-stages" class="screen">
+    <header class="hdr">
+      <button class="icon-btn back" id="btn-stages-back" aria-label="뒤로">‹</button>
+      <h1>도시락 <em>40</em></h1>
+      <span class="hdr-side" id="stages-progress">0 / 40</span>
+    </header>
+    <div class="stage-scroll" id="stage-list"></div>
+  </section>
+
+  <!-- ══════════════ 플레이 -->
+  <section id="screen-play" class="screen">
+    <header class="hdr play-hdr">
+      <button class="icon-btn back" id="btn-play-back" aria-label="뒤로">‹</button>
+      <div class="play-title"><b id="play-name">첫 도시락</b><span id="play-diff">입문</span></div>
+      <div class="play-tools">
+        <span class="moves" id="play-moves">0수</span>
+        <button class="icon-btn hint" id="btn-hint" aria-label="힌트">💡<em id="hint-count">3</em></button>
+        <button class="icon-btn" id="btn-play-sound" aria-label="소리 켜기/끄기">🔊</button>
+      </div>
+    </header>
+    <div class="play-progress"><i id="pbar-fill"></i></div>
+    <div class="board-area" id="board-area">
+      <div class="board-wrap" id="board-wrap">
+        <svg id="bento" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="도시락 판"></svg>
+        <div class="steam" id="steam" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      </div>
+      <p class="board-cap" id="board-cap">반찬을 끌어다 칸에 쏙!</p>
+    </div>
+    <div class="tray-area">
+      <div class="tray-head"><span>남은 반찬</span><span id="tray-count">4개</span></div>
+      <div class="tray" id="tray"></div>
+    </div>
+    <div id="ghost" class="ghost" aria-hidden="true"></div>
+    <div id="toast" class="toast" role="status"></div>
+  </section>
+
+  <!-- ══════════════ 도감 -->
+  <section id="screen-dex" class="screen">
+    <header class="hdr">
+      <button class="icon-btn back" id="btn-dex-back" aria-label="뒤로">‹</button>
+      <h1>도시락 도감</h1>
+      <span class="hdr-side" id="dex-head">0 / 40</span>
+    </header>
+    <div class="dex-scroll" id="dex-list"></div>
+  </section>
+</div>
+
+<!-- ══════════════ 완성 오버레이 -->
+<div class="overlay" id="overlay-clear" hidden>
+  <div class="panel clear-panel">
+    <div class="clear-mini" id="clear-mini"></div>
+    <h2>맛있는 도시락 완성! <span>🍱</span></h2>
+    <div class="stars" id="clear-stars"></div>
+    <p class="clear-sub" id="clear-sub">4수 만에 완성했어요</p>
+    <div class="clear-btns">
+      <button class="btn-main small" id="btn-next">다음 도시락</button>
+      <button class="btn-ghost" id="btn-retry">다시 싸기</button>
+      <button class="btn-ghost" id="btn-home">홈으로</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ 놀이 방법 -->
+<div class="overlay" id="overlay-how" hidden>
+  <div class="panel how-panel">
+    <h2>놀이 방법</h2>
+    <ul class="how-list">
+      <li><span>①</span><div><b>끌어다 쏙</b>아래 트레이의 반찬을 도시락 칸으로 끌어다 놓아요. 들어갈 자리가 반짝이고, 놓으면 쏙 들어가요.</div></li>
+      <li><span>②</span><div><b>톡톡 돌리기</b>반찬을 살짝 톡 누르면 90° 돌아가요. 도시락 안의 반찬을 끌어 빼거나 옮길 수도 있어요.</div></li>
+      <li><span>③</span><div><b>한 칸도 남기지 않기</b>모든 칸을 반찬으로 꽉 채우면 완성! 적게 옮길수록 별이 세 개예요.</div></li>
+    </ul>
+    <button class="btn-main small" id="btn-how-close">알겠어요</button>
+  </div>
+</div>
+
+<script src="core.js"></script>
+<script src="stages.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
