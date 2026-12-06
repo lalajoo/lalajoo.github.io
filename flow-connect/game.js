@@ -838,6 +838,12 @@
       html += '</div></div>';
     });
     host.innerHTML = html;
+    var cur = host.querySelector('.is-current');
+    if (cur) {
+      requestAnimationFrame(function () {
+        host.scrollTop = Math.max(0, cur.offsetTop - host.clientHeight * 0.42);
+      });
+    }
     var total = 0;
     Object.keys(save.stars).forEach(function (k) { total += save.stars[k] || 0; });
     $('#stage-stars').textContent = '★ ' + total + ' / ' + (MAX_STAGE * 3);
