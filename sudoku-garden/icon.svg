@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fdf8ea"/>
+      <stop offset="1" stop-color="#eef5e2"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b7d3ab"/>
+      <stop offset="1" stop-color="#7fa382"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="228" fill="url(#bg)"/>
+  <circle cx="800" cy="238" r="96" fill="#f7e3a2" opacity=".65"/>
+  <!-- 보드 -->
+  <rect x="196" y="250" width="632" height="596" rx="56" fill="#fffdf6" stroke="#3d5a44" stroke-width="18"/>
+  <g stroke="#3d5a44" stroke-width="12" stroke-linecap="round">
+    <path d="M406 250v596M618 250v596M196 448h632M196 648h632"/>
+  </g>
+  <g stroke="#dbe6d1" stroke-width="5">
+    <path d="M301 250v596M512 250v596M724 250v596M196 349h632M196 548h632M196 747h632"/>
+  </g>
+  <!-- 숫자 -->
+  <g fill="#4f7357" font-family="Helvetica, Arial, sans-serif" font-weight="bold" font-size="86" text-anchor="middle">
+    <text x="301" y="330">5</text>
+    <text x="512" y="330">3</text>
+    <text x="724" y="430">9</text>
+    <text x="301" y="530">6</text>
+    <text x="512" y="630">1</text>
+    <text x="724" y="729">2</text>
+    <text x="406" y="830">8</text>
+  </g>
+  <!-- 꽃 -->
+  <g transform="translate(742 812)">
+    <path d="M0 96V6" stroke="#7fa382" stroke-width="12" stroke-linecap="round"/>
+    <path d="M0 62c-34-2-50-24-46-56 32 3 48 24 46 56z" fill="url(#leaf)"/>
+    <circle cx="0" cy="-26" r="30" fill="#eeb69c"/>
+    <circle cx="-44" cy="6" r="27" fill="#f2c9b0"/>
+    <circle cx="44" cy="6" r="27" fill="#f2c9b0"/>
+    <circle cx="-27" cy="52" r="27" fill="#eeb69c"/>
+    <circle cx="27" cy="52" r="27" fill="#f2c9b0"/>
+    <circle cx="0" cy="20" r="23" fill="#f4dc9a"/>
+  </g>
+</svg>

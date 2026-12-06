@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#f6f2e4">
+<meta name="description" content="햇살 정원에서 숫자를 가꾸는 9×9 스도쿠 — 정원 산책 40스테이지와 매일 바뀌는 오늘의 정원">
+<title>🔢 스도쿠 가든 · SUDOKU GARDEN</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- 정원 배경 장식 -->
+  <div id="bg-deco" aria-hidden="true">
+    <svg class="deco deco-tl" viewBox="0 0 120 120" fill="none">
+      <path d="M8 112C22 84 34 66 58 52" stroke="#9dbc9e" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M34 78c-14-2-20-12-18-24 13 0 20 9 18 24z" fill="#cfe3c6"/>
+      <path d="M46 66c-12-6-14-17-8-27 11 4 15 15 8 27z" fill="#b8d6b0"/>
+      <circle cx="58" cy="46" r="9" fill="#f7dfa0"/>
+      <circle cx="58" cy="46" r="4" fill="#f3c96b"/>
+      <path d="M74 30c8 4 12 10 12 19" stroke="#9dbc9e" stroke-width="2" stroke-linecap="round"/>
+      <path d="M86 49c8-2 13-7 15-14-8-1-13 4-15 14z" fill="#cfe3c6"/>
+    </svg>
+    <svg class="deco deco-br" viewBox="0 0 140 140" fill="none">
+      <path d="M132 8C118 40 106 66 78 88" stroke="#9dbc9e" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M104 44c12 0 20-6 24-16-11-3-20 3-24 16z" fill="#b8d6b0"/>
+      <path d="M88 62c12 3 21-2 26-11-10-5-20-1-26 11z" fill="#cfe3c6"/>
+      <g transform="translate(78 88)">
+        <circle r="11" fill="#e9b79a"/>
+        <circle r="5.5" fill="#d99170"/>
+        <circle cx="-13" cy="4" r="7" fill="#f2c9b0"/>
+        <circle cx="13" cy="3" r="6.4" fill="#f2c9b0"/>
+        <circle cx="0" cy="-15" r="6" fill="#f2c9b0"/>
+      </g>
+      <circle cx="52" cy="104" r="4.5" fill="#f3d98b"/>
+      <circle cx="66" cy="118" r="3.4" fill="#e7c9a6"/>
+    </svg>
+    <svg class="deco deco-tr" viewBox="0 0 100 100" fill="none">
+      <circle cx="70" cy="26" r="14" fill="#f7e3a2" opacity=".75"/>
+      <path d="M18 84c10-16 22-26 38-32" stroke="#b6cfae" stroke-width="2" stroke-linecap="round"/>
+      <path d="M36 66c-9-1-14-7-13-15 9 1 14 6 13 15z" fill="#d3e6ca"/>
+    </svg>
+  </div>
+
+  <header id="topbar">
+    <button id="btn-back" class="icon-btn" aria-label="뒤로 가기" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <div id="top-title">
+      <span id="top-leaf" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M20 4C10 5 4 9 4 17c0 1.4.4 2.6 1 3.6C7 13 12 9 20 8c-1 6-4.6 9.6-11 11" fill="none" stroke="#6f9a78" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span id="top-title-text">스도쿠 가든</span>
+    </div>
+    <div id="top-right">
+      <div id="hearts" aria-label="남은 하트" hidden>
+        <span class="heart" data-i="0">♥</span><span class="heart" data-i="1">♥</span><span class="heart" data-i="2">♥</span>
+      </div>
+      <button id="btn-sound" class="icon-btn" aria-label="소리 켜고 끄기" aria-pressed="true">
+        <span class="snd-on">🔊</span><span class="snd-off" hidden>🔇</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="screens">
+
+    <!-- ───────────── 홈 -->
+    <section id="screen-home" class="screen">
+      <div id="home-hero">
+        <p class="eyebrow">S U D O K U &nbsp; G A R D E N</p>
+        <h1 class="logo">
+          <span class="logo-num">9</span><span class="logo-mid">×</span><span class="logo-num">9</span>
+          <span class="logo-text">스도쿠 가든</span>
+        </h1>
+        <p class="tagline">햇살 드는 정원에서, 숫자를 하나씩 가꿔요</p>
+      </div>
+
+      <div id="home-garden" aria-hidden="true">
+        <svg viewBox="0 0 340 150" fill="none">
+          <path d="M4 140c34-3 56-14 84-31 30-18 53-38 86-40 37-2 59 23 89 33 27 9 50 8 73 5" stroke="#c3d8b6" stroke-width="2.6" stroke-linecap="round"/>
+          <!-- 왼쪽 꽃무리 -->
+          <g transform="translate(44 118)">
+            <path d="M0 16V-2" stroke="#8fb08f" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M0 8c-8 0-12-5-12-11 8 0 12 4 12 11z" fill="#cfe3c6"/>
+            <g><circle cy="-10" r="7.4" fill="#eeb69c"/><circle cy="-10" r="3.2" fill="#d98f6d"/></g>
+          </g>
+          <g transform="translate(76 126)">
+            <path d="M0 12V0" stroke="#8fb08f" stroke-width="2" stroke-linecap="round"/>
+            <g><circle cy="-4" r="6" fill="#f4dc9a"/><circle cy="-4" r="2.6" fill="#e6c268"/></g>
+          </g>
+          <!-- 가운데 큰 꽃 -->
+          <g transform="translate(170 108)">
+            <path d="M0 34V6" stroke="#7fa382" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M0 22c-11-1-16-8-15-18 11 1 16 8 15 18z" fill="#b9d6b0"/>
+            <path d="M0 16c10-3 13-10 10-18-10 2-13 9-10 18z" fill="#cfe3c6"/>
+            <g>
+              <circle cx="0" cy="-8" r="8.4" fill="#eeb69c"/><circle cx="-14" cy="2" r="8.4" fill="#f2c9b0"/>
+              <circle cx="14" cy="2" r="8.4" fill="#f2c9b0"/><circle cx="-9" cy="15" r="8.4" fill="#eeb69c"/>
+              <circle cx="9" cy="15" r="8.4" fill="#f2c9b0"/><circle cx="0" cy="5" r="6.2" fill="#f6e2a6"/>
+            </g>
+          </g>
+          <!-- 오른쪽 잎·열매 -->
+          <g transform="translate(272 118)">
+            <path d="M0 22V0" stroke="#7fa382" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M0 12c12-2 18-9 18-19C6-6 0 2 0 12z" fill="#c3d8b6"/>
+            <circle cx="-3" cy="-6" r="5.6" fill="#e2a98e"/>
+          </g>
+          <circle cx="120" cy="136" r="4" fill="#f3d98b"/>
+          <circle cx="222" cy="132" r="3" fill="#dfae94"/>
+          <circle cx="300" cy="136" r="4.4" fill="#c9ddc0"/>
+        </svg>
+      </div>
+
+      <div id="mode-grid">
+        <button id="btn-walk" class="mode-card tone-mint">
+          <span class="mode-art" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none">
+              <rect x="8" y="10" width="48" height="44" rx="10" fill="#fffdf6"/>
+              <path d="M8 24h48M8 38h48M24 10v44M40 10v44" stroke="#a9c6a1" stroke-width="2"/>
+              <path d="M13 17h6M29 17h6M45 17h6M13 31h6M29 31h6M45 31h6M13 45h6M29 45h6M45 45h6" stroke="#d98f6d" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="mode-text">
+            <span class="mode-title">정원 산책</span>
+            <span class="mode-desc">40개의 꽃밭을 차례로 걸어요</span>
+            <span class="mode-meta"><b id="walk-progress">0 / 40</b><span id="walk-next">다음 · 1탄 이슬 맺힌 아침</span></span>
+            <span class="bar"><i id="walk-bar"></i></span>
+          </span>
+          <span class="mode-arrow" aria-hidden="true">›</span>
+        </button>
+
+        <button id="btn-daily" class="mode-card tone-lemon">
+          <span class="mode-art" aria-hidden="true">
+            <svg viewBox="0 0 64 64" fill="none">
+              <rect x="10" y="14" width="44" height="40" rx="9" fill="#fffdf6"/>
+              <path d="M10 25h44" stroke="#d8c98f" stroke-width="2"/>
+              <path d="M22 8v10M42 8v10" stroke="#d98f6d" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="24" cy="35" r="4.4" fill="#eeb69c"/><circle cx="40" cy="35" r="4.4" fill="#c9ddc0"/>
+              <circle cx="24" cy="46" r="3.4" fill="#f3d98b"/><circle cx="40" cy="46" r="3.4" fill="#c9ddc0"/>
+            </svg>
+          </span>
+          <span class="mode-text">
+            <span class="mode-title">오늘의 정원 <em id="daily-done" hidden>✓</em></span>
+            <span class="mode-desc">날마다 새로 피는 스도쿠</span>
+            <span class="mode-meta"><b id="daily-date">12월 6일 (일)</b><span id="daily-level">🌸 꽃잎 · 빈 칸 42</span></span>
+          </span>
+          <span class="mode-arrow" aria-hidden="true">›</span>
+        </button>
+      </div>
+
+      <div id="home-stats">
+        <div class="stat"><b id="stat-clear">0</b><span>완주한 꽃밭</span></div>
+        <div class="stat"><b id="stat-stars">0</b><span>모은 별</span></div>
+        <div class="stat"><b id="stat-streak">0</b><span>연속 산책</span></div>
+      </div>
+      <p id="home-hint">칸을 누르고 숫자를 골라요 · 연필로 후보 메모</p>
+    </section>
+
+    <!-- ───────────── 스테이지 선택 -->
+    <section id="screen-stages" class="screen screen-scroll" hidden>
+      <div id="stages-head">
+        <div class="stages-title">정원 산책 <b>40</b></div>
+        <div class="stages-sub" id="stages-summary">완주 0 · 별 0</div>
+      </div>
+      <div id="stage-list"></div>
+      <div id="stages-foot">꽃밭을 완주하면 다음 길이 열려요</div>
+    </section>
+
+    <!-- ───────────── 플레이 -->
+    <section id="screen-play" class="screen" hidden>
+      <div id="play-head">
+        <div id="play-title">
+          <span id="play-diff" class="diff-chip">입문</span>
+          <b id="play-name">1탄 이슬 맺힌 아침</b>
+        </div>
+        <div id="play-meta">
+          <span id="timer" aria-label="시간">00:00</span>
+        </div>
+      </div>
+
+      <div id="board-wrap">
+        <div id="board" role="grid" aria-label="스도쿠 보드"></div>
+      </div>
+      <div id="play-note">
+        <span id="play-blurb">풀잎 끝에 이슬이 맺혔어요</span>
+        <span id="play-left">빈 칸 28</span>
+      </div>
+
+      <div id="tools">
+        <button id="btn-undo" class="tool" aria-label="되돌리기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 6.5 4.5 11.5l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.8 11.5h8.7a5.2 5.2 0 0 1 0 10.4H11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>되돌리기</span>
+        </button>
+        <button id="btn-erase" class="tool" aria-label="지우개">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 4 14a2 2 0 0 1 0-2.8l7-7a2 2 0 0 1 2.8 0l4.2 4.2a2 2 0 0 1 0 2.8L13 17H7z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 9.5 15 16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>지우개</span>
+        </button>
+        <button id="btn-pencil" class="tool" aria-label="메모 모드" aria-pressed="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19l-4 1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M14.5 6.5l3 3" stroke="currentColor" stroke-width="2"/></svg>
+          <span>메모</span>
+        </button>
+        <button id="btn-hint" class="tool" aria-label="힌트">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2h5.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span>힌트 <b id="hint-count">3</b></span>
+        </button>
+      </div>
+
+      <div id="numpad" aria-label="숫자 패드"></div>
+      <div id="toast" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <!-- ───────────── 클리어 -->
+  <div id="overlay-clear" class="overlay" hidden>
+    <div class="sheet sheet-clear">
+      <div id="bloom" aria-hidden="true"></div>
+      <p class="sheet-eyebrow">정원이 활짝 피었어요</p>
+      <h2 id="clear-title">1탄 이슬 맺힌 아침</h2>
+      <div id="clear-stars" class="stars-row"><span>★</span><span>★</span><span>★</span></div>
+      <div id="clear-meta"><span id="clear-time">01:24</span><span id="clear-note">실수 0 · 힌트 0</span></div>
+      <div class="sheet-actions">
+        <button id="btn-next" class="btn btn-primary">다음 꽃밭으로</button>
+        <button id="btn-clear-home" class="btn btn-ghost">정원으로</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───────────── 실패 -->
+  <div id="overlay-fail" class="overlay" hidden>
+    <div class="sheet sheet-fail">
+      <div class="fail-art" aria-hidden="true">
+        <svg viewBox="0 0 80 80" fill="none"><path d="M40 70V38" stroke="#a58f78" stroke-width="2.6" stroke-linecap="round"/><path d="M40 48c-9 1-14-4-15-12 10-1 15 4 15 12z" fill="#d9c9a8"/><path d="M40 56c8 0 12-5 12-12-8 0-12 5-12 12z" fill="#cbb894"/></svg>
+      </div>
+      <p class="sheet-eyebrow">하트를 모두 잃었어요</p>
+      <h2>정원이 잠시 시들었어요</h2>
+      <p class="sheet-desc">괜찮아요. 한 번 더 가꿔 보면 돼요.</p>
+      <div class="sheet-actions">
+        <button id="btn-retry" class="btn btn-primary">다시 가꾸기</button>
+        <button id="btn-fail-home" class="btn btn-ghost">정원으로</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="core.js"></script>
+<script src="stages.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
