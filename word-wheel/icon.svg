@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fdf8ec"/>
+      <stop offset="1" stop-color="#f0e4cd"/>
+    </linearGradient>
+    <linearGradient id="sage" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#93ac88"/>
+      <stop offset="1" stop-color="#7f9a78"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="228" fill="url(#paper)"/>
+  <circle cx="512" cy="512" r="330" fill="none" stroke="#e2d3b8" stroke-width="6" stroke-dasharray="3 18"/>
+  <!-- 글자 타일 -->
+  <g>
+    <rect x="236" y="300" width="150" height="150" rx="34" fill="#fffdf7" stroke="#dbc9a8" stroke-width="8"/>
+    <rect x="406" y="300" width="150" height="150" rx="34" fill="#fffdf7" stroke="#dbc9a8" stroke-width="8"/>
+    <rect x="576" y="300" width="150" height="150" rx="34" fill="url(#sage)" stroke="#5f7a5b" stroke-width="8"/>
+    <text x="311" y="412" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="104" font-weight="700" fill="#6d5a47">C</text>
+    <text x="481" y="412" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="104" font-weight="700" fill="#6d5a47">A</text>
+    <text x="651" y="412" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="104" font-weight="700" fill="#fffdf7">T</text>
+  </g>
+  <!-- 휠 -->
+  <g>
+    <circle cx="512" cy="664" r="196" fill="#fdf8ec" stroke="#e3d3b4" stroke-width="7"/>
+    <circle cx="512" cy="664" r="58" fill="#f2e6cd" stroke="#e3d3b4" stroke-width="4"/>
+    <circle cx="512" cy="504" r="54" fill="#dfe6cf" stroke="#c9d5b8" stroke-width="5"/>
+    <circle cx="651" cy="584" r="54" fill="#f6e2c0" stroke="#ecd39f" stroke-width="5"/>
+    <circle cx="651" cy="744" r="54" fill="#f7d9cb" stroke="#eec4b1" stroke-width="5"/>
+    <circle cx="512" cy="824" r="54" fill="#dfe6cf" stroke="#c9d5b8" stroke-width="5"/>
+    <circle cx="373" cy="744" r="54" fill="#f6e2c0" stroke="#ecd39f" stroke-width="5"/>
+    <circle cx="373" cy="584" r="54" fill="#f7d9cb" stroke="#eec4b1" stroke-width="5"/>
+    <text x="512" y="521" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="58" font-weight="700" fill="#4a3b2e">S</text>
+    <text x="651" y="601" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="58" font-weight="700" fill="#4a3b2e">T</text>
+    <text x="651" y="761" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="58" font-weight="700" fill="#4a3b2e">A</text>
+    <text x="512" y="841" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="58" font-weight="700" fill="#4a3b2e">R</text>
+    <text x="373" y="761" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="58" font-weight="700" fill="#4a3b2e">E</text>
+    <text x="373" y="601" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="58" font-weight="700" fill="#4a3b2e">R</text>
+  </g>
+  <text x="512" y="960" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700" fill="#b39a72" letter-spacing="10">WORD WHEEL</text>
+</svg>
