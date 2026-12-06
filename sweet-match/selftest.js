@@ -401,6 +401,57 @@
       ok('봇 클리어 1~5탄', allWin, report.join(' '));
     });
 
+    /* ------------------------------------------------ 10-b. 목표 지향 봇 */
+    safe('목표 지향 봇이 1~10탄 클리어', function () {
+      function rankedMoves(st) {
+        var out = [], r, c, q, k;
+        for (r = 0; r < 8; r++) for (c = 0; c < 8; c++) {
+          var pairs = [];
+          if (c + 1 < 8) pairs.push([r, c + 1]);
+          if (r + 1 < 8) pairs.push([r + 1, c]);
+          for (var pi = 0; pi < pairs.length; pi++) {
+            q = pairs[pi];
+            var A = st.board[r][c], B = st.board[q[0]][q[1]];
+            if (!A || !B) continue;
+            if (A.sp === 'rainbow' || B.sp === 'rainbow' || (A.sp && B.sp)) { out.push({ a: [r, c], b: q, score: 1 }); continue; }
+            st.board[r][c] = B; st.board[q[0]][q[1]] = A;
+            var gs = C.findGroups(st.board);
+            st.board[r][c] = A; st.board[q[0]][q[1]] = B;
+            if (!gs.length) continue;
+            var sc = 0;
+            gs.forEach(function (g) {
+              sc += g.cells.length;
+              g.cells.forEach(function (kk) {
+                var pp = C.parseKey(kk);
+                if (st.jelly[pp[0]][pp[1]] > 0) sc += 12;
+                st.goals.forEach(function (go) {
+                  if (go.type === 'collect' && go.color === g.color) sc += 4;
+                });
+              });
+              if (g.cells.length >= 4) sc += 8;
+              if (g.cells.length >= 5) sc += 10;
+            });
+            out.push({ a: [r, c], b: q, score: sc });
+          }
+        }
+        out.sort(function (x, y) { return y.score - x.score; });
+        return out;
+      }
+      var report = [];
+      for (var n = 1; n <= 10; n++) {
+        var st = C.newGame({ stage: n, seed: 400 + n });
+        var guard = 0;
+        while (st.status === 'play' && guard++ < 120) {
+          var ms = rankedMoves(st);
+          if (!ms.length) { if (!C.shuffleBoard(st)) break; continue; }
+          var r2 = C.applyMove(st, ms[0].a, ms[0].b);
+          if (!r2.ok) break;
+        }
+        report.push(n + ':' + st.status);
+      }
+      ok('목표 지향 봇 1~10탄 클리어', report.every(function (x) { return x.indexOf('won') > 0; }), report.join(' '));
+    });
+
     /* ------------------------------------------------ 11. 무한 모드 */
     safe('무한 달콤 챌린지', function () {
       var st = C.newGame({ def: C.ENDLESS });
