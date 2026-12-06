@@ -61,6 +61,7 @@ button {
 
 #app {
   position: relative;
+  height: 100vh;
   height: 100dvh;
   display: flex; flex-direction: column;
   overflow: hidden;
@@ -209,6 +210,10 @@ body[data-view="play"] .deco-tr { opacity: .32; }
   margin: 8px 0 2px; text-align: center; font-size: 10.5px;
   color: var(--ink-faint); font-weight: 600;
 }
+@media (max-height: 600px) {
+  #home-garden { display: none; }
+  .tagline { display: none; }
+}
 @media (max-height: 700px) {
   #home-hero .logo { font-size: 25px; }
   .tagline { margin-top: 5px; font-size: 11.5px; }
@@ -289,12 +294,13 @@ body[data-view="play"] .deco-tr { opacity: .32; }
 }
 #play-note {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  padding: 0 5px; font-size: 10.5px; font-weight: 700; color: var(--ink-faint);
+  padding: 0 5px; font-size: 11px; font-weight: 700; color: var(--ink-soft);
   flex: 0 0 auto;
 }
 #play-left { color: var(--sage-2); flex: 0 0 auto; font-variant-numeric: tabular-nums; }
 #play-blurb { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #board {
+  width: min(100%, 470px);
   width: min(100%, calc(100dvh - 336px), 470px);
   aspect-ratio: 1 / 1;
   display: grid;

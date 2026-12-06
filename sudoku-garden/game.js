@@ -756,7 +756,7 @@
         var el = $('daily-level');
         if (el && !DATA.daily.sets[key]) el.textContent = lvl.emoji + ' ' + lvl.name + ' · 빈 칸 ' + d.blanks;
       }
-    }, 80);
+    }, 320);
   }
 
   /* ───────────────── 오버레이 ───────────────── */
