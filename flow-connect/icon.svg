@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffdf7"/><stop offset="1" stop-color="#ffeccd"/>
+    </linearGradient>
+    <linearGradient id="mint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a9efcb"/><stop offset="1" stop-color="#63d79c"/>
+    </linearGradient>
+    <linearGradient id="coral" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffb2b8"/><stop offset="1" stop-color="#ff8b95"/>
+    </linearGradient>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a8d9fb"/><stop offset="1" stop-color="#79bdf1"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round" opacity="0.98">
+    <path d="M146 150 H246 V262 H330" stroke="#c9e9d6" stroke-width="54"/>
+    <path d="M146 150 H246 V262 H330" stroke="url(#mint)" stroke-width="42"/>
+    <path d="M330 262 H404 V380" stroke="#ffd7d9" stroke-width="54"/>
+    <path d="M330 262 H404 V380" stroke="url(#coral)" stroke-width="42"/>
+    <path d="M146 380 H210 V330" stroke="#d3ecff" stroke-width="54"/>
+    <path d="M146 380 H210 V330" stroke="url(#sky)" stroke-width="42"/>
+  </g>
+  <g stroke-width="7">
+    <circle cx="146" cy="150" r="34" fill="#ffffff" stroke="#4fc089"/>
+    <circle cx="330" cy="262" r="34" fill="#ffffff" stroke="#ef7f8a"/>
+    <circle cx="404" cy="380" r="34" fill="#ffffff" stroke="#ef7f8a"/>
+    <circle cx="146" cy="380" r="34" fill="#ffffff" stroke="#5aa9dd"/>
+    <circle cx="210" cy="330" r="34" fill="#ffffff" stroke="#5aa9dd"/>
+  </g>
+  <g fill="#ffffff" opacity="0.7">
+    <circle cx="408" cy="128" r="13"/><circle cx="438" cy="156" r="7"/>
+    <circle cx="104" cy="252" r="9"/>
+  </g>
+</svg>

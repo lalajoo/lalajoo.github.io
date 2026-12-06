@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#fff6e6">
+<meta name="description" content="컬러 파이프 — 같은 색 점을 한붓그리기로 이어 보드를 가득 채우는 파스텔 파이프 퍼즐. 40 스테이지 + 오늘의 퍼즐.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="format-detection" content="telephone=no">
+<title>컬러 파이프 · COLOR PIPE</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app" id="app">
+
+  <!-- ============================ 홈 ============================ -->
+  <section id="screen-home" class="screen screen--home is-active" aria-label="시작 화면">
+    <div class="bubbles" aria-hidden="true">
+      <span class="bubble b1"></span><span class="bubble b2"></span><span class="bubble b3"></span>
+      <span class="bubble b4"></span><span class="bubble b5"></span><span class="bubble b6"></span>
+    </div>
+
+    <header class="home-top">
+      <span class="brand">청솔제이</span>
+      <div class="top-btns">
+        <button id="btn-how" class="icon-btn" type="button" aria-label="플레이 방법 보기">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.2 8.6a2.9 2.9 0 1 1 5.1 1.9c-.9.9-1.6 1.4-1.6 2.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12.6" cy="17.6" r="1.3" fill="currentColor"/></svg>
+        </button>
+        <button id="btn-mute" class="icon-btn icon-btn--sound" type="button" aria-label="소리 켜고 끄기">
+          <svg class="ic-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z" fill="currentColor"/><path d="M15.4 8.6a4.7 4.7 0 0 1 0 6.8M17.9 6.2a8.1 8.1 0 0 1 0 11.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+          <svg class="ic-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z" fill="currentColor"/><path d="M16 9.4l4.2 5.2M20.2 9.4L16 14.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="hero">
+      <div class="hero__art" aria-hidden="true">
+        <svg viewBox="0 0 260 150">
+          <defs>
+            <linearGradient id="gMint" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#a9efcb"/><stop offset="1" stop-color="#7fd9a6"/>
+            </linearGradient>
+            <linearGradient id="gCoral" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#ffb2b8"/><stop offset="1" stop-color="#ff8e98"/>
+            </linearGradient>
+            <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#a8d9fb"/><stop offset="1" stop-color="#84c4f4"/>
+            </linearGradient>
+            <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+              <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#c9a97e" flood-opacity="0.28"/>
+            </filter>
+          </defs>
+          <rect x="18" y="12" width="224" height="126" rx="26" fill="#fffdf6" filter="url(#soft)"/>
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#soft)">
+            <path d="M62 44 H104 V78 H150" stroke="url(#gMint)" stroke-width="18"/>
+            <path d="M62 44 H104 V78 H150" stroke="#ffffff" stroke-opacity="0.45" stroke-width="5" transform="translate(-4,-4)"/>
+            <path d="M150 78 H196 V116" stroke="url(#gCoral)" stroke-width="18"/>
+            <path d="M150 78 H196 V116" stroke="#ffffff" stroke-opacity="0.45" stroke-width="5" transform="translate(-4,-4)"/>
+            <path d="M62 116 H96 V96" stroke="url(#gSky)" stroke-width="18"/>
+            <path d="M62 116 H96 V96" stroke="#ffffff" stroke-opacity="0.45" stroke-width="5" transform="translate(-4,-4)"/>
+          </g>
+          <g>
+            <circle cx="62" cy="44" r="13" fill="#fff" stroke="#6fcf9a" stroke-width="4"/>
+            <circle cx="150" cy="78" r="13" fill="#fff" stroke="#f0868f" stroke-width="4"/>
+            <circle cx="196" cy="116" r="13" fill="#fff" stroke="#ef8089" stroke-width="4"/>
+            <circle cx="62" cy="116" r="13" fill="#fff" stroke="#6fb6e8" stroke-width="4"/>
+            <circle cx="96" cy="96" r="13" fill="#fff" stroke="#6fb6e8" stroke-width="4"/>
+            <circle cx="150" cy="78" r="4.5" fill="#ffd9dc"/>
+            <circle cx="62" cy="44" r="4.5" fill="#d6f5e5"/>
+            <circle cx="62" cy="116" r="4.5" fill="#dbeeff"/>
+          </g>
+          <g fill="#fff" opacity="0.85">
+            <circle cx="230" cy="32" r="5"/><circle cx="212" cy="24" r="2.6"/>
+            <circle cx="34" cy="128" r="6"/><circle cx="48" cy="138" r="3"/>
+          </g>
+        </svg>
+      </div>
+      <h1 class="title">컬러 파이프</h1>
+      <p class="title-en">COLOR PIPE</p>
+      <p class="tagline">같은 색 점을 이어, 보드를 가득 채워요</p>
+    </div>
+
+    <div class="menu">
+      <button id="btn-play" class="btn btn--primary" type="button">
+        <span class="btn__label">시작하기</span>
+        <span id="play-sub" class="btn__sub">스테이지 1</span>
+      </button>
+      <button id="btn-stages" class="btn btn--soft" type="button">
+        <span class="btn__label">스테이지 선택</span>
+        <span id="star-count" class="btn__meta">★ 0</span>
+      </button>
+      <button id="btn-daily" class="btn btn--soft btn--daily" type="button">
+        <span class="btn__label">오늘의 퍼즐</span>
+        <span id="daily-state" class="btn__meta">NEW</span>
+      </button>
+    </div>
+
+    <p class="home-foot">슥 — 이어 그리면 물길이 흐르고, 빈 칸 없이 채우면 퍼펙트!</p>
+  </section>
+
+  <!-- ========================= 스테이지 선택 ========================= -->
+  <section id="screen-stages" class="screen screen--stages" aria-label="스테이지 선택">
+    <header class="bar">
+      <button id="btn-back-home" class="icon-btn" type="button" aria-label="홈으로">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.6 4.8 7.4 12l7.2 7.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <h2 class="bar__title">스테이지</h2>
+      <span id="stage-stars" class="bar__meta">★ 0 / 120</span>
+    </header>
+    <div id="stage-list" class="stage-list"></div>
+  </section>
+
+  <!-- ============================= 게임 ============================= -->
+  <section id="screen-game" class="screen screen--game" aria-label="퍼즐 보드">
+    <header class="bar bar--game">
+      <button id="btn-back-stages" class="icon-btn" type="button" aria-label="스테이지 선택으로">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.6 4.8 7.4 12l7.2 7.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <div class="stage-title">
+        <span id="stage-name" class="stage-title__no">스테이지 1</span>
+        <small id="stage-size" class="stage-title__size">5 × 5</small>
+      </div>
+      <div class="game-meta">
+        <span id="goal-pill" class="pill" aria-live="polite">0 / 25</span>
+        <button id="btn-mute2" class="icon-btn icon-btn--sound icon-btn--sm" type="button" aria-label="소리 켜고 끄기">
+          <svg class="ic-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z" fill="currentColor"/><path d="M15.4 8.6a4.7 4.7 0 0 1 0 6.8M17.9 6.2a8.1 8.1 0 0 1 0 11.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+          <svg class="ic-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L12 5.6v12.8L7.2 14.5H4z" fill="currentColor"/><path d="M16 9.4l4.2 5.2M20.2 9.4L16 14.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div id="board-wrap" class="board-wrap" role="application" aria-label="컬러 파이프 퍼즐 보드">
+      <canvas id="board"></canvas>
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </div>
+    <p id="board-tip" class="board-tip">빈 칸 없이 채우면 퍼펙트 ★★★</p>
+
+    <footer class="tools">
+      <button id="btn-undo" class="tool" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5.5 4.4 10 9 14.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M4.8 10h8.4a5.4 5.4 0 0 1 0 10.8H9.4" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>
+        <span>되돌리기</span>
+      </button>
+      <button id="btn-reset" class="tool" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 9.2A7.8 7.8 0 1 0 20 14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/><path d="M20.4 4.6v5h-5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>초기화</span>
+      </button>
+      <button id="btn-hint" class="tool tool--hint" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.4a5.8 5.8 0 0 1 3.4 10.5c-.6.5-.9 1.1-.9 1.9h-5c0-.8-.3-1.4-.9-1.9A5.8 5.8 0 0 1 12 3.4z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M10 18.8h4M10.7 21h2.6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        <span>힌트</span>
+      </button>
+    </footer>
+  </section>
+</div>
+
+<!-- ============================ 클리어 창 ============================ -->
+<div id="modal-clear" class="modal" hidden>
+  <div class="modal__card modal__card--clear">
+    <p class="modal__kicker">STAGE CLEAR</p>
+    <h2 id="clear-title" class="modal__title">퍼펙트!</h2>
+    <div id="clear-stars" class="stars" aria-hidden="true">
+      <span class="star">★</span><span class="star">★</span><span class="star">★</span>
+    </div>
+    <p id="clear-sub" class="modal__sub">보드를 가득 채웠어요</p>
+    <div class="modal__actions">
+      <button id="btn-next" class="btn btn--primary" type="button"><span class="btn__label">다음 스테이지</span></button>
+      <div class="modal__row">
+        <button id="btn-retry" class="btn btn--soft btn--sm" type="button">다시 하기</button>
+        <button id="btn-clear-list" class="btn btn--soft btn--sm" type="button">스테이지 선택</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ 방법 안내 ============================ -->
+<div id="modal-how" class="modal" hidden>
+  <div class="modal__card">
+    <button id="btn-how-close" class="modal__close" type="button" aria-label="닫기">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 6.4l11.2 11.2M17.6 6.4 6.4 17.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </button>
+    <p class="modal__kicker">HOW TO PLAY</p>
+    <h2 class="modal__title">이렇게 놀아요</h2>
+    <ol class="howto">
+      <li><b>점에서 슥</b> — 같은 색 점 하나에서 손가락을 대고 이웃 칸으로 끌면 물길이 그려져요.</li>
+      <li><b>짝 점까지</b> — 같은 색 다른 점에 닿으면 그 색 완성! 점에 닿지 않으면 도중에 멈춰요.</li>
+      <li><b>보드를 가득</b> — 선이 겹치면 안 되고, <b>빈 칸이 하나도 없어야</b> 퍼펙트 클리어예요.</li>
+      <li><b>고치기</b> — 그린 선의 중간을 다시 끌면 그 지점부터 이어 그리고, 점을 톡 누르면 그 색만 지워져요.</li>
+      <li><b>도움</b> — 되돌리기·초기화, 그리고 힌트는 정답 한 색을 대신 이어 줘요.</li>
+    </ol>
+    <button id="btn-how-ok" class="btn btn--primary" type="button"><span class="btn__label">알겠어요</span></button>
+  </div>
+</div>
+
+<script src="core.js"></script>
+<script src="stages.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
