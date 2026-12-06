@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#eaf9ff"/>
+      <stop offset="55%" stop-color="#f6fcff"/>
+      <stop offset="100%" stop-color="#fff6f1"/>
+    </linearGradient>
+    <radialGradient id="c1" cx="35%" cy="30%" r="72%">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="32%" stop-color="#ffd6df"/><stop offset="100%" stop-color="#ef6288"/>
+    </radialGradient>
+    <radialGradient id="c2" cx="35%" cy="30%" r="72%">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="32%" stop-color="#d3efff"/><stop offset="100%" stop-color="#3fa4df"/>
+    </radialGradient>
+    <radialGradient id="c3" cx="35%" cy="30%" r="72%">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="32%" stop-color="#d6f7ea"/><stop offset="100%" stop-color="#3fbc92"/>
+    </radialGradient>
+    <radialGradient id="c4" cx="35%" cy="30%" r="72%">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="32%" stop-color="#fff5cc"/><stop offset="100%" stop-color="#eec03a"/>
+    </radialGradient>
+    <radialGradient id="c5" cx="35%" cy="30%" r="72%">
+      <stop offset="0%" stop-color="#ffffff"/><stop offset="32%" stop-color="#eadfff"/><stop offset="100%" stop-color="#9673e6"/>
+    </radialGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="228" fill="url(#bg)"/>
+  <circle cx="352" cy="330" r="118" fill="url(#c2)"/>
+  <circle cx="560" cy="286" r="100" fill="url(#c1)"/>
+  <circle cx="712" cy="390" r="112" fill="url(#c3)"/>
+  <circle cx="318" cy="556" r="98" fill="url(#c4)"/>
+  <circle cx="536" cy="540" r="126" fill="url(#c5)"/>
+  <circle cx="736" cy="620" r="86" fill="url(#c1)"/>
+  <circle cx="392" cy="290" r="26" fill="#ffffff" opacity="0.9"/>
+  <circle cx="596" cy="252" r="22" fill="#ffffff" opacity="0.9"/>
+  <circle cx="676" cy="356" r="24" fill="#ffffff" opacity="0.85"/>
+  <circle cx="492" cy="494" r="30" fill="#ffffff" opacity="0.85"/>
+  <circle cx="352" cy="524" r="20" fill="#ffffff" opacity="0.85"/>
+  <g>
+    <ellipse cx="512" cy="916" rx="150" ry="44" fill="#bfe6fa" opacity="0.55"/>
+    <circle cx="512" cy="836" r="74" fill="url(#c2)"/>
+    <circle cx="486" cy="806" r="20" fill="#ffffff" opacity="0.92"/>
+  </g>
+  <path d="M512 470 L548 556 L640 566 L570 624 L592 714 L512 664 L432 714 L454 624 L384 566 L476 556 Z" fill="#ffffff" opacity="0.55"/>
+</svg>

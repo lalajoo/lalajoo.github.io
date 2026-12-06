@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#e8f7ff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="버블 팝 슈터">
+<meta name="description" content="영롱한 파스텔 버블을 쏘아 3개씩 팡팡 터뜨리는 육각 버블 슈터. 스테이지 30판과 무한 아케이드.">
+<title>버블 팝 슈터 · BUBBLE POP SHOOTER</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app" class="app">
+
+  <!-- ───── 플레이 HUD ───── -->
+  <header id="hud" class="hud">
+    <button id="btn-pause" class="icon-btn" type="button" aria-label="일시정지">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1.6" fill="currentColor"/><rect x="14" y="4" width="4" height="16" rx="1.6" fill="currentColor"/></svg>
+    </button>
+    <div class="hud-center">
+      <div id="hud-title" class="hud-title">스테이지 1</div>
+      <div id="hud-goals" class="hud-goals">
+        <span id="goal-chick" class="goal-chip goal-chick">🐤 0/3</span>
+        <span id="goal-star" class="goal-chip goal-star hidden">⭐ 0/0</span>
+        <span id="goal-shots" class="goal-chip goal-shots">🫧 22</span>
+      </div>
+    </div>
+    <div class="hud-right">
+      <div id="hud-score" class="hud-score">0</div>
+      <button id="btn-sound" class="icon-btn" type="button" aria-label="소리 켜기/끄기">🔊</button>
+    </div>
+  </header>
+
+  <!-- ───── 보드 ───── -->
+  <main id="stage-wrap" class="stage-wrap">
+    <div class="sky" aria-hidden="true">
+      <span class="cloud c1"></span>
+      <span class="cloud c2"></span>
+      <span class="cloud c3"></span>
+    </div>
+    <canvas id="board" aria-label="버블 보드" role="img"></canvas>
+    <div id="hint-toast" class="hint-toast hidden">화면을 끌어 조준하고 손을 떼면 발사!</div>
+  </main>
+
+  <!-- ───── 하단 독 ───── -->
+  <footer id="dock" class="dock">
+    <button id="btn-rainbow" class="boost rainbow" type="button" aria-label="무지개 버블">
+      <span class="boost-ico">🌈</span><span id="cnt-rainbow" class="boost-cnt">0</span>
+    </button>
+    <button id="btn-swap" class="swap" type="button" aria-label="버블 교체">
+      <span class="swap-ico">⇄</span><span class="swap-label">교체</span>
+    </button>
+    <div id="next-wrap" class="next-wrap">
+      <span class="next-label">다음</span>
+      <canvas id="next-canvas" width="96" height="96" aria-label="다음 버블"></canvas>
+    </div>
+    <button id="btn-bomb" class="boost bomb" type="button" aria-label="폭탄 버블">
+      <span class="boost-ico">💣</span><span id="cnt-bomb" class="boost-cnt">0</span>
+    </button>
+  </footer>
+
+  <!-- ───── 홈 ───── -->
+  <section id="screen-home" class="screen screen-home">
+    <div class="home-art" aria-hidden="true">
+      <svg viewBox="0 0 240 150" class="art-svg">
+        <defs>
+          <radialGradient id="gCoral" cx="35%" cy="30%" r="75%">
+            <stop offset="0%" stop-color="#ffffff"/><stop offset="35%" stop-color="#ffd6df"/><stop offset="100%" stop-color="#ef6288"/>
+          </radialGradient>
+          <radialGradient id="gSky" cx="35%" cy="30%" r="75%">
+            <stop offset="0%" stop-color="#ffffff"/><stop offset="35%" stop-color="#d3efff"/><stop offset="100%" stop-color="#3fa4df"/>
+          </radialGradient>
+          <radialGradient id="gMint" cx="35%" cy="30%" r="75%">
+            <stop offset="0%" stop-color="#ffffff"/><stop offset="35%" stop-color="#d6f7ea"/><stop offset="100%" stop-color="#3fbc92"/>
+          </radialGradient>
+          <radialGradient id="gLemon" cx="35%" cy="30%" r="75%">
+            <stop offset="0%" stop-color="#ffffff"/><stop offset="35%" stop-color="#fff5cc"/><stop offset="100%" stop-color="#eec03a"/>
+          </radialGradient>
+          <radialGradient id="gLav" cx="35%" cy="30%" r="75%">
+            <stop offset="0%" stop-color="#ffffff"/><stop offset="35%" stop-color="#eadfff"/><stop offset="100%" stop-color="#9673e6"/>
+          </radialGradient>
+        </defs>
+        <circle cx="62" cy="46" r="26" fill="url(#gSky)"/>
+        <circle cx="112" cy="38" r="22" fill="url(#gCoral)"/>
+        <circle cx="158" cy="50" r="24" fill="url(#gMint)"/>
+        <circle cx="90" cy="84" r="23" fill="url(#gLemon)"/>
+        <circle cx="140" cy="88" r="26" fill="url(#gLav)"/>
+        <circle cx="185" cy="92" r="18" fill="url(#gCoral)"/>
+        <circle cx="48" cy="96" r="16" fill="url(#gMint)"/>
+        <circle cx="72" cy="36" r="6" fill="#ffffff" opacity="0.85"/>
+        <circle cx="120" cy="28" r="5" fill="#ffffff" opacity="0.85"/>
+        <circle cx="150" cy="40" r="5.5" fill="#ffffff" opacity="0.8"/>
+        <circle cx="98" cy="74" r="5" fill="#ffffff" opacity="0.8"/>
+        <circle cx="170" cy="86" r="4.5" fill="#ffffff" opacity="0.8"/>
+      </svg>
+    </div>
+    <h1 class="logo">버블 팝 슈터</h1>
+    <p class="tagline">영롱한 버블을 쏘아 <b>3개씩 팡팡</b> 터뜨려요</p>
+    <div class="home-buttons">
+      <button id="btn-stage" class="btn primary" type="button">이어서 하기 · 스테이지 1</button>
+      <div class="home-row">
+        <button id="btn-select" class="btn" type="button">스테이지 선택</button>
+        <button id="btn-arcade" class="btn" type="button">무한 아케이드</button>
+      </div>
+    </div>
+    <div class="home-foot">
+      <button id="btn-sound-home" class="icon-btn" type="button" aria-label="소리 켜기/끄기">🔊</button>
+      <span id="home-best" class="home-best">최고 점수 0</span>
+    </div>
+    <p class="brand">청솔제이</p>
+  </section>
+
+  <!-- ───── 스테이지 선택 ───── -->
+  <section id="screen-stages" class="screen screen-stages hidden">
+    <div class="sheet-head">
+      <button id="btn-stages-back" class="icon-btn" type="button" aria-label="뒤로">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <h2 class="sheet-title">스테이지 선택</h2>
+      <span class="sheet-sub">30판</span>
+    </div>
+    <div id="stage-grid" class="stage-grid"></div>
+  </section>
+
+  <!-- ───── 결과 패널 ───── -->
+  <div id="overlay-result" class="overlay hidden">
+    <div class="panel">
+      <div id="result-emoji" class="result-emoji">🎉</div>
+      <h2 id="result-title" class="panel-title">스테이지 클리어!</h2>
+      <p id="result-desc" class="panel-desc">병아리를 모두 구했어요</p>
+      <div id="result-score" class="result-score">0</div>
+      <div id="result-stars" class="result-stars"></div>
+      <div class="panel-buttons">
+        <button id="btn-result-primary" class="btn primary" type="button">다음 스테이지</button>
+        <button id="btn-result-home" class="btn" type="button">홈으로</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ───── 일시정지 ───── -->
+  <div id="overlay-pause" class="overlay hidden">
+    <div class="panel">
+      <div class="result-emoji">🫧</div>
+      <h2 class="panel-title">잠깐 쉬어 갈까요?</h2>
+      <p class="panel-desc">조준하던 곳은 그대로예요</p>
+      <div class="panel-buttons">
+        <button id="btn-resume" class="btn primary" type="button">계속하기</button>
+        <button id="btn-restart" class="btn" type="button">다시 하기</button>
+        <button id="btn-pause-home" class="btn" type="button">홈으로</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="core.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
