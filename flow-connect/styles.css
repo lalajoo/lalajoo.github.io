@@ -503,6 +503,21 @@ button {
 }
 .howto b { color: #33241e; }
 
+/* ------------------------------------------------------- 태블릿 보정 */
+@media (min-width: 620px) {
+  .home-top, .hero, .menu, .home-foot, .bar, .board-wrap, .tools, .board-tip {
+    width: 100%;
+    max-width: 560px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .bar { max-width: 720px; }
+  .board-wrap { max-width: 720px; }
+  .stage-list { max-width: 620px; margin-left: auto; margin-right: auto; }
+  .stage-grid { gap: 12px; }
+  .modal__card { width: min(100%, 440px); }
+}
+
 /* ------------------------------------------------------- 작은 화면 보정 */
 @media (max-height: 700px) {
   .hero__art { width: min(58%, 224px); }
