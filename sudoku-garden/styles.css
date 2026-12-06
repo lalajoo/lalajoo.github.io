@@ -133,7 +133,7 @@ body[data-view="play"] .deco-tr { opacity: .32; }
 .screen-scroll::-webkit-scrollbar { display: none; }
 
 /* ───────────── 홈 */
-#screen-home { justify-content: flex-start; gap: 0; }
+#screen-home { justify-content: center; gap: 0; }
 #home-hero { padding-bottom: 2px; }
 #home-hero { text-align: center; padding: 6px 0 0; }
 .eyebrow {
@@ -153,9 +153,9 @@ body[data-view="play"] .deco-tr { opacity: .32; }
 }
 
 #home-garden {
-  flex: 1 1 auto; min-height: 84px; max-height: 236px;
+  flex: 0 0 auto; height: clamp(92px, 22vh, 200px);
   display: flex; align-items: flex-end; justify-content: center;
-  padding: 4px 0 2px;
+  padding: 4px 0 2px; margin: 8px 0 14px;
 }
 #home-garden svg { width: 100%; max-width: 400px; height: 100%; }
 
@@ -198,7 +198,7 @@ body[data-view="play"] .deco-tr { opacity: .32; }
 
 #home-stats {
   display: flex; justify-content: space-around; align-items: center;
-  margin-top: auto; padding: 10px 6px;
+  margin-top: 14px; padding: 10px 6px;
   border-radius: 18px; background: rgba(255, 253, 246, .72);
   border: 1px dashed #dde6d3;
 }
@@ -212,7 +212,7 @@ body[data-view="play"] .deco-tr { opacity: .32; }
 @media (max-height: 700px) {
   #home-hero .logo { font-size: 25px; }
   .tagline { margin-top: 5px; font-size: 11.5px; }
-  #home-garden { min-height: 56px; max-height: 120px; }
+  #home-garden { height: 96px; margin: 4px 0 10px; }
   .mode-card { padding: 10px 12px; border-radius: 19px; }
   .mode-art, .mode-art svg { width: 48px; height: 48px; }
   .mode-title { font-size: 15px; }
