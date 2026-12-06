@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#9cd477">
+<meta name="description" content="아기자기한 오솔길에 타워를 세워 성문을 지키는 따뜻한 동화풍 타워 디펜스. 캠페인 15스테이지와 무한 서바이벌.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>🏰 오솔길 타워 디펜스</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ============================ 홈 ============================ -->
+  <section id="screen-home" class="screen is-active">
+    <div class="home-deco" aria-hidden="true">
+      <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span>
+      <span class="hill h1"></span><span class="hill h2"></span>
+      <span class="tree t1"></span><span class="tree t2"></span><span class="tree t3"></span>
+      <span class="castle">🏰</span>
+    </div>
+    <div class="home-card">
+      <div class="logo-badge" aria-hidden="true">🏰</div>
+      <h1>오솔길 타워 디펜스</h1>
+      <p class="home-sub">구불구불 오솔길에 타워를 세우고<br>성문까지 오는 몬스터를 막아내요!</p>
+      <button id="btn-campaign" class="big-btn primary">
+        <span>캠페인 시작</span><span class="chip" id="home-stars">★ 0</span>
+      </button>
+      <button id="btn-endless" class="big-btn">
+        <span>무한 서바이벌</span><span class="chip" id="home-best">최고 0 웨이브</span>
+      </button>
+      <div class="home-row">
+        <button id="btn-perm" class="small-btn">⭐ 영구 강화</button>
+        <button id="btn-mute-home" class="small-btn" aria-label="소리 켜기/끄기"><span id="mute-home-ico">🔊</span> 소리</button>
+      </div>
+    </div>
+    <p class="home-foot">성문을 지키면 별을 받고, 별은 영구 강화에 써요</p>
+  </section>
+
+  <!-- ========================= 스테이지 선택 ========================= -->
+  <section id="screen-stages" class="screen">
+    <header class="sub-head">
+      <button id="btn-stages-back" class="icon-btn" aria-label="뒤로">←</button>
+      <h2>캠페인 오솔길</h2>
+      <span class="chip" id="stage-stars">★ 0</span>
+    </header>
+    <div id="stage-list" class="stage-list"></div>
+  </section>
+
+  <!-- ============================ 플레이 ============================ -->
+  <section id="screen-play" class="screen play">
+    <header id="hud">
+      <div id="hud-gate" class="hud-gate" title="성문 체력">
+        <span class="hud-ico">🏰</span>
+        <div class="gate-bar"><i id="gate-fill"></i><span id="gate-text">20</span></div>
+      </div>
+      <div id="hud-wave" class="hud-wave">
+        <b id="wave-text">웨이브 0/8</b>
+        <span id="wave-timer">6.0초</span>
+      </div>
+      <div id="hud-gold" class="hud-gold">🪙 <b id="gold-text">240</b></div>
+      <div class="hud-buttons">
+        <button id="btn-speed" class="icon-btn small" aria-label="속도">1×</button>
+        <button id="btn-pause" class="icon-btn small" aria-label="일시정지">⏸</button>
+      </div>
+    </header>
+
+    <div id="board-wrap">
+      <canvas id="board" width="720" height="960" aria-label="오솔길 지도"></canvas>
+      <div id="toast" class="toast"></div>
+      <div id="panel" class="panel hidden" role="dialog" aria-label="타워 메뉴"></div>
+    </div>
+
+    <footer id="controls">
+      <button id="btn-meteor" class="skill-btn" aria-label="운석 낙하">
+        <span class="skill-ico">☄️</span><em>운석</em><b class="cd"></b>
+      </button>
+      <button id="btn-freeze" class="skill-btn" aria-label="전체 둔화">
+        <span class="skill-ico">🧊</span><em>둔화</em><b class="cd"></b>
+      </button>
+      <button id="btn-call" class="call-btn">
+        <span id="call-label">다음 웨이브</span><b id="call-bonus">+6</b>
+      </button>
+      <button id="btn-mute" class="icon-btn" aria-label="소리 켜기/끄기"><span id="mute-ico">🔊</span></button>
+    </footer>
+  </section>
+
+  <!-- ============================ 결과 ============================ -->
+  <div id="result" class="modal hidden">
+    <div class="modal-card result-card">
+      <div id="result-badge" class="result-badge">🏆</div>
+      <h3 id="result-title">성문을 지켜냈어요!</h3>
+      <p id="result-sub">해뜰녘 초원길 · 8 웨이브</p>
+      <div id="result-stars" class="result-stars">★★★</div>
+      <div id="result-stats" class="result-stats"></div>
+      <div class="modal-actions">
+        <button id="btn-next" class="big-btn primary">다음 오솔길</button>
+        <button id="btn-retry" class="small-btn">다시 도전</button>
+        <button id="btn-result-home" class="small-btn">홈으로</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================== 영구 강화 ========================== -->
+  <div id="perm" class="modal hidden">
+    <div class="modal-card">
+      <h3>⭐ 영구 강화</h3>
+      <p class="modal-sub">모은 별 <b id="perm-medals">0</b>개로 오솔길이 더 든든해져요</p>
+      <div id="perm-list" class="perm-list"></div>
+      <div class="modal-actions">
+        <button id="btn-perm-close" class="big-btn primary">닫기</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================== 일시정지 ========================== -->
+  <div id="pause" class="modal hidden">
+    <div class="modal-card">
+      <h3>잠깐 쉬어갈까요?</h3>
+      <p class="modal-sub">오솔길이 조용히 기다리고 있어요</p>
+      <div class="modal-actions">
+        <button id="btn-resume" class="big-btn primary">계속하기</button>
+        <button id="btn-quit" class="small-btn">그만두기</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="stages.js"></script>
+<script src="core.js"></script>
+<script src="game.js"></script>
+</body>
+</html>

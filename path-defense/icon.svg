@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6ffd9"/>
+      <stop offset="1" stop-color="#cdeeb0"/>
+    </linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a9dc86"/>
+      <stop offset="1" stop-color="#7cc45c"/>
+    </linearGradient>
+    <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffaf0"/>
+      <stop offset="1" stop-color="#ecd9b8"/>
+    </linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f3dfb6"/>
+      <stop offset="1" stop-color="#dcbe8c"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#sky)"/>
+  <!-- 구름 -->
+  <g fill="#ffffff" opacity=".9">
+    <ellipse cx="120" cy="104" rx="46" ry="24"/>
+    <ellipse cx="154" cy="96" rx="30" ry="20"/>
+    <ellipse cx="392" cy="86" rx="38" ry="20"/>
+    <ellipse cx="360" cy="92" rx="26" ry="16"/>
+  </g>
+  <!-- 언덕 -->
+  <path d="M0 372c70-46 122-30 180-8 66 25 122 4 168-14 62-24 116-10 164 18v144H0z" fill="url(#hill)"/>
+  <!-- 오솔길 -->
+  <path d="M256 512c-8-52-64-58-70-104-6-44 42-58 34-92-8-32-46-30-48-62 0-24 18-38 40-48"
+        fill="none" stroke="#e9d3aa" stroke-width="58" stroke-linecap="round"/>
+  <path d="M256 512c-8-52-64-58-70-104-6-44 42-58 34-92-8-32-46-30-48-62 0-24 18-38 40-48"
+        fill="none" stroke="url(#road)" stroke-width="44" stroke-linecap="round"/>
+  <!-- 성 -->
+  <g>
+    <rect x="150" y="196" width="212" height="130" rx="14" fill="url(#stone)" stroke="#cdb590" stroke-width="6"/>
+    <rect x="132" y="150" width="52" height="176" rx="12" fill="#fdf6e8" stroke="#cdb590" stroke-width="6"/>
+    <rect x="328" y="150" width="52" height="176" rx="12" fill="#fdf6e8" stroke="#cdb590" stroke-width="6"/>
+    <path d="M132 150l26-44 26 44z" fill="#f28b72" stroke="#d9715b" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M328 150l26-44 26 44z" fill="#8fce6b" stroke="#6fae4d" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M256 128l-64 48h128z" fill="#ffd166" stroke="#e3ae3b" stroke-width="6" stroke-linejoin="round"/>
+    <path d="M222 326v-56c0-20 15-34 34-34s34 14 34 34v56z" fill="#b9825a" stroke="#9a6a45" stroke-width="6"/>
+    <circle cx="256" cy="292" r="7" fill="#f6cd7c"/>
+    <rect x="181" y="230" width="26" height="34" rx="13" fill="#cfeaf6" stroke="#a9d3e6" stroke-width="5"/>
+    <rect x="305" y="230" width="26" height="34" rx="13" fill="#cfeaf6" stroke="#a9d3e6" stroke-width="5"/>
+  </g>
+  <!-- 나무 -->
+  <g>
+    <rect x="94" y="332" width="14" height="40" rx="6" fill="#a97a4d"/>
+    <circle cx="101" cy="318" r="34" fill="#6cbf55"/>
+    <circle cx="80" cy="330" r="22" fill="#5cae49"/>
+    <circle cx="124" cy="330" r="20" fill="#7fce62"/>
+    <rect x="404" y="340" width="14" height="36" rx="6" fill="#a97a4d"/>
+    <circle cx="411" cy="326" r="30" fill="#6cbf55"/>
+    <circle cx="434" cy="338" r="20" fill="#5cae49"/>
+  </g>
+  <!-- 궁수 타워 -->
+  <g>
+    <rect x="196" y="392" width="34" height="46" rx="8" fill="#b98b58" stroke="#9a6f42" stroke-width="5"/>
+    <path d="M213 366l34 30h-68z" fill="#79bf5d" stroke="#5c9f45" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M192 410a22 22 0 0042 0" fill="none" stroke="#8a5b34" stroke-width="6"/>
+    <circle cx="252" cy="404" r="9" fill="#ffd166"/>
+  </g>
+  <!-- 고블린 -->
+  <g>
+    <circle cx="330" cy="428" r="26" fill="#7fbf62"/>
+    <path d="M308 414l-16-10 6 20z" fill="#6aa950"/>
+    <path d="M352 414l16-10-6 20z" fill="#6aa950"/>
+    <circle cx="322" cy="424" r="6" fill="#fffdf4"/>
+    <circle cx="338" cy="424" r="6" fill="#fffdf4"/>
+    <circle cx="322" cy="425" r="3" fill="#3d3a2c"/>
+    <circle cx="338" cy="425" r="3" fill="#3d3a2c"/>
+  </g>
+  <g fill="#f6c74a">
+    <circle cx="268" cy="212" r="5"/>
+    <circle cx="256" cy="204" r="4" opacity=".7"/>
+  </g>
+</svg>
