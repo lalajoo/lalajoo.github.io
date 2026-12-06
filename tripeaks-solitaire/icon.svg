@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="솔리테어 트라이픽스">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#20795b"/>
+      <stop offset=".55" stop-color="#135b43"/>
+      <stop offset="1" stop-color="#0a3d2d"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fffdf6"/>
+      <stop offset="1" stop-color="#f1e3c8"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe6b0"/>
+      <stop offset="1" stop-color="#eaa93c"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <ellipse cx="256" cy="96" rx="250" ry="150" fill="#ffffff" opacity=".07"/>
+  <ellipse cx="256" cy="470" rx="250" ry="120" fill="#000000" opacity=".14"/>
+  <g stroke="#20332b" stroke-width="4">
+    <rect x="42" y="248" width="126" height="176" rx="18" fill="url(#card)" transform="rotate(-13 105 336)"/>
+    <rect x="344" y="248" width="126" height="176" rx="18" fill="url(#card)" transform="rotate(13 407 336)"/>
+    <rect x="193" y="128" width="126" height="176" rx="18" fill="url(#card)"/>
+    <rect x="196" y="262" width="120" height="168" rx="18" fill="url(#gold)"/>
+  </g>
+  <g fill="#c8453a">
+    <path d="M256 232c-30-24-46-40-46-58 0-13 10-23 23-23 9 0 17 5 23 13 6-8 14-13 23-13 13 0 23 10 23 23 0 18-16 34-46 58z"/>
+  </g>
+  <g fill="#1c5b44" opacity=".85">
+    <path d="M92 292c-13-11-20-18-20-26 0-6 4-10 10-10 4 0 7 2 10 6 3-4 6-6 10-6 6 0 10 4 10 10 0 8-7 15-20 26z" transform="rotate(-13 92 270)"/>
+    <path d="M420 292c-13-11-20-18-20-26 0-6 4-10 10-10 4 0 7 2 10 6 3-4 6-6 10-6 6 0 10 4 10 10 0 8-7 15-20 26z" transform="rotate(13 420 270)"/>
+  </g>
+  <g fill="#8a5c13">
+    <path d="M256 400l5.4 11.2 12.3 1.7-8.9 8.6 2.2 12.2-11-5.9-11 5.9 2.2-12.2-8.9-8.6 12.3-1.7z"/>
+  </g>
+</svg>
