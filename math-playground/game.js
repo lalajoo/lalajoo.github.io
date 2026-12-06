@@ -481,9 +481,10 @@
     return 46;
   }
 
-  function plateItemSize(n) {
+  function plateItemSize(n, base) {
+    var b = base || 118;
     var cols = Math.ceil(Math.sqrt(Math.max(1, n)));
-    return Math.max(12, Math.min(34, Math.floor(118 / cols) - 3));
+    return Math.max(11, Math.min(34, Math.floor(b / cols) - 3));
   }
 
   function itemsHTML(count, key, itemId, size) {
@@ -731,11 +732,19 @@
 
     celebrateVisual(q);
 
+    var waitMs = 950;
+    if (q.style === 'tenframe' && (q.data.sub === 'fill' || q.data.sub === 'equation')) {
+      waitMs = 1020 + (10 - q.data.n) * 90;
+    } else if (q.style === 'tenframe') {
+      waitMs = 1250;
+    } else if (q.style === 'plates') {
+      waitMs = 1450;
+    }
     var token = S.token;
     setTimeout(function () {
       if (token !== S.token) return;
       advance();
-    }, Math.max(60, 900 / Math.max(1, S.speed)));
+    }, Math.max(60, waitMs / Math.max(1, S.speed)));
   }
 
   function onWrong(btn, q) {
@@ -757,17 +766,25 @@
       var plates = $('plates');
       if (plates) {
         plates.classList.add('merge');
-        var slot = $('merge-slot');
-        if (slot) {
-          slot.innerHTML = '<span class="merge-badge">🍪 ' + q.answer + '개!</span>';
-        }
         $$('#plates .plate').forEach(function (p) {
           var its = $$('.item', p);
           its.forEach(function (it, i) {
-            it.style.transition = 'transform .42s ease ' + (i * 30) + 'ms, opacity .42s ease';
-            it.style.transform = 'translateY(-26px) scale(1.1)';
+            it.style.transition = 'transform .42s ease ' + (i * 25) + 'ms, opacity .42s ease';
+            it.style.transform = 'translateY(-24px) scale(1.08)';
           });
         });
+        var slot = $('merge-slot');
+        if (slot && !slot.firstChild) {
+          setTimeout(function () {
+            var wrap = document.createElement('div');
+            wrap.className = 'merged-plate';
+            wrap.innerHTML = '<div class="plate big">' +
+              itemsHTML(q.answer, 'total', 'cookie', plateItemSize(q.answer, 88)) +
+              '</div><span class="merge-badge">🍪 모두 ' + q.answer + '개!</span>';
+            slot.appendChild(wrap);
+            Sound.star();
+          }, 260 / Math.max(1, S.speed));
+        }
       }
     }
     if (q.style === 'balloons') {
@@ -777,9 +794,50 @@
       });
     }
     if (q.style === 'tenframe') {
-      $$('#visual .ten-cell').forEach(function (c, i) {
-        setTimeout(function () { c.classList.add('glow'); setTimeout(function () { c.classList.remove('glow'); }, 420); }, i * 35);
+      tenCelebrate(q);
+    }
+  }
+
+  function tenCelebrate(q) {
+    var wrap = document.querySelector('#visual .tenframe-wrap');
+    if (!wrap) return;
+    if (q.data.sub === 'fill' || q.data.sub === 'equation') {
+      var empties = $$('#visual .ten-cell[data-hint="empty"]');
+      empties.forEach(function (c, i) {
+        setTimeout(function () {
+          c.innerHTML = ART.jelly('#8fdcc0');
+          c.classList.add('filled', 'group-b');
+          c.removeAttribute('data-hint');
+          c.classList.add('glow');
+          Sound.tap();
+          setTimeout(function () { c.classList.remove('glow'); }, 380);
+        }, i * 90 / Math.max(1, S.speed));
       });
+      setTimeout(function () {
+        if (!wrap.querySelector('.ten-done')) {
+          var d = document.createElement('div');
+          d.className = 'ten-done';
+          d.textContent = '10 완성! 🎉';
+          wrap.appendChild(d);
+          Sound.star();
+        }
+      }, (empties.length * 90 + 140) / Math.max(1, S.speed));
+    } else {
+      $$('#visual .ten-cell').forEach(function (c, i) {
+        setTimeout(function () {
+          c.classList.add('glow');
+          setTimeout(function () { c.classList.remove('glow'); }, 380);
+        }, i * 45 / Math.max(1, S.speed));
+      });
+      setTimeout(function () {
+        if (!wrap.querySelector('.ten-done')) {
+          var d = document.createElement('div');
+          d.className = 'ten-done';
+          d.textContent = '10 = ' + q.data.n + ' + ' + q.answer;
+          wrap.appendChild(d);
+          Sound.star();
+        }
+      }, 520 / Math.max(1, S.speed));
     }
   }
 
